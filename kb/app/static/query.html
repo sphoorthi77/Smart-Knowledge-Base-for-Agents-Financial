@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QUERY CONSOLE // Smart Knowledge Base</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d13;
+      --card-bg: #141724;
+      --border: #282b3d;
+      --neon-green: #10b981;
+      --neon-cyan: #06b6d4;
+      --neon-blue: #3b82f6;
+      --neon-amber: #f59e0b;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --code-bg: #090a10;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      padding: 24px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .container { max-width: 1040px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--border);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .title-group h1 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 15px;
+      color: var(--neon-cyan);
+      margin-bottom: 8px;
+    }
+    .title-group p { font-size: 13px; color: var(--text-muted); }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      margin: 0;
+      padding: 7px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--card-bg);
+      transition: all 0.2s;
+    }
+    .nav-links a.active {
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+      background: #192036;
+    }
+    .nav-links a:hover {
+      border-color: var(--neon-green);
+      background: #1a1f33;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      margin-bottom: 24px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--neon-green);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 768px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    select, input[type="text"], textarea {
+      background: #090a10;
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    select:focus, input[type="text"]:focus, textarea:focus {
+      border-color: var(--neon-cyan);
+    }
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+      line-height: 1.4;
+    }
+    .btn-submit {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover { background: #1d4ed8; }
+    .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+    
+    /* Result Section */
+    .result-container {
+      display: none;
+      animation: fadeIn 0.3s ease-in;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    
+    .metrics-bar {
+      display: flex;
+      gap: 16px;
+      background: #0f121d;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+    .metric-item { display: flex; gap: 6px; }
+    .metric-label { color: var(--text-muted); }
+    .metric-val { color: var(--neon-cyan); font-weight: 700; }
+
+    .answer-box {
+      background: #0a0d17;
+      border-left: 4px solid var(--neon-green);
+      border-radius: 6px;
+      padding: 18px 20px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #e2e8f0;
+      margin-bottom: 24px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .citation {
+      background: #1e293b;
+      color: #38bdf8;
+      border: 1px solid #334155;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-block;
+      margin: 1px 3px;
+      font-family: inherit;
+    }
+
+    /* Tabs for Chunks vs Trace */
+    .tab-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .tab-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-action-small {
+      background: #192036;
+      border: 1px solid var(--border);
+      color: var(--neon-cyan);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn-action-small:hover {
+      border-color: var(--neon-green);
+      color: var(--neon-green);
+      background: #1e2846;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      color: var(--neon-cyan);
+      border-bottom-color: var(--neon-cyan);
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .chunk-card {
+      background: #0d101a;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .chunk-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--neon-cyan);
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .chunk-text { color: #cbd5e1; line-height: 1.5; }
+
+    .trace-card {
+      background: #090b12;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .trace-title { color: var(--neon-green); font-weight: 700; margin-bottom: 4px; }
+    .trace-desc { color: var(--text-muted); margin-bottom: 6px; }
+    .trace-io { color: #94a3b8; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>DYNAMIC QUERY CONSOLE</h1>
+        <p>Ask questions against any indexed document collection // Section 11 API</p>
+      </div>
+      <div class="nav-links">
+        <a href="/">Chat UI</a>
+        <a href="/index">/index (API)</a>
+        <a href="/query" class="active">/query (Console)</a>
+        <a href="/docs">/docs (Swagger)</a>
+      </div>
+    </header>
+
+    <!-- Query Form Card -->
+    <div class="card">
+      <div class="section-header">
+        <span class="section-title">▶ Query Execution Form</span>
+        <button onclick="refreshCollections()" style="background:none; border:none; color:var(--neon-cyan); cursor:pointer; font-size:12px;">🔄 Refresh Collections</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="collectionSelect">Target Collection:</label>
+          <select id="collectionSelect" onchange="onSelectCollection()">
+            <option value="dev">dev (default)</option>
+          </select>
+          <input type="text" id="customColl" placeholder="Or type new collection name" style="margin-top:6px; font-size:12px;">
+        </div>
+
+        <div class="form-group">
+          <label for="queryInput">Dynamic Query / Question:</label>
+          <textarea id="queryInput" placeholder="Enter any question about your indexed documents (e.g. metrics, definitions, subsidiaries, rules)..."></textarea>
+        </div>
+      </div>
+
+      <button class="btn-submit" id="btnQuery" onclick="submitQuery()">
+        <span>▶ Execute Query</span>
+      </button>
+    </div>
+
+    <!-- Live Result Area -->
+    <div class="card result-container" id="resultArea">
+      <div class="section-header">
+        <span class="section-title">Grounded Answering Output</span>
+        <span id="statusBadge" style="font-size:12px; font-weight:700; color:var(--neon-green);">● HTTP 200 OK</span>
+      </div>
+
+      <div class="metrics-bar">
+        <div class="metric-item">
+          <span class="metric-label">Latency:</span>
+          <span class="metric-val" id="metricLatency">--</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Cost:</span>
+          <span class="metric-val" id="metricCost">--</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Retrieved Evidence Chunks:</span>
+          <span class="metric-val" id="metricChunks">--</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Collection:</span>
+          <span class="metric-val" id="metricColl">--</span>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-bottom:8px; font-size:12px; color:var(--text-muted);">Grounded Factual Answer:</div>
+      <div class="answer-box" id="answerBox"></div>
+
+      <!-- Tabs for Chunks, Trace, and JSON -->
+      <div class="tab-header">
+        <div class="tab-nav">
+          <button class="tab-btn active" id="tabBtnChunks" onclick="switchTab('chunks')">Retrieved Evidence Chunks (<span id="chunkTabCount">0</span>)</button>
+          <button class="tab-btn" id="tabBtnTrace" onclick="switchTab('trace')">4-Stage Inference Audit Trace</button>
+          <button class="tab-btn" id="tabBtnJson" onclick="switchTab('json')">{ } Full Response JSON</button>
+        </div>
+        <div class="tab-actions">
+          <button class="btn-action-small" onclick="copyResponseJson()">📋 Copy JSON</button>
+          <button class="btn-action-small" style="background:#047857; color:#fff; border-color:#059669;" onclick="downloadResponseJson()">📥 Download JSON</button>
+        </div>
+      </div>
+
+      <div class="tab-content active" id="tabContentChunks"></div>
+      <div class="tab-content" id="tabContentTrace"></div>
+      <div class="tab-content" id="tabContentJson">
+        <div style="background:#05070d; border:1px solid var(--border); border-radius:6px; padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:12px; color:var(--text-muted);">
+            <span>Section 11 Response Schema Copy (answer, chunks, trace)</span>
+            <span style="color:var(--neon-green)">● Ready to export</span>
+          </div>
+          <pre id="jsonViewer" style="color:#a7f3d0; font-size:12px; line-height:1.45; overflow-x:auto; max-height:500px; font-family:'JetBrains Mono', monospace;"></pre>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // 1. Fetch available collections on load
+    async function refreshCollections() {
+      const select = document.getElementById('collectionSelect');
+      try {
+        const res = await fetch('/api/collections');
+        const data = await res.json();
+        if (data.collections && data.collections.length > 0) {
+          select.innerHTML = '';
+          data.collections.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c.name;
+            opt.innerText = `${c.name} (${c.size_mb} MB)`;
+            select.appendChild(opt);
+          });
+          const savedColl = localStorage.getItem('active_collection');
+          if (savedColl && Array.from(select.options).some(o => o.value === savedColl)) {
+            select.value = savedColl;
+          } else if (Array.from(select.options).some(o => o.value === 'eval_set')) {
+            select.value = 'eval_set';
+          }
+          document.getElementById('customColl').value = select.value;
+        }
+      } catch (e) {
+        console.log("Could not load collections list", e);
+      }
+    }
+
+    function onSelectCollection() {
+      const select = document.getElementById('collectionSelect');
+      document.getElementById('customColl').value = select.value;
+    }
+
+    // 2. Submit dynamic query
+    async function submitQuery() {
+      const query = document.getElementById('queryInput').value.trim();
+      const customColl = document.getElementById('customColl').value.trim();
+      const selectColl = document.getElementById('collectionSelect').value.trim();
+      const collection = customColl || selectColl || 'dev';
+
+      const btn = document.getElementById('btnQuery');
+      const resultArea = document.getElementById('resultArea');
+      const answerBox = document.getElementById('answerBox');
+
+      if (!query) {
+        alert("Please enter a question to query.");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳ Executing retrieval & synthesis...</span>';
+      resultArea.style.display = 'block';
+      answerBox.innerHTML = '<span style="color:var(--neon-cyan)">Accessing pre-filtered catalogue, performing scoped similarity search, and generating grounded response with citations...</span>';
+
+      try {
+        const res = await fetch('/query', {
+          method: 'POST',
+          headers: { 
+            'Content-Type': 'application/json',
+            'ngrok-skip-browser-warning': 'true'
+          },
+          body: JSON.stringify({ collection_name: collection, query: query })
+        });
+
+        const text = await res.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (e) {
+          throw new Error(`Received HTML instead of JSON (Status ${res.status}). If using ngrok, bypass the interstitial warning page.`);
+        }
+        if (!res.ok) {
+          document.getElementById('statusBadge').innerText = `● HTTP ${res.status} Error`;
+          document.getElementById('statusBadge').style.color = '#ef4444';
+          answerBox.innerHTML = `<span style="color:#ef4444">Error: ${data.detail || 'Internal server error'}</span>`;
+          return;
+        }
+
+        document.getElementById('statusBadge').innerText = '● HTTP 200 OK';
+        document.getElementById('statusBadge').style.color = 'var(--neon-green)';
+
+        // Metrics
+        const usage = data.usage || {};
+        document.getElementById('metricLatency').innerText = usage.latency_s ? `${usage.latency_s}s` : '--';
+        document.getElementById('metricCost').innerText = usage.cost_usd ? `$${usage.cost_usd.toFixed(4)}` : '--';
+        document.getElementById('metricChunks').innerText = data.chunks ? data.chunks.length : 0;
+        document.getElementById('metricColl').innerText = collection;
+        document.getElementById('chunkTabCount').innerText = data.chunks ? data.chunks.length : 0;
+
+        // Formatted Answer with citation highlight
+        const formatted = (data.answer || '').replace(/\[([A-Za-z0-9_\-\. ]+?\s+(?:p\.|page)\s*\d+(?:[-–]\d+)?)\]/gi, '<span class="citation">[$1]</span>');
+        answerBox.innerHTML = formatted;
+        currentResponseData = data;
+        const standardJson = {
+          answer: data.answer || "",
+          chunks: (data.chunks || []).map(c => ({
+            document: c.document || c.doc,
+            page: c.page,
+            text: c.text
+          })),
+          trace: data.trace || []
+        };
+        const viewer = document.getElementById('jsonViewer');
+        if (viewer) viewer.innerText = JSON.stringify(standardJson, null, 2);
+
+        // Chunks
+        const chunksContainer = document.getElementById('tabContentChunks');
+        chunksContainer.innerHTML = '';
+        if (data.chunks && data.chunks.length > 0) {
+          data.chunks.forEach((c, i) => {
+            const card = document.createElement('div');
+            card.className = 'chunk-card';
+            card.innerHTML = `
+              <div class="chunk-meta">
+                <span>[#${i + 1}] ${c.doc || c.document || 'Document'} // Page ${c.page || (c.page_numbers ? c.page_numbers[0] : '?')}</span>
+                <span>Score: ${c.score || 'N/A'}</span>
+              </div>
+              <div class="chunk-text">${c.text}</div>
+            `;
+            chunksContainer.appendChild(card);
+          });
+        } else {
+          chunksContainer.innerHTML = '<div style="color:var(--text-muted); padding:10px;">No evidence chunks returned.</div>';
+        }
+
+        // Trace
+        const traceContainer = document.getElementById('tabContentTrace');
+        traceContainer.innerHTML = '';
+        if (data.trace && data.trace.length > 0) {
+          data.trace.forEach(t => {
+            const tCard = document.createElement('div');
+            tCard.className = 'trace-card';
+            tCard.innerHTML = `
+              <div class="trace-title">[${t.step_name}]</div>
+              <div class="trace-desc">${t.description}</div>
+              <div class="trace-io"><strong>Input:</strong> ${JSON.stringify(t.input)}</div>
+              <div class="trace-io" style="color:var(--neon-green); margin-top:4px;"><strong>Output:</strong> ${JSON.stringify(t.output)}</div>
+            `;
+            traceContainer.appendChild(tCard);
+          });
+        }
+
+      } catch (err) {
+        document.getElementById('statusBadge').innerText = '● Connection Error';
+        document.getElementById('statusBadge').style.color = '#ef4444';
+        answerBox.innerHTML = `<span style="color:#ef4444">Connection Error: ${err.message}</span>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>▶ Execute Query</span>';
+      }
+    }
+
+    let currentResponseData = null;
+
+    function downloadResponseJson() {
+      if (!currentResponseData) {
+        alert("No response data available to download. Please execute a query first.");
+        return;
+      }
+      const standardJson = {
+        answer: currentResponseData.answer || "",
+        chunks: (currentResponseData.chunks || []).map(c => ({
+          document: c.document || c.doc,
+          page: c.page,
+          text: c.text
+        })),
+        trace: currentResponseData.trace || []
+      };
+      const blob = new Blob([JSON.stringify(standardJson, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      const coll = currentResponseData.collection_name || "collection";
+      a.download = `response_${coll}_${Date.now()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function copyResponseJson() {
+      if (!currentResponseData) {
+        alert("No response data available to copy.");
+        return;
+      }
+      const standardJson = {
+        answer: currentResponseData.answer || "",
+        chunks: (currentResponseData.chunks || []).map(c => ({
+          document: c.document || c.doc,
+          page: c.page,
+          text: c.text
+        })),
+        trace: currentResponseData.trace || []
+      };
+      navigator.clipboard.writeText(JSON.stringify(standardJson, null, 2)).then(() => {
+        alert("JSON response copied to clipboard!");
+      });
+    }
+
+    function switchTab(tab) {
+      document.getElementById('tabBtnChunks').classList.toggle('active', tab === 'chunks');
+      document.getElementById('tabBtnTrace').classList.toggle('active', tab === 'trace');
+      document.getElementById('tabBtnJson').classList.toggle('active', tab === 'json');
+      document.getElementById('tabContentChunks').classList.toggle('active', tab === 'chunks');
+      document.getElementById('tabContentTrace').classList.toggle('active', tab === 'trace');
+      document.getElementById('tabContentJson').classList.toggle('active', tab === 'json');
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      refreshCollections();
+    });
+  </script>
+</body>
+</html>
+

@@ -1,65 +1,922 @@
 {
- "num_questions": 1,
- "avg_answer_precision": 0.9,
- "avg_answer_recall": 0.6923076923076923,
- "avg_context_precision": 0.0,
- "avg_context_recall": 0.0,
- "per_question": [
-  {
-   "answer_precision": 0.9,
-   "answer_recall": 0.6923076923076923,
-   "context_precision": 0.0,
-   "context_recall": 0.0,
-   "answer_detail": {
-    "matched_ids": [
-     "bp1",
-     "bp2",
-     "bp3",
-     "bp4",
-     "bp7",
-     "bp8",
-     "bp9",
-     "bp10",
-     "bp11"
-    ],
-    "missing_ids": [
-     "bp5",
-     "bp6",
-     "bp12",
-     "bp13"
-    ],
-    "extra_ids": [
-     "ap4"
-    ],
-    "benchmark_points": {
-     "bp1": "The retrieved excerpts do not contain the figure the question asks for.",
-     "bp2": "The retrieved excerpts give no FDIC statistic on the percentage increase in community banks' loan-loss allowances at CECL adoption.",
-     "bp3": "The retrieved excerpts show that the actual impact varies by institution.",
-     "bp4": "The FDIC states that the effect on allowance levels \"will depend on many factors\" [FDIC FAQ.pdf p18].",
-     "bp5": "The FDIC states that the agencies \"cannot reasonably forecast\" the effect on allowance levels [FDIC FAQ.pdf p18].",
-     "bp6": "The retrieved excerpts contain only one numerical example.",
-     "bp7": "That numerical example is illustrative.",
-     "bp8": "The numerical example shows an allowance of $150,000 under the incurred-loss method at 12/31/2021 [FDIC FAQ.pdf p32\u201333].",
-     "bp9": "The numerical example shows an allowance of $200,000 under CECL at 1/1/2022 [FDIC FAQ.pdf p32\u201333].",
-     "bp10": "The FDIC states that these dollar amounts \"are for illustrative purposes only\" [FDIC FAQ.pdf p31, fn. 55].",
-     "bp11": "The FDIC states that these dollar amounts \"are not intended to represent the amount by which an institution's allowance for credit losses may increase upon initially applying CECL\" [FDIC FAQ.pdf p31, fn. 55].",
-     "bp12": "The author does not present that example as the answer.",
-     "bp13": "The retrieved excerpts do not mention community banks specifically."
+  "num_questions_generated": 100,
+  "num_questions_ctx_judged": 100,
+  "num_questions_ans_judged": 97,
+  "model": "gemini-3.5-flash-lite",
+  "judge_ctx": "gemini-3.5-flash-lite (unmodified Evaluation.ipynb _judge_chunk_relevance)",
+  "judge_ans": "gemini-3.5-flash-lite (separate claim-level precision & recall calls)",
+  "avg_answer_precision": 0.4302,
+  "avg_answer_recall": 0.179,
+  "avg_context_precision": 0.7826,
+  "avg_context_recall_raw": 0.1751,
+  "avg_context_recall_capped": 0.1601,
+  "router_doc_precision": 0.7421,
+  "router_doc_recall": 0.7608,
+  "numeric_figure_recall": 0.1999,
+  "latency_min_s": 4.92,
+  "latency_avg_s": 10.65,
+  "latency_max_s": 68.22,
+  "cost_avg_usd": 0.001314,
+  "cost_total_usd": 0.1314,
+  "by_group": {
+    "A": {
+      "n_ans": 34,
+      "n_ctx": 36,
+      "ans_p": 0.375,
+      "ans_r": 0.1051,
+      "ctx_p": 0.6945,
+      "ctx_r": 0.2622
     },
-    "agent_points": {
-     "ap1": "The excerpts do not state a percentage increase for US community banks\u2019 loan-loss allowances on the day they adopted the lifetime expected-loss standard.",
-     "ap2": "The FDIC FAQ provides an illustrative example on p.32.",
-     "ap3": "In that illustrative example, allowance for loan and lease losses is $150,000 as of December 31, 2021.",
-     "ap4": "In that illustrative example, the allowance changes by $50,000.",
-     "ap5": "In that illustrative example, the initial allowance for credit losses on loans HFI is $200,000.",
-     "ap6": "In that illustrative example, the adoption of CECL is as of January 1, 2022.",
-     "ap7": "The FDIC FAQ states on p.31 that those dollar amounts are for illustrative purposes only.",
-     "ap8": "The FDIC FAQ states on p.31 that those dollar amounts are not intended to represent the amount by which an institution\u2019s allowance for credit losses may increase upon initially applying CECL.",
-     "ap9": "The FDIC FAQ states on p.19 that the actual effect will vary by institution.",
-     "ap10": "The FDIC FAQ states on p.19 that the actual effect will depend on many factors."
+    "B": {
+      "n_ans": 32,
+      "n_ctx": 32,
+      "ans_p": 0.3866,
+      "ans_r": 0.1713,
+      "ctx_p": 0.8554,
+      "ctx_r": 0.0931
+    },
+    "C": {
+      "n_ans": 31,
+      "n_ctx": 32,
+      "ans_p": 0.5357,
+      "ans_r": 0.268,
+      "ctx_p": 0.8089,
+      "ctx_r": 0.159
     }
-   },
-   "query": "According to the FDIC, by what percentage did US community banks' loan-loss allowances increase on the day they adopted the lifetime expected-loss standard?"
-  }
- ]
+  },
+  "ans_per_question": [
+    {
+      "id": "A01",
+      "ans_p": 0.4,
+      "ans_p_ok": 2,
+      "ans_p_tot": 5,
+      "ans_r": 0.07894736842105263,
+      "ans_r_ok": 3,
+      "ans_r_tot": 38
+    },
+    {
+      "id": "A02",
+      "ans_p": 1.0,
+      "ans_p_ok": 23,
+      "ans_p_tot": 23,
+      "ans_r": 0.3055555555555556,
+      "ans_r_ok": 11,
+      "ans_r_tot": 36
+    },
+    {
+      "id": "A03",
+      "ans_p": 1.0,
+      "ans_p_ok": 9,
+      "ans_p_tot": 9,
+      "ans_r": 0.1,
+      "ans_r_ok": 3,
+      "ans_r_tot": 30
+    },
+    {
+      "id": "A04",
+      "ans_p": 0.9375,
+      "ans_p_ok": 15,
+      "ans_p_tot": 16,
+      "ans_r": 0.6666666666666666,
+      "ans_r_ok": 12,
+      "ans_r_tot": 18
+    },
+    {
+      "id": "A05",
+      "ans_p": 0.42857142857142855,
+      "ans_p_ok": 6,
+      "ans_p_tot": 14,
+      "ans_r": 0.034482758620689655,
+      "ans_r_ok": 1,
+      "ans_r_tot": 29
+    },
+    {
+      "id": "A06",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "A07",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "A08",
+      "ans_p": 0.15,
+      "ans_p_ok": 3,
+      "ans_p_tot": 20,
+      "ans_r": 0.2727272727272727,
+      "ans_r_ok": 6,
+      "ans_r_tot": 22
+    },
+    {
+      "id": "A09",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "A10",
+      "ans_p": 0.3333333333333333,
+      "ans_p_ok": 2,
+      "ans_p_tot": 6,
+      "ans_r": 0.09090909090909091,
+      "ans_r_ok": 2,
+      "ans_r_tot": 22
+    },
+    {
+      "id": "A11",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.19047619047619047,
+      "ans_r_ok": 4,
+      "ans_r_tot": 21
+    },
+    {
+      "id": "A12",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "A13",
+      "ans_p": 0.6,
+      "ans_p_ok": 3,
+      "ans_p_tot": 5,
+      "ans_r": 0.10526315789473684,
+      "ans_r_ok": 2,
+      "ans_r_tot": 19
+    },
+    {
+      "id": "A14",
+      "ans_p": 0.5555555555555556,
+      "ans_p_ok": 5,
+      "ans_p_tot": 9,
+      "ans_r": 0.06060606060606061,
+      "ans_r_ok": 2,
+      "ans_r_tot": 33
+    },
+    {
+      "id": "A15",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "A16",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "A17",
+      "ans_p": 1.0,
+      "ans_p_ok": 12,
+      "ans_p_tot": 12,
+      "ans_r": 0.05263157894736842,
+      "ans_r_ok": 1,
+      "ans_r_tot": 19
+    },
+    {
+      "id": "A18",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "A19",
+      "ans_p": 1.0,
+      "ans_p_ok": 8,
+      "ans_p_tot": 8,
+      "ans_r": 0.14285714285714285,
+      "ans_r_ok": 4,
+      "ans_r_tot": 28
+    },
+    {
+      "id": "A21",
+      "ans_p": 1.0,
+      "ans_p_ok": 9,
+      "ans_p_tot": 9,
+      "ans_r": 0.04,
+      "ans_r_ok": 1,
+      "ans_r_tot": 25
+    },
+    {
+      "id": "A22",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 4,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "A24",
+      "ans_p": 0.7777777777777778,
+      "ans_p_ok": 7,
+      "ans_p_tot": 9,
+      "ans_r": 0.24,
+      "ans_r_ok": 6,
+      "ans_r_tot": 25
+    },
+    {
+      "id": "A25",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 1,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "A26",
+      "ans_p": 0.17647058823529413,
+      "ans_p_ok": 3,
+      "ans_p_tot": 17,
+      "ans_r": 0.038461538461538464,
+      "ans_r_ok": 1,
+      "ans_r_tot": 26
+    },
+    {
+      "id": "A27",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 3,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 28
+    },
+    {
+      "id": "A28",
+      "ans_p": 1.0,
+      "ans_p_ok": 11,
+      "ans_p_tot": 11,
+      "ans_r": 0.043478260869565216,
+      "ans_r_ok": 1,
+      "ans_r_tot": 23
+    },
+    {
+      "id": "A29",
+      "ans_p": 0.42857142857142855,
+      "ans_p_ok": 3,
+      "ans_p_tot": 7,
+      "ans_r": 0.15,
+      "ans_r_ok": 3,
+      "ans_r_tot": 20
+    },
+    {
+      "id": "A30",
+      "ans_p": 0.46153846153846156,
+      "ans_p_ok": 6,
+      "ans_p_tot": 13,
+      "ans_r": 0.21052631578947367,
+      "ans_r_ok": 4,
+      "ans_r_tot": 19
+    },
+    {
+      "id": "A31",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 24
+    },
+    {
+      "id": "A32",
+      "ans_p": 0.5,
+      "ans_p_ok": 6,
+      "ans_p_tot": 12,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "A33",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "A34",
+      "ans_p": 1.0,
+      "ans_p_ok": 1,
+      "ans_p_tot": 1,
+      "ans_r": 0.75,
+      "ans_r_ok": 3,
+      "ans_r_tot": 4
+    },
+    {
+      "id": "A35",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 3,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 3
+    },
+    {
+      "id": "A36",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "B01",
+      "ans_p": 0.875,
+      "ans_p_ok": 14,
+      "ans_p_tot": 16,
+      "ans_r": 0.631578947368421,
+      "ans_r_ok": 12,
+      "ans_r_tot": 19
+    },
+    {
+      "id": "B02",
+      "ans_p": 0.8571428571428571,
+      "ans_p_ok": 6,
+      "ans_p_tot": 7,
+      "ans_r": 0.15625,
+      "ans_r_ok": 5,
+      "ans_r_tot": 32
+    },
+    {
+      "id": "B03",
+      "ans_p": 1.0,
+      "ans_p_ok": 7,
+      "ans_p_tot": 7,
+      "ans_r": 0.047619047619047616,
+      "ans_r_ok": 1,
+      "ans_r_tot": 21
+    },
+    {
+      "id": "B04",
+      "ans_p": 0.5555555555555556,
+      "ans_p_ok": 5,
+      "ans_p_tot": 9,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 18
+    },
+    {
+      "id": "B05",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "B06",
+      "ans_p": 0.8947368421052632,
+      "ans_p_ok": 17,
+      "ans_p_tot": 19,
+      "ans_r": 0.29411764705882354,
+      "ans_r_ok": 5,
+      "ans_r_tot": 17
+    },
+    {
+      "id": "B07",
+      "ans_p": 0.3333333333333333,
+      "ans_p_ok": 7,
+      "ans_p_tot": 21,
+      "ans_r": 0.16666666666666666,
+      "ans_r_ok": 5,
+      "ans_r_tot": 30
+    },
+    {
+      "id": "B08",
+      "ans_p": 0.2857142857142857,
+      "ans_p_ok": 2,
+      "ans_p_tot": 7,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "B09",
+      "ans_p": 0.25,
+      "ans_p_ok": 4,
+      "ans_p_tot": 16,
+      "ans_r": 0.16666666666666666,
+      "ans_r_ok": 3,
+      "ans_r_tot": 18
+    },
+    {
+      "id": "B10",
+      "ans_p": 1.0,
+      "ans_p_ok": 17,
+      "ans_p_tot": 17,
+      "ans_r": 0.22727272727272727,
+      "ans_r_ok": 5,
+      "ans_r_tot": 22
+    },
+    {
+      "id": "B11",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "B12",
+      "ans_p": 0.6666666666666666,
+      "ans_p_ok": 14,
+      "ans_p_tot": 21,
+      "ans_r": 0.42857142857142855,
+      "ans_r_ok": 9,
+      "ans_r_tot": 21
+    },
+    {
+      "id": "B13",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.16666666666666666,
+      "ans_r_ok": 5,
+      "ans_r_tot": 30
+    },
+    {
+      "id": "B14",
+      "ans_p": 0.4,
+      "ans_p_ok": 2,
+      "ans_p_tot": 5,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "B15",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "B16",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "B17",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.15384615384615385,
+      "ans_r_ok": 4,
+      "ans_r_tot": 26
+    },
+    {
+      "id": "B18",
+      "ans_p": 0.4166666666666667,
+      "ans_p_ok": 5,
+      "ans_p_tot": 12,
+      "ans_r": 0.11538461538461539,
+      "ans_r_ok": 3,
+      "ans_r_tot": 26
+    },
+    {
+      "id": "B19",
+      "ans_p": 0.4,
+      "ans_p_ok": 8,
+      "ans_p_tot": 20,
+      "ans_r": 0.4375,
+      "ans_r_ok": 7,
+      "ans_r_tot": 16
+    },
+    {
+      "id": "B20",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.4444444444444444,
+      "ans_r_ok": 12,
+      "ans_r_tot": 27
+    },
+    {
+      "id": "B21",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.058823529411764705,
+      "ans_r_ok": 1,
+      "ans_r_tot": 17
+    },
+    {
+      "id": "B22",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.041666666666666664,
+      "ans_r_ok": 1,
+      "ans_r_tot": 24
+    },
+    {
+      "id": "B23",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 23
+    },
+    {
+      "id": "B24",
+      "ans_p": 0.4,
+      "ans_p_ok": 4,
+      "ans_p_tot": 10,
+      "ans_r": 0.2,
+      "ans_r_ok": 3,
+      "ans_r_tot": 15
+    },
+    {
+      "id": "B25",
+      "ans_p": 0.3076923076923077,
+      "ans_p_ok": 4,
+      "ans_p_tot": 13,
+      "ans_r": 0.4,
+      "ans_r_ok": 8,
+      "ans_r_tot": 20
+    },
+    {
+      "id": "B26",
+      "ans_p": 0.5,
+      "ans_p_ok": 1,
+      "ans_p_tot": 2,
+      "ans_r": 0.05,
+      "ans_r_ok": 1,
+      "ans_r_tot": 20
+    },
+    {
+      "id": "B27",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 9,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 7
+    },
+    {
+      "id": "B28",
+      "ans_p": 0.42857142857142855,
+      "ans_p_ok": 3,
+      "ans_p_tot": 7,
+      "ans_r": 0.045454545454545456,
+      "ans_r_ok": 1,
+      "ans_r_tot": 22
+    },
+    {
+      "id": "B29",
+      "ans_p": 0.8,
+      "ans_p_ok": 4,
+      "ans_p_tot": 5,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "B30",
+      "ans_p": 1.0,
+      "ans_p_ok": 1,
+      "ans_p_tot": 1,
+      "ans_r": 0.25,
+      "ans_r_ok": 1,
+      "ans_r_tot": 4
+    },
+    {
+      "id": "B31",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "B32",
+      "ans_p": 1.0,
+      "ans_p_ok": 1,
+      "ans_p_tot": 1,
+      "ans_r": 1.0,
+      "ans_r_ok": 1,
+      "ans_r_tot": 1
+    },
+    {
+      "id": "C01",
+      "ans_p": 0.8888888888888888,
+      "ans_p_ok": 16,
+      "ans_p_tot": 18,
+      "ans_r": 0.4375,
+      "ans_r_ok": 14,
+      "ans_r_tot": 32
+    },
+    {
+      "id": "C02",
+      "ans_p": 1.0,
+      "ans_p_ok": 17,
+      "ans_p_tot": 17,
+      "ans_r": 0.35294117647058826,
+      "ans_r_ok": 6,
+      "ans_r_tot": 17
+    },
+    {
+      "id": "C03",
+      "ans_p": 0.9,
+      "ans_p_ok": 9,
+      "ans_p_tot": 10,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "C04",
+      "ans_p": 1.0,
+      "ans_p_ok": 27,
+      "ans_p_tot": 27,
+      "ans_r": 0.5,
+      "ans_r_ok": 18,
+      "ans_r_tot": 36
+    },
+    {
+      "id": "C05",
+      "ans_p": 0.9333333333333333,
+      "ans_p_ok": 14,
+      "ans_p_tot": 15,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "C06",
+      "ans_p": 1.0,
+      "ans_p_ok": 15,
+      "ans_p_tot": 15,
+      "ans_r": 0.325,
+      "ans_r_ok": 13,
+      "ans_r_tot": 40
+    },
+    {
+      "id": "C07",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.21739130434782608,
+      "ans_r_ok": 5,
+      "ans_r_tot": 23
+    },
+    {
+      "id": "C08",
+      "ans_p": 0.4444444444444444,
+      "ans_p_ok": 8,
+      "ans_p_tot": 18,
+      "ans_r": 0.4,
+      "ans_r_ok": 8,
+      "ans_r_tot": 20
+    },
+    {
+      "id": "C09",
+      "ans_p": 1.0,
+      "ans_p_ok": 11,
+      "ans_p_tot": 11,
+      "ans_r": 0.8,
+      "ans_r_ok": 16,
+      "ans_r_tot": 20
+    },
+    {
+      "id": "C10",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.4090909090909091,
+      "ans_r_ok": 9,
+      "ans_r_tot": 22
+    },
+    {
+      "id": "C11",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.2916666666666667,
+      "ans_r_ok": 7,
+      "ans_r_tot": 24
+    },
+    {
+      "id": "C13",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "C14",
+      "ans_p": 0.625,
+      "ans_p_ok": 5,
+      "ans_p_tot": 8,
+      "ans_r": 0.22727272727272727,
+      "ans_r_ok": 5,
+      "ans_r_tot": 22
+    },
+    {
+      "id": "C15",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "C16",
+      "ans_p": 0.7857142857142857,
+      "ans_p_ok": 11,
+      "ans_p_tot": 14,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "C17",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "C18",
+      "ans_p": 1.0,
+      "ans_p_ok": 20,
+      "ans_p_tot": 20,
+      "ans_r": 0.2692307692307692,
+      "ans_r_ok": 7,
+      "ans_r_tot": 26
+    },
+    {
+      "id": "C19",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.2777777777777778,
+      "ans_r_ok": 5,
+      "ans_r_tot": 18
+    },
+    {
+      "id": "C20",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "C21",
+      "ans_p": 1.0,
+      "ans_p_ok": 5,
+      "ans_p_tot": 5,
+      "ans_r": 0.3333333333333333,
+      "ans_r_ok": 6,
+      "ans_r_tot": 18
+    },
+    {
+      "id": "C22",
+      "ans_p": 1.0,
+      "ans_p_ok": 18,
+      "ans_p_tot": 18,
+      "ans_r": 0.4642857142857143,
+      "ans_r_ok": 13,
+      "ans_r_tot": 28
+    },
+    {
+      "id": "C23",
+      "ans_p": 0.9285714285714286,
+      "ans_p_ok": 13,
+      "ans_p_tot": 14,
+      "ans_r": 0.25,
+      "ans_r_ok": 5,
+      "ans_r_tot": 20
+    },
+    {
+      "id": "C24",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 2,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "C25",
+      "ans_p": 0.75,
+      "ans_p_ok": 6,
+      "ans_p_tot": 8,
+      "ans_r": 0.17391304347826086,
+      "ans_r_ok": 4,
+      "ans_r_tot": 23
+    },
+    {
+      "id": "C26",
+      "ans_p": 0.6363636363636364,
+      "ans_p_ok": 7,
+      "ans_p_tot": 11,
+      "ans_r": 0.08333333333333333,
+      "ans_r_ok": 2,
+      "ans_r_tot": 24
+    },
+    {
+      "id": "C27",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.4827586206896552,
+      "ans_r_ok": 14,
+      "ans_r_tot": 29
+    },
+    {
+      "id": "C28",
+      "ans_p": 0.7142857142857143,
+      "ans_p_ok": 15,
+      "ans_p_tot": 21,
+      "ans_r": 0.2631578947368421,
+      "ans_r_ok": 5,
+      "ans_r_tot": 19
+    },
+    {
+      "id": "C29",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.0,
+      "ans_r_ok": 0,
+      "ans_r_tot": 0
+    },
+    {
+      "id": "C30",
+      "ans_p": 0.0,
+      "ans_p_ok": 0,
+      "ans_p_tot": 0,
+      "ans_r": 0.5,
+      "ans_r_ok": 2,
+      "ans_r_tot": 4
+    },
+    {
+      "id": "C31",
+      "ans_p": 1.0,
+      "ans_p_ok": 1,
+      "ans_p_tot": 1,
+      "ans_r": 1.0,
+      "ans_r_ok": 1,
+      "ans_r_tot": 1
+    },
+    {
+      "id": "C32",
+      "ans_p": 1.0,
+      "ans_p_ok": 1,
+      "ans_p_tot": 1,
+      "ans_r": 0.25,
+      "ans_r_ok": 1,
+      "ans_r_tot": 4
+    }
+  ]
 }

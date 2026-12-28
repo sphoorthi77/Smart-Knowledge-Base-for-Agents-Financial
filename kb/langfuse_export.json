@@ -2,39 +2,57 @@
   "export_metadata": {
     "project": "Smart Knowledge Base for Agents",
     "format": "langfuse_trace_export_v2",
-    "exported_at": "2026-10-24T03:43:33.146262Z",
+    "exported_at": "2026-12-28T13:02:07.128700Z",
     "total_queries_evaluated": 100,
     "summary_metrics": {
-      "total_cost_usd": 0.530817,
-      "avg_cost_per_query_usd": 0.005308,
-      "avg_latency_per_query_seconds": 80.01
+      "total_cost_usd": 0.352638,
+      "avg_cost_per_query_usd": 0.003526,
+      "avg_latency_per_query_seconds": 30.43
     }
   },
   "traces": [
     {
-      "id": "trace-A01-1792793613",
+      "id": "trace-A01-1798443127",
       "name": "kb_query_A01",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "A01",
         "collection": "dev",
-        "retrieved_chunks": 29,
+        "retrieved_chunks": 80,
         "selected_docs": [
           "Integrated Annual Report 2025-26 Gammon India Limited.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 100.74,
-        "total_cost_usd": 0.007295
+        "latency_seconds": 59.19,
+        "total_cost_usd": 0.010582
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-A02-1792793613",
+      "id": "trace-A02-1798443127",
       "name": "kb_query_A02",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "A02",
+        "collection": "dev",
+        "retrieved_chunks": 39,
+        "selected_docs": [
+          "Integrated Annual Report 2025-26 Gammon India Limited.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 28.46,
+        "total_cost_usd": 0.002941
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-A03-1798443127",
+      "name": "kb_query_A03",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "A03",
         "collection": "dev",
         "retrieved_chunks": 35,
         "selected_docs": [
@@ -42,572 +60,523 @@
         ]
       },
       "metrics": {
-        "latency_seconds": 87.43,
-        "total_cost_usd": 0.007219
+        "latency_seconds": 21.72,
+        "total_cost_usd": 0.004524
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-A03-1792793613",
-      "name": "kb_query_A03",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "A03",
-        "collection": "dev",
-        "retrieved_chunks": 20,
-        "selected_docs": [
-          "Integrated Annual Report 2025-26 Gammon India Limited.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 79.95,
-        "total_cost_usd": 0.004736
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-A04-1792793613",
+      "id": "trace-A04-1798443127",
       "name": "kb_query_A04",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "A04",
         "collection": "dev",
-        "retrieved_chunks": 9,
+        "retrieved_chunks": 32,
         "selected_docs": [
           "Inox Wind_Annual Report FY 2026.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 63.77,
-        "total_cost_usd": 0.005445
+        "latency_seconds": 37.38,
+        "total_cost_usd": 0.005952
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-A05-1792793613",
+      "id": "trace-A05-1798443127",
       "name": "kb_query_A05",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "A05",
         "collection": "dev",
-        "retrieved_chunks": 24,
+        "retrieved_chunks": 80,
         "selected_docs": [
           "Inox Wind_Annual Report FY 2026.pdf",
           "BaselFramework.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 76.4,
-        "total_cost_usd": 0.0064
+        "latency_seconds": 39.93,
+        "total_cost_usd": 0.010489
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-A06-1792793613",
+      "id": "trace-A06-1798443127",
       "name": "kb_query_A06",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "A06",
         "collection": "dev",
-        "retrieved_chunks": 6,
+        "retrieved_chunks": 11,
         "selected_docs": [
           "CEATIntegratedAnnualReport2526Re.pdf",
           "GRM Overseas_Annual Report FY 2025.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 43.33,
-        "total_cost_usd": 0.003469
+        "latency_seconds": 46.61,
+        "total_cost_usd": 0.001528
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-A07-1792793613",
+      "id": "trace-A07-1798443127",
       "name": "kb_query_A07",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "A07",
         "collection": "dev",
-        "retrieved_chunks": 15,
+        "retrieved_chunks": 11,
         "selected_docs": [
           "CEATIntegratedAnnualReport2526Re.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 43.36,
-        "total_cost_usd": 0.00393
+        "latency_seconds": 32.43,
+        "total_cost_usd": 0.002942
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-A08-1792793613",
+      "id": "trace-A08-1798443127",
       "name": "kb_query_A08",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "A08",
         "collection": "dev",
-        "retrieved_chunks": 11,
+        "retrieved_chunks": 21,
         "selected_docs": [
-          "Refex Industries_Annual Report FY 202526.pdf",
-          "Bhadora Industries_Annual Report.pdf"
+          "Refex Industries_Annual Report FY 202526.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 66.7,
-        "total_cost_usd": 0.005231
+        "latency_seconds": 50.49,
+        "total_cost_usd": 0.003003
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-A09-1792793613",
+      "id": "trace-A09-1798443127",
       "name": "kb_query_A09",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "A09",
         "collection": "dev",
+        "retrieved_chunks": 16,
+        "selected_docs": [
+          "Refex Industries_Annual Report FY 202526.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 29.01,
+        "total_cost_usd": 0.002066
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-A10-1798443127",
+      "name": "kb_query_A10",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "A10",
+        "collection": "dev",
+        "retrieved_chunks": 27,
+        "selected_docs": [
+          "Refex Industries_Annual Report FY 202526.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 22.8,
+        "total_cost_usd": 0.004418
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-A11-1798443127",
+      "name": "kb_query_A11",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "A11",
+        "collection": "dev",
+        "retrieved_chunks": 30,
+        "selected_docs": [
+          "BSF-2025 Integrated Annual Report.pdf",
+          "SAMA_EN_3575_VER1.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 11.07,
+        "total_cost_usd": 0.002378
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-A12-1798443127",
+      "name": "kb_query_A12",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "A12",
+        "collection": "dev",
+        "retrieved_chunks": 15,
+        "selected_docs": [
+          "BSF-2025 Integrated Annual Report.pdf",
+          "SAMA_EN_3575_VER1.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 23.48,
+        "total_cost_usd": 0.001942
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-A13-1798443127",
+      "name": "kb_query_A13",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "A13",
+        "collection": "dev",
+        "retrieved_chunks": 30,
+        "selected_docs": [
+          "BSF-2025 Integrated Annual Report.pdf",
+          "SAMA_EN_3575_VER1.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 18.33,
+        "total_cost_usd": 0.003019
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-A14-1798443127",
+      "name": "kb_query_A14",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "A14",
+        "collection": "dev",
+        "retrieved_chunks": 20,
+        "selected_docs": [
+          "aldar_annual_report_2024.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 20.58,
+        "total_cost_usd": 0.002905
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-A15-1798443127",
+      "name": "kb_query_A15",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "A15",
+        "collection": "dev",
         "retrieved_chunks": 11,
         "selected_docs": [
-          "Refex Industries_Annual Report FY 202526.pdf",
+          "aldar_annual_report_2024.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 24.15,
+        "total_cost_usd": 0.002563
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-A16-1798443127",
+      "name": "kb_query_A16",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "A16",
+        "collection": "dev",
+        "retrieved_chunks": 23,
+        "selected_docs": [
+          "Metal Coatings_Annual Report FY 2025.pdf",
+          "Metal Coatings_Annual Report FY 2026.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 97.48,
+        "total_cost_usd": 0.003492
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-A17-1798443127",
+      "name": "kb_query_A17",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "A17",
+        "collection": "dev",
+        "retrieved_chunks": 21,
+        "selected_docs": [
+          "Metal Coatings_Annual Report FY 2025.pdf",
+          "Metal Coatings_Annual Report FY 2026.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 23.54,
+        "total_cost_usd": 0.003957
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-A18-1798443127",
+      "name": "kb_query_A18",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "A18",
+        "collection": "dev",
+        "retrieved_chunks": 10,
+        "selected_docs": [
+          "Metal Coatings_Annual Report FY 2025.pdf",
+          "Metal Coatings_Annual Report FY 2026.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 30.24,
+        "total_cost_usd": 0.001831
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-A19-1798443127",
+      "name": "kb_query_A19",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "A19",
+        "collection": "dev",
+        "retrieved_chunks": 29,
+        "selected_docs": [
+          "Metal Coatings_Annual Report FY 2025.pdf",
+          "Metal Coatings_Annual Report FY 2026.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 39.68,
+        "total_cost_usd": 0.003344
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-A20-1798443127",
+      "name": "kb_query_A20",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "A20",
+        "collection": "dev",
+        "retrieved_chunks": 11,
+        "selected_docs": [
           "Bhadora Industries_Annual Report.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 24.37,
-        "total_cost_usd": 0.002467
+        "latency_seconds": 27.3,
+        "total_cost_usd": 0.002366
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-A10-1792793613",
-      "name": "kb_query_A10",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "A10",
-        "collection": "dev",
-        "retrieved_chunks": 17,
-        "selected_docs": [
-          "Refex Industries_Annual Report FY 202526.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 55.73,
-        "total_cost_usd": 0.004939
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-A11-1792793613",
-      "name": "kb_query_A11",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "A11",
-        "collection": "dev",
-        "retrieved_chunks": 4,
-        "selected_docs": [
-          "BSF-2025 Integrated Annual Report.pdf",
-          "91fr14952.pdf",
-          "fact-sheet-SUMMARY.pdf",
-          "FDIC FAQ.pdf",
-          "FDIC Interagency CECL Statement.pdf",
-          "SAMA_EN_3575_VER1.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 39.93,
-        "total_cost_usd": 0.003633
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-A12-1792793613",
-      "name": "kb_query_A12",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "A12",
-        "collection": "dev",
-        "retrieved_chunks": 7,
-        "selected_docs": [
-          "BSF-2025 Integrated Annual Report.pdf",
-          "SAMA_EN_3575_VER1.pdf",
-          "Implementation Handbook.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 51.21,
-        "total_cost_usd": 0.004251
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-A13-1792793613",
-      "name": "kb_query_A13",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "A13",
-        "collection": "dev",
-        "retrieved_chunks": 3,
-        "selected_docs": [
-          "BSF-2025 Integrated Annual Report.pdf",
-          "ASU_2016-13.pdf",
-          "FDIC FAQ.pdf",
-          "Markov_Functional_CCY_Model.pdf",
-          "SAMA_EN_3575_VER1.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 41.27,
-        "total_cost_usd": 0.003402
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-A14-1792793613",
-      "name": "kb_query_A14",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "A14",
-        "collection": "dev",
-        "retrieved_chunks": 15,
-        "selected_docs": [
-          "aldar_annual_report_2024.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 51.09,
-        "total_cost_usd": 0.004836
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-A15-1792793613",
-      "name": "kb_query_A15",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "A15",
-        "collection": "dev",
-        "retrieved_chunks": 14,
-        "selected_docs": [
-          "aldar_annual_report_2024.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 50.62,
-        "total_cost_usd": 0.004705
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-A16-1792793613",
-      "name": "kb_query_A16",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "A16",
-        "collection": "dev",
-        "retrieved_chunks": 9,
-        "selected_docs": [
-          "Metal Coatings_Annual Report FY 2025.pdf",
-          "Metal Coatings_Annual Report FY 2026.pdf",
-          "2f_lmf.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 44.13,
-        "total_cost_usd": 0.004003
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-A17-1792793613",
-      "name": "kb_query_A17",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "A17",
-        "collection": "dev",
-        "retrieved_chunks": 20,
-        "selected_docs": [
-          "Metal Coatings_Annual Report FY 2025.pdf",
-          "Metal Coatings_Annual Report FY 2026.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 51.84,
-        "total_cost_usd": 0.004854
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-A18-1792793613",
-      "name": "kb_query_A18",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "A18",
-        "collection": "dev",
-        "retrieved_chunks": 4,
-        "selected_docs": [
-          "Metal Coatings_Annual Report FY 2025.pdf",
-          "Metal Coatings_Annual Report FY 2026.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 40.16,
-        "total_cost_usd": 0.003967
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-A19-1792793613",
-      "name": "kb_query_A19",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "A19",
-        "collection": "dev",
-        "retrieved_chunks": 30,
-        "selected_docs": [
-          "Metal Coatings_Annual Report FY 2025.pdf",
-          "Metal Coatings_Annual Report FY 2026.pdf",
-          "10.1515_econ-2022-0073 (1).pdf",
-          "2f_lmf.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 71.4,
-        "total_cost_usd": 0.006792
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-A20-1792793613",
-      "name": "kb_query_A20",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "A20",
-        "collection": "dev",
-        "retrieved_chunks": 8,
-        "selected_docs": [
-          "Bhadora Industries_Annual Report.pdf",
-          "Refex Industries_Annual Report FY 202526.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 35.13,
-        "total_cost_usd": 0.003788
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-A21-1792793613",
+      "id": "trace-A21-1798443127",
       "name": "kb_query_A21",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "A21",
         "collection": "dev",
-        "retrieved_chunks": 9,
+        "retrieved_chunks": 38,
         "selected_docs": [
-          "Bhadora Industries_Annual Report.pdf",
-          "ASU_2016-13.pdf",
-          "FDIC FAQ.pdf",
-          "Implementation Handbook.pdf",
-          "Metal Coatings_Annual Report FY 2026.pdf",
-          "Refex Industries_Annual Report FY 202526.pdf"
+          "Bhadora Industries_Annual Report.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 68.23,
-        "total_cost_usd": 0.005251
+        "latency_seconds": 23.14,
+        "total_cost_usd": 0.002164
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-A22-1792793613",
+      "id": "trace-A22-1798443127",
       "name": "kb_query_A22",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "A22",
         "collection": "dev",
-        "retrieved_chunks": 8,
+        "retrieved_chunks": 32,
         "selected_docs": [
           "GRM Overseas_Annual Report FY 2025.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 38.92,
-        "total_cost_usd": 0.00399
+        "latency_seconds": 36.17,
+        "total_cost_usd": 0.006062
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-A23-1792793613",
+      "id": "trace-A23-1798443127",
       "name": "kb_query_A23",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "A23",
         "collection": "dev",
-        "retrieved_chunks": 15,
+        "retrieved_chunks": 21,
         "selected_docs": [
-          "infosys-ar-26.pdf",
-          "FDIC Interagency CECL Statement.pdf",
-          "comparisonpaper.pdf"
+          "infosys-ar-26.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 47.11,
-        "total_cost_usd": 0.004421
+        "latency_seconds": 25.61,
+        "total_cost_usd": 0.003711
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-A24-1792793613",
+      "id": "trace-A24-1798443127",
       "name": "kb_query_A24",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "A24",
         "collection": "dev",
-        "retrieved_chunks": 10,
+        "retrieved_chunks": 22,
         "selected_docs": [
           "CEATIntegratedAnnualReport2526Re.pdf",
           "GRM Overseas_Annual Report FY 2025.pdf",
           "Inox Wind_Annual Report FY 2026.pdf",
           "Metal Coatings_Annual Report FY 2026.pdf",
           "Refex Industries_Annual Report FY 202526.pdf",
-          "Metal Coatings_Annual Report FY 2025.pdf",
-          "10.1515_econ-2022-0073 (1).pdf",
-          "comparisonpaper.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 79.37,
-        "total_cost_usd": 0.006703
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-A25-1792793613",
-      "name": "kb_query_A25",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "A25",
-        "collection": "dev",
-        "retrieved_chunks": 27,
-        "selected_docs": [
-          "Bhadora Industries_Annual Report.pdf",
-          "CEATIntegratedAnnualReport2526Re.pdf",
-          "GRM Overseas_Annual Report FY 2025.pdf",
-          "Inox Wind_Annual Report FY 2026.pdf",
-          "Integrated Annual Report 2025-26 Gammon India Limited.pdf",
-          "Metal Coatings_Annual Report FY 2025.pdf",
-          "Metal Coatings_Annual Report FY 2026.pdf",
-          "Refex Industries_Annual Report FY 202526.pdf",
-          "91fr14908.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 188.02,
-        "total_cost_usd": 0.010265
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-A26-1792793613",
-      "name": "kb_query_A26",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "A26",
-        "collection": "dev",
-        "retrieved_chunks": 36,
-        "selected_docs": [
-          "Refex Industries_Annual Report FY 202526.pdf",
-          "Inox Wind_Annual Report FY 2026.pdf",
-          "Metal Coatings_Annual Report FY 2026.pdf",
-          "GRM Overseas_Annual Report FY 2025.pdf",
           "Metal Coatings_Annual Report FY 2025.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 60.12,
-        "total_cost_usd": 0.005757
+        "latency_seconds": 40.56,
+        "total_cost_usd": 0.003845
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-A27-1792793613",
+      "id": "trace-A25-1798443127",
+      "name": "kb_query_A25",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "A25",
+        "collection": "dev",
+        "retrieved_chunks": 40,
+        "selected_docs": [
+          "Bhadora Industries_Annual Report.pdf",
+          "CEATIntegratedAnnualReport2526Re.pdf",
+          "GRM Overseas_Annual Report FY 2025.pdf",
+          "Inox Wind_Annual Report FY 2026.pdf",
+          "Integrated Annual Report 2025-26 Gammon India Limited.pdf",
+          "Metal Coatings_Annual Report FY 2025.pdf",
+          "Metal Coatings_Annual Report FY 2026.pdf",
+          "Refex Industries_Annual Report FY 202526.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 47.24,
+        "total_cost_usd": 0.004461
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-A26-1798443127",
+      "name": "kb_query_A26",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "A26",
+        "collection": "dev",
+        "retrieved_chunks": 39,
+        "selected_docs": [
+          "Bhadora Industries_Annual Report.pdf",
+          "GRM Overseas_Annual Report FY 2025.pdf",
+          "Inox Wind_Annual Report FY 2026.pdf",
+          "Metal Coatings_Annual Report FY 2025.pdf",
+          "Metal Coatings_Annual Report FY 2026.pdf",
+          "Refex Industries_Annual Report FY 202526.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 48.8,
+        "total_cost_usd": 0.007453
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-A27-1798443127",
       "name": "kb_query_A27",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "A27",
         "collection": "dev",
-        "retrieved_chunks": 15,
+        "retrieved_chunks": 20,
         "selected_docs": [
           "Bhadora Industries_Annual Report.pdf",
           "GRM Overseas_Annual Report FY 2025.pdf",
           "Inox Wind_Annual Report FY 2026.pdf",
-          "Refex Industries_Annual Report FY 202526.pdf",
-          "91fr14908.pdf"
+          "Refex Industries_Annual Report FY 202526.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 81.29,
-        "total_cost_usd": 0.006651
+        "latency_seconds": 36.51,
+        "total_cost_usd": 0.002497
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-A28-1792793613",
+      "id": "trace-A28-1798443127",
       "name": "kb_query_A28",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "A28",
         "collection": "dev",
-        "retrieved_chunks": 8,
+        "retrieved_chunks": 20,
         "selected_docs": [
-          "Refex Industries_Annual Report FY 202526.pdf",
+          "Inox Wind_Annual Report FY 2026.pdf",
           "Integrated Annual Report 2025-26 Gammon India Limited.pdf",
-          "infosys-ar-26.pdf",
-          "91fr14908.pdf",
-          "ASU_2016-13.pdf",
-          "BCBS-Basel-Endgame.pdf",
-          "Implementation Handbook.pdf",
-          "Metal Coatings_Annual Report FY 2026.pdf"
+          "Refex Industries_Annual Report FY 202526.pdf",
+          "infosys-ar-26.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 65.75,
-        "total_cost_usd": 0.004076
+        "latency_seconds": 35.38,
+        "total_cost_usd": 0.00273
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-A29-1792793613",
+      "id": "trace-A29-1798443127",
       "name": "kb_query_A29",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "A29",
         "collection": "dev",
-        "retrieved_chunks": 6,
+        "retrieved_chunks": 42,
         "selected_docs": [
           "CEATIntegratedAnnualReport2526Re.pdf",
           "Inox Wind_Annual Report FY 2026.pdf",
-          "Refex Industries_Annual Report FY 202526.pdf",
           "Metal Coatings_Annual Report FY 2026.pdf",
-          "Metal Coatings_Annual Report FY 2025.pdf",
-          "ASU_2016-13.pdf",
-          "FDIC FAQ.pdf",
-          "Implementation Handbook.pdf"
+          "Refex Industries_Annual Report FY 202526.pdf",
+          "Metal Coatings_Annual Report FY 2025.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 53.94,
-        "total_cost_usd": 0.004084
+        "latency_seconds": 30.83,
+        "total_cost_usd": 0.005392
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-A30-1792793613",
+      "id": "trace-A30-1798443127",
       "name": "kb_query_A30",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "A30",
         "collection": "dev",
-        "retrieved_chunks": 7,
+        "retrieved_chunks": 39,
         "selected_docs": [
           "BSF-2025 Integrated Annual Report.pdf",
           "aldar_annual_report_2024.pdf",
@@ -615,19 +584,19 @@
         ]
       },
       "metrics": {
-        "latency_seconds": 55.51,
-        "total_cost_usd": 0.003916
+        "latency_seconds": 41.68,
+        "total_cost_usd": 0.005314
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-A31-1792793613",
+      "id": "trace-A31-1798443127",
       "name": "kb_query_A31",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "A31",
         "collection": "dev",
-        "retrieved_chunks": 6,
+        "retrieved_chunks": 23,
         "selected_docs": [
           "BSF-2025 Integrated Annual Report.pdf",
           "aldar_annual_report_2024.pdf",
@@ -635,311 +604,282 @@
         ]
       },
       "metrics": {
-        "latency_seconds": 28.57,
-        "total_cost_usd": 0.0027
+        "latency_seconds": 43.44,
+        "total_cost_usd": 0.004058
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-A32-1792793613",
+      "id": "trace-A32-1798443127",
       "name": "kb_query_A32",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "A32",
         "collection": "dev",
-        "retrieved_chunks": 16,
+        "retrieved_chunks": 44,
         "selected_docs": [
-          "infosys-ar-26.pdf",
-          "CEATIntegratedAnnualReport2526Re.pdf",
           "BSF-2025 Integrated Annual Report.pdf",
+          "CEATIntegratedAnnualReport2526Re.pdf",
           "aldar_annual_report_2024.pdf",
+          "infosys-ar-26.pdf",
           "SAMA_EN_3575_VER1.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 78.23,
-        "total_cost_usd": 0.006053
+        "latency_seconds": 35.55,
+        "total_cost_usd": 0.005416
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-A33-1792793613",
+      "id": "trace-A33-1798443127",
       "name": "kb_query_A33",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "A33",
         "collection": "dev",
-        "retrieved_chunks": 2,
+        "retrieved_chunks": 6,
         "selected_docs": [
-          "Refex Industries_Annual Report FY 202526.pdf",
-          "Bhadora Industries_Annual Report.pdf"
+          "Refex Industries_Annual Report FY 202526.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 10.96,
-        "total_cost_usd": 0.001115
+        "latency_seconds": 13.42,
+        "total_cost_usd": 0.000962
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-A34-1792793613",
+      "id": "trace-A34-1798443127",
       "name": "kb_query_A34",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "A34",
         "collection": "dev",
-        "retrieved_chunks": 8,
+        "retrieved_chunks": 12,
         "selected_docs": [
           "BSF-2025 Integrated Annual Report.pdf",
-          "Bhadora Industries_Annual Report.pdf",
-          "CEATIntegratedAnnualReport2526Re.pdf",
-          "FASB ASC 326 Update.pdf",
-          "Inox Wind_Annual Report FY 2026.pdf",
-          "Integrated Annual Report 2025-26 Gammon India Limited.pdf",
-          "Metal Coatings_Annual Report FY 2026.pdf",
-          "Refex Industries_Annual Report FY 202526.pdf",
-          "SAMA_EN_3575_VER1.pdf",
-          "infosys-ar-26.pdf"
+          "SAMA_EN_3575_VER1.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 9.51,
-        "total_cost_usd": 0.001247
+        "latency_seconds": 9.84,
+        "total_cost_usd": 0.001226
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-A35-1792793613",
+      "id": "trace-A35-1798443127",
       "name": "kb_query_A35",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "A35",
         "collection": "dev",
-        "retrieved_chunks": 8,
+        "retrieved_chunks": 12,
         "selected_docs": [
-          "infosys-ar-26.pdf",
-          "BCBS-Basel-Endgame.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 11.64,
-        "total_cost_usd": 0.001156
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-A36-1792793613",
-      "name": "kb_query_A36",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "A36",
-        "collection": "dev",
-        "retrieved_chunks": 8,
-        "selected_docs": [
-          "aldar_annual_report_2024.pdf",
-          "Bhadora Industries_Annual Report.pdf",
-          "BSF-2025 Integrated Annual Report.pdf",
-          "CEATIntegratedAnnualReport2526Re.pdf",
-          "FASB ASC 326 Update.pdf",
-          "GRM Overseas_Annual Report FY 2025.pdf",
-          "Inox Wind_Annual Report FY 2026.pdf",
-          "Integrated Annual Report 2025-26 Gammon India Limited.pdf",
-          "Metal Coatings_Annual Report FY 2025.pdf",
-          "Metal Coatings_Annual Report FY 2026.pdf",
-          "Refex Industries_Annual Report FY 202526.pdf",
           "infosys-ar-26.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 12.94,
-        "total_cost_usd": 0.001426
+        "latency_seconds": 9.09,
+        "total_cost_usd": 0.000956
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B01-1792793613",
-      "name": "kb_query_B01",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "id": "trace-A36-1798443127",
+      "name": "kb_query_A36",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
-        "question_id": "B01",
-        "collection": "dev",
-        "retrieved_chunks": 5,
-        "selected_docs": [
-          "BCBS-Basel-Endgame.pdf",
-          "91fr14952.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 51.71,
-        "total_cost_usd": 0.003856
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-B02-1792793613",
-      "name": "kb_query_B02",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "B02",
-        "collection": "dev",
-        "retrieved_chunks": 14,
-        "selected_docs": [
-          "BCBS-Basel-Endgame.pdf",
-          "BaselFramework.pdf",
-          "91fr14908.pdf",
-          "91fr14952.pdf",
-          "board-memo-basel-gsib-standardized-approach.pdf",
-          "fact-sheet-SUMMARY.pdf",
-          "FASB ASC 326 Update.pdf",
-          "comparisonpaper.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 110.1,
-        "total_cost_usd": 0.009046
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-B03-1792793613",
-      "name": "kb_query_B03",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "B03",
+        "question_id": "A36",
         "collection": "dev",
         "retrieved_chunks": 22,
         "selected_docs": [
-          "91fr14952.pdf",
-          "BCBS-Basel-Endgame.pdf",
-          "BaselFramework.pdf",
-          "board-memo-basel-gsib-standardized-approach.pdf",
-          "fact-sheet-SUMMARY.pdf",
-          "10.1515_econ-2022-0073 (1).pdf"
+          "aldar_annual_report_2024.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 191.91,
-        "total_cost_usd": 0.00972
+        "latency_seconds": 16.39,
+        "total_cost_usd": 0.002683
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B04-1792793613",
+      "id": "trace-B01-1798443127",
+      "name": "kb_query_B01",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "B01",
+        "collection": "dev",
+        "retrieved_chunks": 34,
+        "selected_docs": [
+          "BCBS-Basel-Endgame.pdf",
+          "BaselFramework.pdf",
+          "board-memo-basel-gsib-standardized-approach.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 24.62,
+        "total_cost_usd": 0.004066
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-B02-1798443127",
+      "name": "kb_query_B02",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "B02",
+        "collection": "dev",
+        "retrieved_chunks": 21,
+        "selected_docs": [
+          "91fr14908.pdf",
+          "91fr14952.pdf",
+          "BaselFramework.pdf",
+          "fact-sheet-SUMMARY.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 33.96,
+        "total_cost_usd": 0.002588
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-B03-1798443127",
+      "name": "kb_query_B03",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "B03",
+        "collection": "dev",
+        "retrieved_chunks": 20,
+        "selected_docs": [
+          "91fr14908.pdf",
+          "91fr14952.pdf",
+          "BCBS-Basel-Endgame.pdf",
+          "board-memo-basel-gsib-standardized-approach.pdf",
+          "fact-sheet-SUMMARY.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 29.1,
+        "total_cost_usd": 0.001682
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-B04-1798443127",
       "name": "kb_query_B04",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "B04",
         "collection": "dev",
         "retrieved_chunks": 20,
         "selected_docs": [
+          "91fr14908.pdf",
+          "91fr14952.pdf",
           "board-memo-basel-gsib-standardized-approach.pdf",
           "fact-sheet-SUMMARY.pdf",
-          "gsib-memo-change-summary.pdf",
-          "91fr14952.pdf"
+          "gsib-memo-change-summary.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 113.69,
-        "total_cost_usd": 0.007198
+        "latency_seconds": 37.0,
+        "total_cost_usd": 0.001672
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B05-1792793613",
+      "id": "trace-B05-1798443127",
       "name": "kb_query_B05",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "B05",
         "collection": "dev",
-        "retrieved_chunks": 6,
+        "retrieved_chunks": 18,
         "selected_docs": [
           "91fr14908.pdf",
           "91fr14952.pdf",
           "BCBS-Basel-Endgame.pdf",
-          "BCBS-MarketRisk.pdf",
           "BaselFramework.pdf",
           "board-memo-basel-gsib-standardized-approach.pdf",
           "fact-sheet-SUMMARY.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 91.76,
-        "total_cost_usd": 0.005698
+        "latency_seconds": 18.67,
+        "total_cost_usd": 0.001568
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B06-1792793613",
+      "id": "trace-B06-1798443127",
       "name": "kb_query_B06",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "B06",
         "collection": "dev",
-        "retrieved_chunks": 20,
+        "retrieved_chunks": 22,
         "selected_docs": [
           "BCBS-Basel-Endgame.pdf",
           "BaselFramework.pdf",
-          "91fr14952.pdf",
           "board-memo-basel-gsib-standardized-approach.pdf",
           "fact-sheet-SUMMARY.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 125.56,
-        "total_cost_usd": 0.007418
+        "latency_seconds": 37.5,
+        "total_cost_usd": 0.002037
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B07-1792793613",
+      "id": "trace-B07-1798443127",
       "name": "kb_query_B07",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "B07",
         "collection": "dev",
-        "retrieved_chunks": 23,
+        "retrieved_chunks": 80,
         "selected_docs": [
           "BCBS-MarketRisk.pdf",
-          "91fr14952.pdf",
-          "10.1515_econ-2022-0073 (1).pdf",
-          "FDIC Interagency CECL Statement.pdf"
+          "91fr14952.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 118.47,
-        "total_cost_usd": 0.009546
+        "latency_seconds": 43.44,
+        "total_cost_usd": 0.006462
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B08-1792793613",
+      "id": "trace-B08-1798443127",
       "name": "kb_query_B08",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "B08",
         "collection": "dev",
-        "retrieved_chunks": 9,
+        "retrieved_chunks": 10,
         "selected_docs": [
           "91fr14952.pdf",
           "fact-sheet-SUMMARY.pdf",
-          "BCBS-MarketRisk.pdf",
-          "BCBS-CreditValuation.pdf"
+          "BCBS-MarketRisk.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 78.04,
-        "total_cost_usd": 0.004645
+        "latency_seconds": 27.27,
+        "total_cost_usd": 0.00104
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B09-1792793613",
+      "id": "trace-B09-1798443127",
       "name": "kb_query_B09",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "B09",
         "collection": "dev",
-        "retrieved_chunks": 16,
+        "retrieved_chunks": 20,
         "selected_docs": [
           "BCBS-Basel-Endgame.pdf",
           "BCBS-CreditValuation.pdf",
@@ -948,40 +888,43 @@
         ]
       },
       "metrics": {
-        "latency_seconds": 109.47,
-        "total_cost_usd": 0.006824
+        "latency_seconds": 28.5,
+        "total_cost_usd": 0.002007
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B10-1792793613",
+      "id": "trace-B10-1798443127",
       "name": "kb_query_B10",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "B10",
         "collection": "dev",
-        "retrieved_chunks": 8,
+        "retrieved_chunks": 31,
         "selected_docs": [
+          "BCBS-Basel-Endgame.pdf",
           "BaselFramework.pdf",
-          "board-memo-basel-gsib-standardized-approach.pdf",
+          "91fr14908.pdf",
+          "91fr14952.pdf",
           "fact-sheet-SUMMARY.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 69.96,
-        "total_cost_usd": 0.004525
+        "latency_seconds": 43.8,
+        "total_cost_usd": 0.003982
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B11-1792793613",
+      "id": "trace-B11-1798443127",
       "name": "kb_query_B11",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "B11",
         "collection": "dev",
-        "retrieved_chunks": 25,
+        "retrieved_chunks": 27,
         "selected_docs": [
+          "91fr14908.pdf",
           "91fr14952.pdf",
           "BCBS-Basel-Endgame.pdf",
           "BaselFramework.pdf",
@@ -990,87 +933,85 @@
         ]
       },
       "metrics": {
-        "latency_seconds": 97.39,
-        "total_cost_usd": 0.007056
+        "latency_seconds": 34.1,
+        "total_cost_usd": 0.003423
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B12-1792793613",
+      "id": "trace-B12-1798443127",
       "name": "kb_query_B12",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "B12",
         "collection": "dev",
-        "retrieved_chunks": 10,
+        "retrieved_chunks": 67,
         "selected_docs": [
-          "gsib-memo-change-summary.pdf",
-          "BaselFramework.pdf",
-          "fact-sheet-SUMMARY.pdf",
-          "board-memo-basel-gsib-standardized-approach.pdf",
-          "10.1515_econ-2022-0073 (1).pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 185.17,
-        "total_cost_usd": 0.007739
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-B13-1792793613",
-      "name": "kb_query_B13",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "B13",
-        "collection": "dev",
-        "retrieved_chunks": 26,
-        "selected_docs": [
-          "BaselFramework.pdf",
-          "BCBS-Basel-Endgame.pdf",
-          "fact-sheet-SUMMARY.pdf",
           "91fr14908.pdf",
-          "91fr14952.pdf",
-          "board-memo-basel-gsib-standardized-approach.pdf",
+          "BCBS-Basel-Endgame.pdf",
           "gsib-memo-change-summary.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 164.36,
-        "total_cost_usd": 0.014403
+        "latency_seconds": 38.72,
+        "total_cost_usd": 0.006254
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B14-1792793613",
-      "name": "kb_query_B14",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "id": "trace-B13-1798443127",
+      "name": "kb_query_B13",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
-        "question_id": "B14",
+        "question_id": "B13",
         "collection": "dev",
-        "retrieved_chunks": 18,
+        "retrieved_chunks": 70,
         "selected_docs": [
+          "91fr14908.pdf",
           "91fr14952.pdf",
           "BCBS-Basel-Endgame.pdf",
-          "fact-sheet-SUMMARY.pdf",
-          "10.1515_econ-2022-0073 (1).pdf"
+          "BaselFramework.pdf",
+          "gsib-memo-change-summary.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 163.65,
-        "total_cost_usd": 0.006709
+        "latency_seconds": 33.6,
+        "total_cost_usd": 0.00668
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B15-1792793613",
+      "id": "trace-B14-1798443127",
+      "name": "kb_query_B14",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "B14",
+        "collection": "dev",
+        "retrieved_chunks": 80,
+        "selected_docs": [
+          "91fr14908.pdf",
+          "91fr14952.pdf",
+          "BCBS-Basel-Endgame.pdf",
+          "board-memo-basel-gsib-standardized-approach.pdf",
+          "fact-sheet-SUMMARY.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 33.38,
+        "total_cost_usd": 0.006674
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-B15-1798443127",
       "name": "kb_query_B15",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "B15",
         "collection": "dev",
-        "retrieved_chunks": 11,
+        "retrieved_chunks": 65,
         "selected_docs": [
+          "91fr14908.pdf",
           "91fr14952.pdf",
           "BCBS-Basel-Endgame.pdf",
           "board-memo-basel-gsib-standardized-approach.pdf",
@@ -1079,19 +1020,19 @@
         ]
       },
       "metrics": {
-        "latency_seconds": 188.41,
-        "total_cost_usd": 0.00858
+        "latency_seconds": 24.98,
+        "total_cost_usd": 0.003962
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B16-1792793613",
+      "id": "trace-B16-1798443127",
       "name": "kb_query_B16",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "B16",
         "collection": "dev",
-        "retrieved_chunks": 16,
+        "retrieved_chunks": 75,
         "selected_docs": [
           "BCBS-Basel-Endgame.pdf",
           "91fr14952.pdf",
@@ -1100,20 +1041,21 @@
         ]
       },
       "metrics": {
-        "latency_seconds": 106.6,
-        "total_cost_usd": 0.006615
+        "latency_seconds": 43.45,
+        "total_cost_usd": 0.00788
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B17-1792793613",
+      "id": "trace-B17-1798443127",
       "name": "kb_query_B17",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "B17",
         "collection": "dev",
-        "retrieved_chunks": 12,
+        "retrieved_chunks": 27,
         "selected_docs": [
+          "91fr14908.pdf",
           "BCBS-Basel-Endgame.pdf",
           "BaselFramework.pdf",
           "board-memo-basel-gsib-standardized-approach.pdf",
@@ -1121,197 +1063,132 @@
         ]
       },
       "metrics": {
-        "latency_seconds": 99.45,
-        "total_cost_usd": 0.006063
+        "latency_seconds": 31.97,
+        "total_cost_usd": 0.00315
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B18-1792793613",
+      "id": "trace-B18-1798443127",
       "name": "kb_query_B18",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "B18",
         "collection": "dev",
-        "retrieved_chunks": 22,
+        "retrieved_chunks": 28,
         "selected_docs": [
           "91fr14952.pdf",
           "BCBS-Basel-Endgame.pdf",
+          "BaselFramework.pdf",
           "fact-sheet-SUMMARY.pdf",
           "aldar_annual_report_2024.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 140.57,
-        "total_cost_usd": 0.007655
+        "latency_seconds": 46.71,
+        "total_cost_usd": 0.004003
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B19-1792793613",
+      "id": "trace-B19-1798443127",
       "name": "kb_query_B19",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "B19",
         "collection": "dev",
-        "retrieved_chunks": 10,
+        "retrieved_chunks": 19,
         "selected_docs": [
           "91fr14908.pdf",
           "91fr14952.pdf",
-          "board-memo-basel-gsib-standardized-approach.pdf",
-          "fact-sheet-SUMMARY.pdf",
           "BaselFramework.pdf",
-          "BCBS-Basel-Endgame.pdf"
+          "fact-sheet-SUMMARY.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 98.52,
-        "total_cost_usd": 0.004904
+        "latency_seconds": 19.1,
+        "total_cost_usd": 0.001844
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B20-1792793613",
+      "id": "trace-B20-1798443127",
       "name": "kb_query_B20",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "B20",
         "collection": "dev",
-        "retrieved_chunks": 11,
+        "retrieved_chunks": 80,
         "selected_docs": [
-          "BCBS-Basel-Endgame.pdf",
-          "BaselFramework.pdf",
           "91fr14908.pdf",
           "91fr14952.pdf",
+          "BCBS-Basel-Endgame.pdf",
+          "BaselFramework.pdf",
           "board-memo-basel-gsib-standardized-approach.pdf",
           "fact-sheet-SUMMARY.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 94.12,
-        "total_cost_usd": 0.006923
+        "latency_seconds": 34.53,
+        "total_cost_usd": 0.006945
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B21-1792793613",
+      "id": "trace-B21-1798443127",
       "name": "kb_query_B21",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "B21",
         "collection": "dev",
-        "retrieved_chunks": 16,
+        "retrieved_chunks": 58,
         "selected_docs": [
+          "91fr14908.pdf",
           "ASU_2016-13.pdf",
           "BCBS-Basel-Endgame.pdf",
-          "BaselFramework.pdf",
+          "FASB ASC 326 Update.pdf",
           "FDIC FAQ.pdf",
-          "OCC ACL Handbook.pdf",
-          "91fr14952.pdf",
-          "comparisonpaper.pdf",
+          "FDIC Interagency CECL Statement.pdf",
+          "Implementation Handbook.pdf",
           "fact-sheet-SUMMARY.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 87.97,
-        "total_cost_usd": 0.006792
+        "latency_seconds": 31.24,
+        "total_cost_usd": 0.007308
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B22-1792793613",
+      "id": "trace-B22-1798443127",
       "name": "kb_query_B22",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "B22",
         "collection": "dev",
-        "retrieved_chunks": 16,
+        "retrieved_chunks": 30,
         "selected_docs": [
-          "comparisonpaper.pdf",
-          "BCBS-MarketRisk.pdf",
-          "91fr14952.pdf",
           "2f_lmf.pdf",
-          "10.1515_econ-2022-0073 (1).pdf",
-          "Markov_Functional_CCY_Model.pdf",
-          "crosscurrencymfm.pdf"
+          "BCBS-MarketRisk.pdf",
+          "BaselFramework.pdf",
+          "comparisonpaper.pdf",
+          "Markov_Functional_CCY_Model.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 90.94,
-        "total_cost_usd": 0.004875
+        "latency_seconds": 20.14,
+        "total_cost_usd": 0.001535
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B23-1792793613",
+      "id": "trace-B23-1798443127",
       "name": "kb_query_B23",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "B23",
         "collection": "dev",
-        "retrieved_chunks": 22,
-        "selected_docs": [
-          "gsib-memo-change-summary.pdf",
-          "board-memo-basel-gsib-standardized-approach.pdf",
-          "fact-sheet-SUMMARY.pdf",
-          "91fr14908.pdf",
-          "91fr14952.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 138.52,
-        "total_cost_usd": 0.006205
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-B24-1792793613",
-      "name": "kb_query_B24",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "B24",
-        "collection": "dev",
-        "retrieved_chunks": 6,
-        "selected_docs": [
-          "BCBS-Basel-Endgame.pdf",
-          "BaselFramework.pdf",
-          "board-memo-basel-gsib-standardized-approach.pdf",
-          "fact-sheet-SUMMARY.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 60.22,
-        "total_cost_usd": 0.004655
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-B25-1792793613",
-      "name": "kb_query_B25",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "B25",
-        "collection": "dev",
-        "retrieved_chunks": 14,
-        "selected_docs": [
-          "91fr14952.pdf",
-          "BCBS-CreditValuation.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 108.44,
-        "total_cost_usd": 0.005129
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-B26-1792793613",
-      "name": "kb_query_B26",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "B26",
-        "collection": "dev",
-        "retrieved_chunks": 18,
+        "retrieved_chunks": 68,
         "selected_docs": [
           "91fr14908.pdf",
           "91fr14952.pdf",
@@ -1321,20 +1198,84 @@
         ]
       },
       "metrics": {
-        "latency_seconds": 115.73,
-        "total_cost_usd": 0.006444
+        "latency_seconds": 31.89,
+        "total_cost_usd": 0.006591
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B27-1792793613",
+      "id": "trace-B24-1798443127",
+      "name": "kb_query_B24",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "B24",
+        "collection": "dev",
+        "retrieved_chunks": 66,
+        "selected_docs": [
+          "91fr14908.pdf",
+          "91fr14952.pdf",
+          "BaselFramework.pdf",
+          "fact-sheet-SUMMARY.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 33.12,
+        "total_cost_usd": 0.006311
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-B25-1798443127",
+      "name": "kb_query_B25",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "B25",
+        "collection": "dev",
+        "retrieved_chunks": 68,
+        "selected_docs": [
+          "91fr14908.pdf",
+          "91fr14952.pdf",
+          "BCBS-CreditValuation.pdf",
+          "fact-sheet-SUMMARY.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 31.65,
+        "total_cost_usd": 0.006311
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-B26-1798443127",
+      "name": "kb_query_B26",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "B26",
+        "collection": "dev",
+        "retrieved_chunks": 21,
+        "selected_docs": [
+          "91fr14908.pdf",
+          "board-memo-basel-gsib-standardized-approach.pdf",
+          "gsib-memo-change-summary.pdf",
+          "fact-sheet-SUMMARY.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 22.57,
+        "total_cost_usd": 0.00202
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-B27-1798443127",
       "name": "kb_query_B27",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "B27",
         "collection": "dev",
-        "retrieved_chunks": 17,
+        "retrieved_chunks": 60,
         "selected_docs": [
+          "91fr14908.pdf",
           "91fr14952.pdf",
           "BCBS-Basel-Endgame.pdf",
           "BaselFramework.pdf",
@@ -1343,324 +1284,189 @@
         ]
       },
       "metrics": {
-        "latency_seconds": 106.81,
-        "total_cost_usd": 0.006852
+        "latency_seconds": 35.43,
+        "total_cost_usd": 0.006302
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B28-1792793613",
+      "id": "trace-B28-1798443127",
       "name": "kb_query_B28",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "B28",
         "collection": "dev",
-        "retrieved_chunks": 37,
+        "retrieved_chunks": 20,
         "selected_docs": [
           "91fr14908.pdf",
           "91fr14952.pdf",
           "board-memo-basel-gsib-standardized-approach.pdf",
           "fact-sheet-SUMMARY.pdf",
-          "gsib-memo-change-summary.pdf",
-          "Implementation Handbook.pdf"
+          "gsib-memo-change-summary.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 118.79,
-        "total_cost_usd": 0.007624
+        "latency_seconds": 24.54,
+        "total_cost_usd": 0.001847
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B29-1792793613",
+      "id": "trace-B29-1798443127",
       "name": "kb_query_B29",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "B29",
+        "collection": "dev",
+        "retrieved_chunks": 44,
+        "selected_docs": [
+          "91fr14908.pdf",
+          "91fr14952.pdf",
+          "BCBS-Basel-Endgame.pdf",
+          "board-memo-basel-gsib-standardized-approach.pdf",
+          "fact-sheet-SUMMARY.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 30.23,
+        "total_cost_usd": 0.004863
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-B30-1798443127",
+      "name": "kb_query_B30",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "B30",
+        "collection": "dev",
+        "retrieved_chunks": 6,
+        "selected_docs": [
+          "BCBS-Basel-Endgame.pdf",
+          "BaselFramework.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 10.65,
+        "total_cost_usd": 0.000603
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-B31-1798443127",
+      "name": "kb_query_B31",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "B31",
+        "collection": "dev",
+        "retrieved_chunks": 30,
+        "selected_docs": [
+          "91fr14908.pdf",
+          "91fr14952.pdf",
+          "board-memo-basel-gsib-standardized-approach.pdf",
+          "fact-sheet-SUMMARY.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 12.09,
+        "total_cost_usd": 0.001709
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-B32-1798443127",
+      "name": "kb_query_B32",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
+      "metadata": {
+        "question_id": "B32",
         "collection": "dev",
         "retrieved_chunks": 22,
         "selected_docs": [
           "91fr14908.pdf",
           "91fr14952.pdf",
           "board-memo-basel-gsib-standardized-approach.pdf",
-          "fact-sheet-SUMMARY.pdf",
-          "BaselFramework.pdf",
-          "gsib-memo-change-summary.pdf",
-          "Implementation Handbook.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 110.58,
-        "total_cost_usd": 0.007418
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-B30-1792793613",
-      "name": "kb_query_B30",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "B30",
-        "collection": "dev",
-        "retrieved_chunks": 8,
-        "selected_docs": [
-          "BCBS-Basel-Endgame.pdf",
-          "2012.07440v3.pdf",
-          "BSF-2025 Integrated Annual Report.pdf",
-          "Bhadora Industries_Annual Report.pdf",
-          "CEATIntegratedAnnualReport2526Re.pdf",
-          "FASB ASC 326 Update.pdf",
-          "Inox Wind_Annual Report FY 2026.pdf",
-          "Integrated Annual Report 2025-26 Gammon India Limited.pdf",
-          "Metal Coatings_Annual Report FY 2026.pdf",
-          "Refex Industries_Annual Report FY 202526.pdf",
-          "board-memo-basel-gsib-standardized-approach.pdf",
-          "infosys-ar-26.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 14.65,
-        "total_cost_usd": 0.001475
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-B31-1792793613",
-      "name": "kb_query_B31",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "B31",
-        "collection": "dev",
-        "retrieved_chunks": 8,
-        "selected_docs": [
-          "board-memo-basel-gsib-standardized-approach.pdf",
           "fact-sheet-SUMMARY.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 22.2,
-        "total_cost_usd": 0.002053
+        "latency_seconds": 16.72,
+        "total_cost_usd": 0.00193
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-B32-1792793613",
-      "name": "kb_query_B32",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
-      "metadata": {
-        "question_id": "B32",
-        "collection": "dev",
-        "retrieved_chunks": 2,
-        "selected_docs": [
-          "91fr14908.pdf",
-          "board-memo-basel-gsib-standardized-approach.pdf",
-          "fact-sheet-SUMMARY.pdf",
-          "BSF-2025 Integrated Annual Report.pdf",
-          "Bhadora Industries_Annual Report.pdf",
-          "CEATIntegratedAnnualReport2526Re.pdf",
-          "FASB ASC 326 Update.pdf",
-          "Inox Wind_Annual Report FY 2026.pdf",
-          "Integrated Annual Report 2025-26 Gammon India Limited.pdf",
-          "Metal Coatings_Annual Report FY 2026.pdf",
-          "Refex Industries_Annual Report FY 202526.pdf",
-          "infosys-ar-26.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 54.69,
-        "total_cost_usd": 0.002741
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-C01-1792793613",
+      "id": "trace-C01-1798443127",
       "name": "kb_query_C01",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "C01",
         "collection": "dev",
-        "retrieved_chunks": 29,
+        "retrieved_chunks": 23,
         "selected_docs": [
           "ASU_2016-13.pdf",
+          "FASB ASC 326 Update.pdf",
           "FDIC FAQ.pdf",
           "FDIC Interagency CECL Statement.pdf",
           "Implementation Handbook.pdf",
-          "OCC ACL Handbook.pdf",
-          "fact-sheet-SUMMARY.pdf"
+          "OCC ACL Handbook.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 82.65,
-        "total_cost_usd": 0.005409
+        "latency_seconds": 30.79,
+        "total_cost_usd": 0.002325
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-C02-1792793613",
+      "id": "trace-C02-1798443127",
       "name": "kb_query_C02",
-      "timestamp": "2026-10-24T03:43:33.145265Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "C02",
         "collection": "dev",
-        "retrieved_chunks": 43,
+        "retrieved_chunks": 21,
         "selected_docs": [
           "ASU_2016-13.pdf",
           "FDIC FAQ.pdf",
           "FDIC Interagency CECL Statement.pdf",
           "Implementation Handbook.pdf",
-          "OCC ACL Handbook.pdf",
-          "fact-sheet-SUMMARY.pdf"
+          "OCC ACL Handbook.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 139.07,
-        "total_cost_usd": 0.007487
+        "latency_seconds": 41.06,
+        "total_cost_usd": 0.004113
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-C03-1792793613",
+      "id": "trace-C03-1798443127",
       "name": "kb_query_C03",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "C03",
         "collection": "dev",
-        "retrieved_chunks": 14,
+        "retrieved_chunks": 58,
         "selected_docs": [
           "ASU_2016-13.pdf",
+          "BCBS-Basel-Endgame.pdf",
           "FDIC FAQ.pdf",
-          "FDIC Interagency CECL Statement.pdf",
           "Implementation Handbook.pdf",
-          "OCC ACL Handbook.pdf",
-          "2f_lmf.pdf",
-          "BaselFramework.pdf",
-          "comparisonpaper.pdf"
+          "OCC ACL Handbook.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 130.16,
-        "total_cost_usd": 0.006586
+        "latency_seconds": 50.89,
+        "total_cost_usd": 0.007848
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-C04-1792793613",
+      "id": "trace-C04-1798443127",
       "name": "kb_query_C04",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
+      "timestamp": "2026-12-28T13:02:07.125905Z",
       "metadata": {
         "question_id": "C04",
-        "collection": "dev",
-        "retrieved_chunks": 26,
-        "selected_docs": [
-          "ASU_2016-13.pdf",
-          "FDIC FAQ.pdf",
-          "FDIC Interagency CECL Statement.pdf",
-          "Implementation Handbook.pdf",
-          "OCC ACL Handbook.pdf",
-          "comparisonpaper.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 91.27,
-        "total_cost_usd": 0.006855
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-C05-1792793613",
-      "name": "kb_query_C05",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
-      "metadata": {
-        "question_id": "C05",
-        "collection": "dev",
-        "retrieved_chunks": 14,
-        "selected_docs": [
-          "ASU_2016-13.pdf",
-          "FDIC FAQ.pdf",
-          "FDIC Interagency CECL Statement.pdf",
-          "Implementation Handbook.pdf",
-          "OCC ACL Handbook.pdf",
-          "BCBS-Basel-Endgame.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 74.25,
-        "total_cost_usd": 0.005123
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-C06-1792793613",
-      "name": "kb_query_C06",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
-      "metadata": {
-        "question_id": "C06",
-        "collection": "dev",
-        "retrieved_chunks": 28,
-        "selected_docs": [
-          "FDIC FAQ.pdf",
-          "FDIC Interagency CECL Statement.pdf",
-          "Implementation Handbook.pdf",
-          "OCC ACL Handbook.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 108.17,
-        "total_cost_usd": 0.007512
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-C07-1792793613",
-      "name": "kb_query_C07",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
-      "metadata": {
-        "question_id": "C07",
-        "collection": "dev",
-        "retrieved_chunks": 4,
-        "selected_docs": [
-          "ASU_2016-13.pdf",
-          "FDIC FAQ.pdf",
-          "FDIC Interagency CECL Statement.pdf",
-          "Implementation Handbook.pdf",
-          "OCC ACL Handbook.pdf",
-          "fact-sheet-SUMMARY.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 68.31,
-        "total_cost_usd": 0.004351
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-C08-1792793613",
-      "name": "kb_query_C08",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
-      "metadata": {
-        "question_id": "C08",
-        "collection": "dev",
-        "retrieved_chunks": 30,
-        "selected_docs": [
-          "ASU_2016-13.pdf",
-          "FDIC FAQ.pdf",
-          "FDIC Interagency CECL Statement.pdf",
-          "Implementation Handbook.pdf",
-          "OCC ACL Handbook.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 118.59,
-        "total_cost_usd": 0.007638
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-C09-1792793613",
-      "name": "kb_query_C09",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
-      "metadata": {
-        "question_id": "C09",
         "collection": "dev",
         "retrieved_chunks": 10,
         "selected_docs": [
@@ -1672,137 +1478,227 @@
         ]
       },
       "metrics": {
-        "latency_seconds": 57.14,
-        "total_cost_usd": 0.004342
+        "latency_seconds": 25.16,
+        "total_cost_usd": 0.001328
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-C10-1792793613",
-      "name": "kb_query_C10",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
+      "id": "trace-C05-1798443127",
+      "name": "kb_query_C05",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
       "metadata": {
-        "question_id": "C10",
+        "question_id": "C05",
         "collection": "dev",
-        "retrieved_chunks": 26,
+        "retrieved_chunks": 10,
         "selected_docs": [
-          "ASU_2016-13.pdf",
-          "FDIC FAQ.pdf",
-          "FDIC Interagency CECL Statement.pdf",
-          "Implementation Handbook.pdf",
-          "OCC ACL Handbook.pdf",
-          "fact-sheet-SUMMARY.pdf"
+          "OCC ACL Handbook.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 82.56,
-        "total_cost_usd": 0.006579
+        "latency_seconds": 27.93,
+        "total_cost_usd": 0.001408
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-C11-1792793613",
-      "name": "kb_query_C11",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
+      "id": "trace-C06-1798443127",
+      "name": "kb_query_C06",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
       "metadata": {
-        "question_id": "C11",
+        "question_id": "C06",
         "collection": "dev",
-        "retrieved_chunks": 22,
+        "retrieved_chunks": 11,
         "selected_docs": [
-          "ASU_2016-13.pdf",
-          "FDIC FAQ.pdf",
-          "FDIC Interagency CECL Statement.pdf",
-          "Implementation Handbook.pdf",
-          "OCC ACL Handbook.pdf",
-          "fact-sheet-SUMMARY.pdf",
-          "comparisonpaper.pdf"
+          "OCC ACL Handbook.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 109.05,
-        "total_cost_usd": 0.007208
+        "latency_seconds": 31.63,
+        "total_cost_usd": 0.002144
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-C12-1792793613",
-      "name": "kb_query_C12",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
+      "id": "trace-C07-1798443127",
+      "name": "kb_query_C07",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
       "metadata": {
-        "question_id": "C12",
+        "question_id": "C07",
         "collection": "dev",
-        "retrieved_chunks": 7,
-        "selected_docs": [
-          "ASU_2016-13.pdf",
-          "FDIC FAQ.pdf",
-          "FDIC Interagency CECL Statement.pdf",
-          "Implementation Handbook.pdf",
-          "OCC ACL Handbook.pdf",
-          "fact-sheet-SUMMARY.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 64.7,
-        "total_cost_usd": 0.004537
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-C13-1792793613",
-      "name": "kb_query_C13",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
-      "metadata": {
-        "question_id": "C13",
-        "collection": "dev",
-        "retrieved_chunks": 12,
-        "selected_docs": [
-          "FDIC Interagency CECL Statement.pdf",
-          "OCC ACL Handbook.pdf",
-          "fact-sheet-SUMMARY.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 72.62,
-        "total_cost_usd": 0.004873
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-C14-1792793613",
-      "name": "kb_query_C14",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
-      "metadata": {
-        "question_id": "C14",
-        "collection": "dev",
-        "retrieved_chunks": 5,
+        "retrieved_chunks": 32,
         "selected_docs": [
           "ASU_2016-13.pdf",
           "FASB ASC 326 Update.pdf",
-          "BSF-2025 Integrated Annual Report.pdf",
-          "Bhadora Industries_Annual Report.pdf",
-          "CEATIntegratedAnnualReport2526Re.pdf",
-          "Inox Wind_Annual Report FY 2026.pdf",
-          "Integrated Annual Report 2025-26 Gammon India Limited.pdf",
-          "Metal Coatings_Annual Report FY 2026.pdf",
-          "Refex Industries_Annual Report FY 202526.pdf",
-          "comparisonpaper.pdf",
-          "infosys-ar-26.pdf"
+          "FDIC FAQ.pdf",
+          "FDIC Interagency CECL Statement.pdf",
+          "Implementation Handbook.pdf",
+          "OCC ACL Handbook.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 85.51,
-        "total_cost_usd": 0.004545
+        "latency_seconds": 51.88,
+        "total_cost_usd": 0.003738
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-C15-1792793613",
+      "id": "trace-C08-1798443127",
+      "name": "kb_query_C08",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
+      "metadata": {
+        "question_id": "C08",
+        "collection": "dev",
+        "retrieved_chunks": 39,
+        "selected_docs": [
+          "ASU_2016-13.pdf",
+          "FASB ASC 326 Update.pdf",
+          "FDIC FAQ.pdf",
+          "FDIC Interagency CECL Statement.pdf",
+          "Implementation Handbook.pdf",
+          "OCC ACL Handbook.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 39.37,
+        "total_cost_usd": 0.004429
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-C09-1798443127",
+      "name": "kb_query_C09",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
+      "metadata": {
+        "question_id": "C09",
+        "collection": "dev",
+        "retrieved_chunks": 42,
+        "selected_docs": [
+          "ASU_2016-13.pdf",
+          "FASB ASC 326 Update.pdf",
+          "FDIC FAQ.pdf",
+          "Implementation Handbook.pdf",
+          "OCC ACL Handbook.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 42.91,
+        "total_cost_usd": 0.005543
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-C10-1798443127",
+      "name": "kb_query_C10",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
+      "metadata": {
+        "question_id": "C10",
+        "collection": "dev",
+        "retrieved_chunks": 80,
+        "selected_docs": [
+          "ASU_2016-13.pdf",
+          "FDIC FAQ.pdf",
+          "Implementation Handbook.pdf",
+          "OCC ACL Handbook.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 42.71,
+        "total_cost_usd": 0.007822
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-C11-1798443127",
+      "name": "kb_query_C11",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
+      "metadata": {
+        "question_id": "C11",
+        "collection": "dev",
+        "retrieved_chunks": 20,
+        "selected_docs": [
+          "ASU_2016-13.pdf",
+          "FASB ASC 326 Update.pdf",
+          "FDIC FAQ.pdf",
+          "FDIC Interagency CECL Statement.pdf",
+          "Implementation Handbook.pdf",
+          "OCC ACL Handbook.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 38.98,
+        "total_cost_usd": 0.001952
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-C12-1798443127",
+      "name": "kb_query_C12",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
+      "metadata": {
+        "question_id": "C12",
+        "collection": "dev",
+        "retrieved_chunks": 20,
+        "selected_docs": [
+          "ASU_2016-13.pdf",
+          "BCBS-Basel-Endgame.pdf",
+          "FDIC FAQ.pdf",
+          "Implementation Handbook.pdf",
+          "OCC ACL Handbook.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 21.75,
+        "total_cost_usd": 0.001609
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-C13-1798443127",
+      "name": "kb_query_C13",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
+      "metadata": {
+        "question_id": "C13",
+        "collection": "dev",
+        "retrieved_chunks": 17,
+        "selected_docs": [
+          "OCC ACL Handbook.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 25.48,
+        "total_cost_usd": 0.001513
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-C14-1798443127",
+      "name": "kb_query_C14",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
+      "metadata": {
+        "question_id": "C14",
+        "collection": "dev",
+        "retrieved_chunks": 10,
+        "selected_docs": [
+          "ASU_2016-13.pdf",
+          "FASB ASC 326 Update.pdf",
+          "Implementation Handbook.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 19.1,
+        "total_cost_usd": 0.001468
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-C15-1798443127",
       "name": "kb_query_C15",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
       "metadata": {
         "question_id": "C15",
         "collection": "dev",
-        "retrieved_chunks": 12,
+        "retrieved_chunks": 20,
         "selected_docs": [
           "ASU_2016-13.pdf",
           "FDIC FAQ.pdf",
@@ -1812,189 +1708,150 @@
         ]
       },
       "metrics": {
-        "latency_seconds": 103.03,
-        "total_cost_usd": 0.004496
+        "latency_seconds": 19.86,
+        "total_cost_usd": 0.001926
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-C16-1792793613",
+      "id": "trace-C16-1798443127",
       "name": "kb_query_C16",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
       "metadata": {
         "question_id": "C16",
         "collection": "dev",
-        "retrieved_chunks": 20,
+        "retrieved_chunks": 10,
         "selected_docs": [
           "ASU_2016-13.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 72.31,
-        "total_cost_usd": 0.004722
+        "latency_seconds": 15.81,
+        "total_cost_usd": 0.001527
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-C17-1792793613",
+      "id": "trace-C17-1798443127",
       "name": "kb_query_C17",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
       "metadata": {
         "question_id": "C17",
         "collection": "dev",
-        "retrieved_chunks": 9,
+        "retrieved_chunks": 25,
         "selected_docs": [
-          "Heston.pdf",
-          "2012.07440v3.pdf",
-          "91fr14952.pdf",
-          "FDIC FAQ.pdf",
-          "FDIC Interagency CECL Statement.pdf",
-          "Markov_Functional_CCY_Model.pdf",
-          "crosscurrencymfm.pdf",
-          "fact-sheet-SUMMARY.pdf"
+          "Heston.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 117.98,
-        "total_cost_usd": 0.004412
+        "latency_seconds": 10.56,
+        "total_cost_usd": 0.001352
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-C18-1792793613",
+      "id": "trace-C18-1798443127",
       "name": "kb_query_C18",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
       "metadata": {
         "question_id": "C18",
         "collection": "dev",
-        "retrieved_chunks": 20,
+        "retrieved_chunks": 10,
         "selected_docs": [
           "2012.07440v3.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 76.1,
-        "total_cost_usd": 0.00492
+        "latency_seconds": 18.25,
+        "total_cost_usd": 0.001334
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-C19-1792793613",
+      "id": "trace-C19-1798443127",
       "name": "kb_query_C19",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
       "metadata": {
         "question_id": "C19",
         "collection": "dev",
-        "retrieved_chunks": 10,
+        "retrieved_chunks": 71,
         "selected_docs": [
           "2f_lmf.pdf",
           "Markov_Functional_CCY_Model.pdf",
           "comparisonpaper.pdf",
-          "crosscurrencymfm.pdf",
-          "2012.07440v3.pdf"
+          "crosscurrencymfm.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 70.61,
-        "total_cost_usd": 0.004525
+        "latency_seconds": 40.65,
+        "total_cost_usd": 0.006107
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-C20-1792793613",
+      "id": "trace-C20-1798443127",
       "name": "kb_query_C20",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
       "metadata": {
         "question_id": "C20",
         "collection": "dev",
-        "retrieved_chunks": 11,
+        "retrieved_chunks": 40,
         "selected_docs": [
           "Markov_Functional_CCY_Model.pdf",
-          "crosscurrencymfm.pdf",
-          "2f_lmf.pdf",
-          "2012.07440v3.pdf",
-          "91fr14952.pdf",
-          "FDIC FAQ.pdf",
-          "FDIC Interagency CECL Statement.pdf",
-          "comparisonpaper.pdf",
-          "fact-sheet-SUMMARY.pdf"
+          "crosscurrencymfm.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 51.51,
-        "total_cost_usd": 0.004459
+        "latency_seconds": 29.59,
+        "total_cost_usd": 0.005501
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-C21-1792793613",
+      "id": "trace-C21-1798443127",
       "name": "kb_query_C21",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
       "metadata": {
         "question_id": "C21",
         "collection": "dev",
-        "retrieved_chunks": 19,
+        "retrieved_chunks": 31,
         "selected_docs": [
           "2f_lmf.pdf",
           "comparisonpaper.pdf",
-          "91fr14908.pdf",
-          "Markov_Functional_CCY_Model.pdf",
-          "crosscurrencymfm.pdf"
+          "Markov_Functional_CCY_Model.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 72.41,
-        "total_cost_usd": 0.004895
+        "latency_seconds": 20.49,
+        "total_cost_usd": 0.002892
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-C22-1792793613",
+      "id": "trace-C22-1798443127",
       "name": "kb_query_C22",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
       "metadata": {
         "question_id": "C22",
         "collection": "dev",
-        "retrieved_chunks": 17,
+        "retrieved_chunks": 32,
         "selected_docs": [
           "2f_lmf.pdf",
-          "Markov_Functional_CCY_Model.pdf",
-          "comparisonpaper.pdf",
-          "crosscurrencymfm.pdf"
+          "Markov_Functional_CCY_Model.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 68.62,
-        "total_cost_usd": 0.00485
+        "latency_seconds": 24.47,
+        "total_cost_usd": 0.004427
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-C23-1792793613",
+      "id": "trace-C23-1798443127",
       "name": "kb_query_C23",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
       "metadata": {
         "question_id": "C23",
-        "collection": "dev",
-        "retrieved_chunks": 17,
-        "selected_docs": [
-          "RiskMetrics_-_Technical_Document.pdf",
-          "BCBS-MarketRisk.pdf",
-          "board-memo-basel-gsib-standardized-approach.pdf"
-        ]
-      },
-      "metrics": {
-        "latency_seconds": 97.67,
-        "total_cost_usd": 0.004933
-      },
-      "status": "SUCCESS"
-    },
-    {
-      "id": "trace-C24-1792793613",
-      "name": "kb_query_C24",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
-      "metadata": {
-        "question_id": "C24",
         "collection": "dev",
         "retrieved_chunks": 16,
         "selected_docs": [
@@ -2002,182 +1859,179 @@
         ]
       },
       "metrics": {
-        "latency_seconds": 89.81,
-        "total_cost_usd": 0.006555
+        "latency_seconds": 23.43,
+        "total_cost_usd": 0.001787
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-C25-1792793613",
-      "name": "kb_query_C25",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
+      "id": "trace-C24-1798443127",
+      "name": "kb_query_C24",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
       "metadata": {
-        "question_id": "C25",
+        "question_id": "C24",
         "collection": "dev",
-        "retrieved_chunks": 3,
+        "retrieved_chunks": 12,
         "selected_docs": [
-          "RiskMetrics_-_Technical_Document.pdf",
-          "91fr14952.pdf"
+          "RiskMetrics_-_Technical_Document.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 37.69,
-        "total_cost_usd": 0.001889
+        "latency_seconds": 9.04,
+        "total_cost_usd": 0.001457
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-C26-1792793613",
+      "id": "trace-C25-1798443127",
+      "name": "kb_query_C25",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
+      "metadata": {
+        "question_id": "C25",
+        "collection": "dev",
+        "retrieved_chunks": 21,
+        "selected_docs": [
+          "RiskMetrics_-_Technical_Document.pdf"
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 27.34,
+        "total_cost_usd": 0.003494
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "id": "trace-C26-1798443127",
       "name": "kb_query_C26",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
       "metadata": {
         "question_id": "C26",
         "collection": "dev",
         "retrieved_chunks": 11,
         "selected_docs": [
-          "10.1515_econ-2022-0073 (1).pdf",
-          "91fr14952.pdf"
+          "10.1515_econ-2022-0073 (1).pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 65.55,
-        "total_cost_usd": 0.004295
+        "latency_seconds": 13.41,
+        "total_cost_usd": 0.00122
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-C27-1792793613",
+      "id": "trace-C27-1798443127",
       "name": "kb_query_C27",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
       "metadata": {
         "question_id": "C27",
         "collection": "dev",
-        "retrieved_chunks": 11,
+        "retrieved_chunks": 21,
         "selected_docs": [
           "Heston.pdf",
           "Markov_Functional_CCY_Model.pdf",
-          "crosscurrencymfm.pdf",
-          "2f_lmf.pdf",
-          "91fr14952.pdf",
-          "FDIC FAQ.pdf",
-          "FDIC Interagency CECL Statement.pdf",
-          "comparisonpaper.pdf",
-          "fact-sheet-SUMMARY.pdf"
+          "crosscurrencymfm.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 80.5,
-        "total_cost_usd": 0.004317
+        "latency_seconds": 23.22,
+        "total_cost_usd": 0.001883
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-C28-1792793613",
+      "id": "trace-C28-1798443127",
       "name": "kb_query_C28",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
       "metadata": {
         "question_id": "C28",
         "collection": "dev",
-        "retrieved_chunks": 32,
+        "retrieved_chunks": 65,
         "selected_docs": [
           "2012.07440v3.pdf",
           "2f_lmf.pdf",
           "Heston.pdf",
           "RiskMetrics_-_Technical_Document.pdf",
           "comparisonpaper.pdf",
-          "Markov_Functional_CCY_Model.pdf",
-          "crosscurrencymfm.pdf"
+          "Markov_Functional_CCY_Model.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 142.56,
-        "total_cost_usd": 0.007409
+        "latency_seconds": 41.13,
+        "total_cost_usd": 0.003495
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-C29-1792793613",
+      "id": "trace-C29-1798443127",
       "name": "kb_query_C29",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
       "metadata": {
         "question_id": "C29",
         "collection": "dev",
-        "retrieved_chunks": 15,
+        "retrieved_chunks": 40,
         "selected_docs": [
           "2f_lmf.pdf",
           "comparisonpaper.pdf",
-          "Markov_Functional_CCY_Model.pdf",
-          "crosscurrencymfm.pdf"
+          "Markov_Functional_CCY_Model.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 54.83,
-        "total_cost_usd": 0.004477
+        "latency_seconds": 59.71,
+        "total_cost_usd": 0.003271
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-C30-1792793613",
+      "id": "trace-C30-1798443127",
       "name": "kb_query_C30",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
       "metadata": {
         "question_id": "C30",
         "collection": "dev",
-        "retrieved_chunks": 3,
+        "retrieved_chunks": 12,
         "selected_docs": [
-          "FASB ASC 326 Update.pdf",
-          "BSF-2025 Integrated Annual Report.pdf",
-          "Bhadora Industries_Annual Report.pdf",
-          "CEATIntegratedAnnualReport2526Re.pdf",
-          "Implementation Handbook.pdf",
-          "Inox Wind_Annual Report FY 2026.pdf",
-          "Integrated Annual Report 2025-26 Gammon India Limited.pdf",
-          "Metal Coatings_Annual Report FY 2026.pdf",
-          "Refex Industries_Annual Report FY 202526.pdf",
-          "infosys-ar-26.pdf"
+          "FASB ASC 326 Update.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 26.63,
-        "total_cost_usd": 0.001668
+        "latency_seconds": 13.52,
+        "total_cost_usd": 0.000871
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-C31-1792793613",
+      "id": "trace-C31-1798443127",
       "name": "kb_query_C31",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
       "metadata": {
         "question_id": "C31",
         "collection": "dev",
-        "retrieved_chunks": 3,
+        "retrieved_chunks": 12,
         "selected_docs": [
           "2012.07440v3.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 18.54,
-        "total_cost_usd": 0.001526
+        "latency_seconds": 8.72,
+        "total_cost_usd": 0.000876
       },
       "status": "SUCCESS"
     },
     {
-      "id": "trace-C32-1792793613",
+      "id": "trace-C32-1798443127",
       "name": "kb_query_C32",
-      "timestamp": "2026-10-24T03:43:33.146262Z",
+      "timestamp": "2026-12-28T13:02:07.128700Z",
       "metadata": {
         "question_id": "C32",
         "collection": "dev",
-        "retrieved_chunks": 3,
+        "retrieved_chunks": 11,
         "selected_docs": [
-          "FDIC FAQ.pdf",
-          "91fr14952.pdf",
-          "FDIC Interagency CECL Statement.pdf"
+          "FDIC FAQ.pdf"
         ]
       },
       "metrics": {
-        "latency_seconds": 33.05,
-        "total_cost_usd": 0.001865
+        "latency_seconds": 11.78,
+        "total_cost_usd": 0.001557
       },
       "status": "SUCCESS"
     }

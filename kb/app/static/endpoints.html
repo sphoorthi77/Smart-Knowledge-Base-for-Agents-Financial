@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API ENDPOINTS // Smart Knowledge Base</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d13;
+      --card-bg: #141724;
+      --border: #282b3d;
+      --neon-green: #10b981;
+      --neon-cyan: #06b6d4;
+      --neon-blue: #3b82f6;
+      --neon-purple: #8b5cf6;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --code-bg: #090a10;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      padding: 24px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1040px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--border);
+    }
+    .title-group {
+      flex: 1 1 300px;
+    }
+    .title-group h1 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 15px;
+      color: var(--neon-cyan);
+      margin-bottom: 8px;
+    }
+    .title-group p { font-size: 13px; color: var(--text-muted); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      margin: 0;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--card-bg);
+      transition: all 0.2s;
+    }
+    .nav-links a:hover {
+      border-color: var(--neon-green);
+      background: #1a1f33;
+    }
+    .nav-links a.active {
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+      background: #192036;
+    }
+    .grid { display: flex; flex-direction: column; gap: 24px; }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+    .card-header {
+      padding: 14px 20px;
+      background: #1a1d2e;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .method-badge {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--neon-green);
+      color: #000;
+      margin-right: 10px;
+    }
+    .method-post { background: var(--neon-green); color: #000; }
+    .endpoint-path { font-size: 16px; font-weight: 700; color: #fff; }
+    .card-body { padding: 20px; }
+    .desc { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--neon-cyan);
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    .code-block {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #e5e7eb;
+      overflow-x: auto;
+      margin-bottom: 16px;
+    }
+    .test-form {
+      background: #111422;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+    .form-row { margin-bottom: 12px; display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    input[type="text"], textarea, input[type="file"] {
+      background: #090a10;
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    input[type="text"]:focus, textarea:focus { border-color: var(--neon-cyan); }
+    button.btn-run {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+    button.btn-run:hover { background: #1d4ed8; }
+    button.btn-run:disabled { opacity: 0.5; cursor: not-allowed; }
+    .live-output {
+      margin-top: 14px;
+      background: #050608;
+      border: 1px solid var(--neon-green);
+      border-radius: 6px;
+      padding: 14px;
+      max-height: 380px;
+      overflow-y: auto;
+      font-size: 12px;
+      color: #34d399;
+      white-space: pre-wrap;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>DOCUMENT INGESTION & INDEXER</h1>
+        <p>Dynamic Multi-Doc Zip Ingestion with OCR</p>
+      </div>
+      <div class="nav-links">
+        <a href="/">Chat UI</a>
+        <a href="/index" class="active">/index (API)</a>
+        <a href="/query">/query (Console)</a>
+        <a href="/docs">/docs (Swagger)</a>
+      </div>
+    </header>
+
+    <div class="grid">
+
+      <!-- Dedicated Query Console Banner -->
+      <div style="background:#131726; border:1px solid #28314e; border-radius:8px; padding:18px 22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:8px;">
+        <div>
+          <div style="color:var(--neon-green); font-weight:700; font-size:14px; margin-bottom:4px;">Looking to execute dynamic queries?</div>
+          <div style="color:var(--text-muted); font-size:12px;">Query execution has its own dedicated page with live evidence chunk inspection and audit trace.</div>
+        </div>
+        <a href="/query" style="background:#2563eb; color:#fff; text-decoration:none; padding:10px 18px; border-radius:6px; font-weight:700; font-size:13px; display:inline-flex; align-items:center; gap:6px; transition:background 0.2s;">
+          <span>➜ Open Dedicated Query Console (/query)</span>
+        </a>
+      </div>
+
+      <!-- POST /index Card -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-path">/index</span>
+          </div>
+          <span style="font-size:12px; color:var(--neon-cyan)">● Dynamic Ingestion</span>
+        </div>
+        <div class="card-body">
+          <p class="desc">Unzips source documents, extracts text with OCR fallback, constructs ~900-character chunks with page-level tracking, and indexes them keyed to the specified collection_name.</p>
+          
+          <div class="section-label">cURL Example</div>
+          <div class="code-block" id="curlIndex">curl -X POST "https://rehire-pretended-depth.ngrok-free.dev/index" \
+  -F "collection_name=eval_set" \
+  -F "file=@documents.zip"</div>
+
+          <div class="test-form">
+            <div class="section-label">Live Interactive Test</div>
+            <div class="form-row">
+              <label>Collection Name:</label>
+              <input type="text" id="indexColl" value="eval_set">
+            </div>
+            <div class="form-row">
+              <label>Select Zip File of Documents:</label>
+              <input type="file" id="indexFile" accept=".zip">
+            </div>
+            <button class="btn-run" id="btnIndex" onclick="runIndex()">▶ Execute /index</button>
+            <div class="live-output" id="indexOutput"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const origin = window.location.origin || 'https://rehire-pretended-depth.ngrok-free.dev';
+      const cIndex = document.getElementById('curlIndex');
+      if (cIndex) cIndex.innerText = `curl -X POST "${origin}/index" \\\n  -F "collection_name=eval_set" \\\n  -F "file=@documents.zip"`;
+
+      const savedColl = localStorage.getItem('active_collection');
+      if (savedColl) {
+        const iColl = document.getElementById('indexColl');
+        if (iColl) iColl.value = savedColl;
+      }
+    });
+
+    async function runIndex() {
+      const coll = document.getElementById('indexColl').value.trim() || 'eval_set';
+      const fileInput = document.getElementById('indexFile');
+      const btn = document.getElementById('btnIndex');
+      const out = document.getElementById('indexOutput');
+
+      if (!fileInput.files || fileInput.files.length === 0) {
+        alert('Please choose a .zip file of documents to upload.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerText = '⏳ Uploading & Indexing...';
+      out.style.display = 'block';
+      out.style.borderColor = 'var(--neon-cyan)';
+      out.innerHTML = '<span style="color:var(--neon-cyan)">Uploading zip archive to /index ... (extracting text, running OCR fallback, generating ~900-char chunks)</span>';
+
+      const fd = new FormData();
+      fd.append('collection_name', coll);
+      fd.append('file', fileInput.files[0]);
+
+      try {
+        const res = await fetch('/index', {
+          method: 'POST',
+          body: fd
+        });
+        const data = await res.json();
+        out.style.borderColor = res.ok ? 'var(--neon-green)' : '#ef4444';
+        
+        if (res.ok) {
+          localStorage.setItem('active_collection', coll);
+          out.innerHTML = `
+            <div style="color:var(--neon-green); font-weight:700; font-size:13px; margin-bottom:8px;">✔ Collection "${coll}" indexed successfully! (${data.documents_indexed || data.n_docs || 'PDFs'} documents, ${data.chunks_created || data.n_chunks || 'all'} chunks)</div>
+            <div style="margin-top:10px;">
+              <a href="/query" style="background:var(--neon-green); color:#000; text-decoration:none; padding:8px 16px; border-radius:6px; font-weight:700; font-size:12px; display:inline-block;">➜ Query This Collection in Query Console (/query)</a>
+            </div>
+            <details style="margin-top:12px;">
+              <summary style="cursor:pointer; color:var(--text-muted); font-size:11px;">View Ingestion JSON Response</summary>
+              <pre style="margin-top:6px; background:#000; padding:8px; border-radius:4px; font-size:11px; color:#a7f3d0;">${JSON.stringify(data, null, 2)}</pre>
+            </details>
+          `;
+        } else {
+          out.innerHTML = `<span style="color:#ef4444; font-weight:700;">HTTP ${res.status} Error:</span>
+<pre style="white-space:pre-wrap; margin-top:6px;">${JSON.stringify(data, null, 2)}</pre>`;
+        }
+      } catch (err) {
+        out.style.borderColor = '#ef4444';
+        out.innerHTML = '<span style="color:#ef4444">Error: ' + err.message + '</span>';
+      } finally {
+        btn.disabled = false;
+        btn.innerText = '▶ Execute /index';
+      }
+    }
+  </script>
+</body>
+</html>
