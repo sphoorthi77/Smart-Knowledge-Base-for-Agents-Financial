@@ -106,23 +106,21 @@ def card_text(d):
                      d.get("summary", "")])
 
 ROUTER_SYS = (
-    "You are the retrieval planner of a multi-document knowledge base. You choose WHICH documents may be used "
-    "to answer a question, before any text search happens. Respond only with JSON."
+    "You are the retrieval planner of a multi-document knowledge base. You choose EVERY document that could "
+    "contain relevant evidence to answer a question before text search happens. Respond only with JSON."
 )
-ROUTER_USER = """DOCUMENT CATALOGUE (id | filename | title | entity | type | period | jurisdiction | summary):
+ROUTER_USER = """DOCUMENT CATALOGUE (id | filename | title | entity | type | period | jurisdiction | topics | summary):
 {catalogue}
 
 QUESTION: {q}
 
 Decide:
-1. doc_ids: ids of EVERY document needed. Rules:
-   - Honour every entity, author, organization, time period/year, version, jurisdiction, regulator, or document type named or implied in the question
-     ("this year" / "latest" = most recent period of that entity; "last two" = both versions/years; different editions, years, or jurisdictions are distinct documents).
-   - For a question focused on a single entity, source, or narrow fact, select ONLY the primary targeted document(s). Do NOT add ancillary documents unless needed.
-   - If the question compares or spans several entities, years, or frameworks, include one or more documents for EACH of them.
-   - EXCLUDE near-duplicates of the wrong year, version, scope, or jurisdiction. Prefer precision without omitting a document the question needs.
-2. breadth: "narrow" (single fact/figure/definition/formula), "medium" (one topic explained, reconciled, or compared), or "broad" (exhaustive synthesis over many pages/aspects, multi-entity comparison, or full review).
-3. aspects: 2-6 short search phrases covering every sub-topic the answer must address, using terminology likely to appear in the source documents (including exceptions, caveats, or worked examples when relevant).
+1. doc_ids: ids of EVERY document that may contain relevant evidence. Rules:
+   - Honour every entity, author, organization, time period/year, version, jurisdiction, regulator, or document type named or implied in the question.
+   - If the question is about a single specific entity/company/report and does NOT ask to compare across frameworks or regulations, select ONLY that entity's matching document(s) (exclude wrong-entity, wrong-year, or wrong-jurisdiction docs).
+   - If the question spans regulations, frameworks, standards, proposals, memos, handbooks, FAQs, or comparisons across sources, include ALL primary documents PLUS companion summaries, memos, change logs, handbooks, FAQs, and underlying standards that cover the same rule/topic — missing a companion source causes severe recall loss.
+2. breadth: "narrow" (single fact/figure/definition/formula), "medium" (one topic explained, reconciled, or compared), or "broad" (exhaustive synthesis over many pages/aspects, multi-entity/multi-source comparison, or full review).
+3. aspects: 3-8 short search phrases covering EVERY sub-topic, metric, table, footnote, exception, caveat, or worked example the answer must address, using exact source-document terminology.
 JSON: {{"doc_ids":[int], "breadth":"narrow|medium|broad", "aspects":[str], "reason":"one line"}}"""
 
 ANSWER_SYS = (
@@ -137,14 +135,14 @@ EVIDENCE (each excerpt is tagged [document | page]):
 {ctx}
 
 INSTRUCTIONS:
-1. Grounding & Accuracy: State ONLY facts explicitly contained in the excerpts. Never extrapolate, assume, or fabricate.
+1. Grounding & Strict Relevance: State ONLY facts explicitly contained in the excerpts that DIRECTLY answer what the question asks. Never extrapolate, infer unstated numbers, assume, fabricate, or pad with tangential background facts that were not asked for.
 2. Zero Conversational Filler: Do NOT include any introductory preamble (e.g. "Based on the provided excerpts", "In summary", or repeating the question). Begin immediately with the direct answer. Do NOT add concluding commentary or opinions.
-3. Completeness & Precision: Address every specific component, entity, date, threshold, condition, definition, and figure asked by the question that the excerpts support. Preserve exact numbers, units, formulas, dates, and labels as written.
+3. Completeness & Precision: Address every specific component, entity, date, threshold, condition, definition, formula, comparison, exception, and figure asked by the question that the excerpts support. Preserve exact numbers, units, formulas, dates, and labels verbatim as written.
 4. Missing Information: If the excerpts do not contain a specific fact or figure requested by the question:
    - State clearly in one concise sentence what is not provided or cannot be determined from the excerpts.
    - Include any explicit reasons, caveats, or limitations stated in the excerpts (e.g. cannot forecast, varies by case, depends on multiple factors, image-only) with citations.
-   - If an illustrative example or worked calculation on the same topic appears in the excerpts, include its exact figures and dates, clearly labelled as illustrative, along with any stated disclaimer that it does not represent actual outcomes.
-   - Do NOT mention what page you cited as a standalone claim or add unrelated background facts outside what answers the question.
+   - If an illustrative example or worked calculation directly on the same topic appears in the excerpts, include its exact figures and dates, clearly labelled as illustrative, along with any stated disclaimer that it does not represent actual outcomes.
+   - Do NOT add unrelated facts, meta-commentary about excerpts, or speculative alternatives.
 5. Mandatory Page Citations: Every factual sentence or bullet MUST conclude with an exact citation in brackets in the format [document_name p.N] (e.g. [DocumentName p.3] or [DocumentName p.3-4]). Use the exact document name without .pdf and the exact page number from the excerpt header. Never write a factual assertion without its [document p.N] citation.
 6. Style:
 {style}"""
@@ -184,10 +182,10 @@ DRAFT ANSWER:
 {draft}
 
 EDIT AND VERIFY STRICTLY:
-1. PRECISION: Delete any claim, number, or sentence that is NOT explicitly supported by the excerpts above, or that does not help answer the question. Never add conversational preamble ("Based on the excerpts...", "In summary...").
-2. RECALL: Scan EVERY excerpt above for concrete facts, exact figures, units, comparisons, dates, footnotes, caveats, limitations, disclaimers, or illustrative examples relevant to the question that the draft missed. Add them concisely with exact numbers and citations.
-3. MISSING DATA: If the exact metric requested is absent from the excerpts, ensure the answer explicitly states what is not provided, cites any statement explaining why, and includes any related illustrative example clearly labelled as illustrative with its exact figures and disclaimer.
-4. CITATIONS: Every factual sentence or bullet must end with [document_name p.N] matching the excerpt header (without .pdf). Keep style crisp, structured, and purely factual."""
+1. PRECISION (HIGHEST PRIORITY): Ruthlessly DELETE any sentence, bullet, number, or qualifier that is NOT explicitly supported by the excerpts OR is tangential/unrequested background noise. Never invent causal claims, summaries, or conversational preamble. Every kept statement must be directly verifiable in the excerpts AND directly responsive to the question.
+2. RECALL: Scan EVERY excerpt above for concrete facts, exact figures, units, thresholds, comparisons, dates, formulas, footnotes, caveats, limitations, disclaimers, or worked examples directly asked by the question that the draft missed. Add them concisely with exact verbatim values and citations.
+3. MISSING DATA: If a requested metric is absent from the excerpts, state in one concise sentence what is not provided, cite any stated reason why, and include any directly relevant illustrative example clearly labelled as illustrative with its exact figures and disclaimer.
+4. CITATIONS: Every factual sentence or bullet must end with [document_name p.N] matching the excerpt header (without .pdf). Keep output crisp, structured, dense, and purely factual."""
 
 GAP_SYS = (
     "You identify missing evidence gaps between a question and a drafted answer. "
@@ -220,12 +218,12 @@ INCLUDE excerpts that provide:
 - Explicit statements explaining that requested information is missing, restricted, image-only, or cannot be determined
 
 EXCLUDE excerpts that:
-- Only share generic keywords or mention the entity in passing without answering the question
+- Only share generic keywords or mention the entity in passing with no substantive evidence
 - Are tables of contents, cover pages, contact lists, signatures, or generic boilerplate
 - Come from the wrong entity, period, or scope
 - Repeat the exact same fact with no additional detail
 
-Be selective so Context Precision stays high, while keeping every excerpt that adds needed evidence. Keep at most {k}.
+When an excerpt genuinely helps answer ANY part of the question (even a caveat, footnote, threshold, or supporting row), KEEP it so recall stays high while excluding irrelevant noise. Keep at most {k}.
 JSON: {{"relevant_ids":[int, ...]}}"""
 
 class Engine:
@@ -288,8 +286,9 @@ class Engine:
 
     def route(self, S, q, trace, steps):
         cat = "\n".join(
-            f"{d['doc_id']} | {d['filename']} | {d.get('title','')[:70]} | {d.get('entity','')[:40]} | "
-            f"{d.get('doc_type','')} | {d.get('period','')} | {d.get('jurisdiction','')} | {d.get('summary','')[:180]}"
+            f"{d['doc_id']} | {d['filename']} | {d.get('title','')[:90]} | {d.get('entity','')[:50]} | "
+            f"{d.get('doc_type','')} | {d.get('period','')} | {d.get('jurisdiction','')} | "
+            f"topics={','.join((d.get('topics') or [])[:8])} | {d.get('summary','')[:420]}"
             for d in S["docs"]
         )
         sims, hits = self.lexical_docs(S, q)
@@ -337,7 +336,7 @@ class Engine:
                     have_files.add(d_fn)
 
         breadth = plan.get("breadth") if plan.get("breadth") in C.K_BY_BREADTH else "medium"
-        aspects = [a for a in plan.get("aspects", []) if isinstance(a, str)][:6]
+        aspects = [a for a in plan.get("aspects", []) if isinstance(a, str)][:8]
 
         steps.append({
             "step_name": "metadata_filter",
@@ -487,17 +486,17 @@ class Engine:
     # -- step 3a: local cross-encoder reranker (zero API cost, zero 429/503) --------------
     def rerank_local(self, S, q, final, k, steps, breadth="narrow"):
         t0 = time.time()
-        cap = {"narrow": 60, "medium": 100, "broad": 140}.get(breadth, 90)
+        cap = {"narrow": 80, "medium": 140, "broad": 210}.get(breadth, 140)
         cands = final[:min(len(final), cap)]
         texts = [f"{S['chunks'][i].get('section', '')} {S['chunks'][i]['text']}" for i, _ in cands]
         logits = HR.rerank_scores(q, texts, model_name=getattr(C, "RERANK_MODEL", "Xenova/ms-marco-MiniLM-L-6-v2"))
         order = np.argsort(-logits)
         top_logit = float(logits[order[0]]) if len(order) else -10.0
-        # Adaptive margin cutoff: high precision while guaranteeing enough relevant evidence on broad Qs
-        margin = {"narrow": 5.5, "medium": 6.5, "broad": 7.5}.get(breadth, 6.5)
-        abs_floor = {"narrow": -2.5, "medium": -3.5, "broad": -4.5}.get(breadth, -3.5)
+        # Adaptive margin cutoff: preserves recall on broad/multi-doc queries while pruning off-topic noise
+        margin = {"narrow": 6.5, "medium": 7.5, "broad": 8.5}.get(breadth, 7.5)
+        abs_floor = {"narrow": -3.5, "medium": -4.5, "broad": -5.5}.get(breadth, -4.5)
         cutoff = max(top_logit - margin, abs_floor)
-        min_keep = min({"narrow": 6, "medium": 10, "broad": 20}.get(breadth, 6), len(order))
+        min_keep = min({"narrow": 10, "medium": 20, "broad": 40}.get(breadth, 10), len(order))
         selected = []
         for pos in order:
             sc_l = float(logits[pos])
@@ -519,7 +518,7 @@ class Engine:
         })
         return selected
 
-    # -- step 3: single relevance filter over candidate pool ------------------------------
+    # -- step 3: batched LLM relevance filter over high-recall hybrid pool -----------------
     def filter_relevant(self, S, q, final, k, trace, steps, breadth="narrow"):
         t0 = time.time()
         if len(final) <= 3:
@@ -528,70 +527,90 @@ class Engine:
                 "step_name": "relevance_filter",
                 "description": "Too few candidates to judge; kept as-is",
                 "input": {"candidates": len(final)},
-                "output": {"kept": len(out), "tokens": [0, 0], "error": "", "sec": round(time.time() - t0, 3)}
+                "output": {"kept": len(out), "batches": 0, "tokens": [0, 0], "error": "", "sec": round(time.time() - t0, 3)}
             })
             return out, 0.0
 
         cost = 0.0
-        keep = None
         tin = tout = 0
-        err = ""
-        # Judge enough candidates to reach k without losing mid-chunk caveats/examples to truncation.
-        cap = 65 if breadth == "broad" else 42
-        candidates_to_judge = final[:min(len(final), max(k * 2, 20), cap)]
-        prev_chars = 550 if len(candidates_to_judge) <= 18 else (420 if len(candidates_to_judge) <= 40 else 300)
-        items = "\n".join(
-            f"[{n}] ({clean_doc_name(S['chunks'][i]['doc'])} p.{S['chunks'][i]['page']}) {S['chunks'][i]['text'][:prev_chars]}"
-            for n, (i, _) in enumerate(candidates_to_judge)
-        )
-        try:
-            r = self.llm.json(FILTER_SYS, FILTER_USER.format(q=q, items=items, k=k),
-                              max_tokens=2500 if breadth == "broad" else 1800,
-                              name="relevance_filter", trace=trace)
-            r_json = r.get("json", {})
-            ids = (r_json.get("relevant_ids") or r_json.get("selected_ids") or r_json.get("ids") or [])
-            # only accept ids the model was actually shown
-            valid_ids = [n for n in ids if isinstance(n, int) and 0 <= n < len(candidates_to_judge)]
-            if valid_ids:
-                keep = [candidates_to_judge[n] for n in dict.fromkeys(valid_ids)][:k]
-            cost, tin, tout = r.get("cost", 0.0), r.get("in", 0), r.get("out", 0)
-        except Exception as e:
-            err = str(e)[:200]
+        errs = []
+        # High-recall candidate cap per breadth; batched cleanly so NO chunk is truncated or dropped silently.
+        cap = {"narrow": 48, "medium": 135, "broad": 225}.get(breadth, 135)
+        batch_size = 75
+        candidates_to_judge = final[:min(len(final), cap)]
+        prev_chars = 340 if len(candidates_to_judge) <= 60 else 280
+        kept_all = []
+        n_batches = 0
 
-        # Retry once with compact previews if the first LLM filter call returned empty or errored
-        if not keep:
+        for b_start in range(0, len(candidates_to_judge), batch_size):
+            n_batches += 1
+            batch = candidates_to_judge[b_start:b_start + batch_size]
+            b_k = min(len(batch), max(8, k - len(kept_all)))
+            items = "\n".join(
+                f"[{n}] ({clean_doc_name(S['chunks'][i]['doc'])} p.{S['chunks'][i]['page']}) {S['chunks'][i]['text'][:prev_chars]}"
+                for n, (i, _) in enumerate(batch)
+            )
+            b_keep = None
             try:
-                compact_items = "\n".join(
-                    f"[{n}] ({clean_doc_name(S['chunks'][i]['doc'])} p.{S['chunks'][i]['page']}) {S['chunks'][i]['text'][:240]}"
-                    for n, (i, _) in enumerate(candidates_to_judge)
+                r = self.llm.json(
+                    FILTER_SYS,
+                    FILTER_USER.format(q=q, items=items, k=b_k),
+                    max_tokens=3000 if len(batch) > 40 else 1800,
+                    name=f"relevance_filter_b{n_batches}",
+                    trace=trace,
                 )
-                r2 = self.llm.json(FILTER_SYS, FILTER_USER.format(q=q, items=compact_items, k=k),
-                                   max_tokens=2000 if breadth == "broad" else 1400,
-                                   name="relevance_filter_retry", trace=trace)
-                r2_json = r2.get("json", {})
-                ids2 = (r2_json.get("relevant_ids") or r2_json.get("selected_ids") or r2_json.get("ids") or [])
-                valid2 = [n for n in ids2 if isinstance(n, int) and 0 <= n < len(candidates_to_judge)]
-                if valid2:
-                    keep = [candidates_to_judge[n] for n in dict.fromkeys(valid2)][:k]
-                cost += r2.get("cost", 0.0)
-                tin += r2.get("in", 0)
-                tout += r2.get("out", 0)
-            except Exception as e2:
-                err = (err + " | retry: " + str(e2))[:200]
+                r_json = r.get("json", {})
+                ids = (r_json.get("relevant_ids") or r_json.get("selected_ids") or r_json.get("ids") or [])
+                valid_ids = [n for n in ids if isinstance(n, int) and 0 <= n < len(batch)]
+                if valid_ids:
+                    b_keep = [batch[n] for n in dict.fromkeys(valid_ids)][:b_k]
+                cost += r.get("cost", 0.0)
+                tin += r.get("in", 0)
+                tout += r.get("out", 0)
+            except Exception as e:
+                errs.append(f"b{n_batches}:{str(e)[:80]}")
 
-        # Accept even 1 verified chunk rather than dumping unfiltered noise;
-        # on total failure, fall back to a tight top-scored subset (final is sorted by -score).
-        if keep:
-            out = keep
-        else:
-            fb_cap = 10 if breadth == "broad" else 6
-            out = final[:min(fb_cap, k, len(final))]
+            # Retry once with compact previews if this batch returned empty or errored
+            if not b_keep:
+                try:
+                    compact_items = "\n".join(
+                        f"[{n}] ({clean_doc_name(S['chunks'][i]['doc'])} p.{S['chunks'][i]['page']}) {S['chunks'][i]['text'][:200]}"
+                        for n, (i, _) in enumerate(batch)
+                    )
+                    r2 = self.llm.json(
+                        FILTER_SYS,
+                        FILTER_USER.format(q=q, items=compact_items, k=b_k),
+                        max_tokens=2400 if len(batch) > 40 else 1400,
+                        name=f"relevance_filter_b{n_batches}_retry",
+                        trace=trace,
+                    )
+                    r2_json = r2.get("json", {})
+                    ids2 = (r2_json.get("relevant_ids") or r2_json.get("selected_ids") or r2_json.get("ids") or [])
+                    valid2 = [n for n in ids2 if isinstance(n, int) and 0 <= n < len(batch)]
+                    if valid2:
+                        b_keep = [batch[n] for n in dict.fromkeys(valid2)][:b_k]
+                    cost += r2.get("cost", 0.0)
+                    tin += r2.get("in", 0)
+                    tout += r2.get("out", 0)
+                except Exception as e2:
+                    errs.append(f"b{n_batches}r:{str(e2)[:80]}")
+
+            if b_keep:
+                kept_all.extend(b_keep)
+            elif n_batches == 1 and not kept_all:
+                # Tight fallback only if batch 1 completely failed and we have zero verified hits
+                fb_cap = 12 if breadth == "broad" else 6
+                kept_all.extend(batch[:min(fb_cap, b_k)])
+            if len(kept_all) >= k:
+                break
+
+        out = kept_all[:k] if kept_all else final[:min(10 if breadth == "broad" else 6, k, len(final))]
         out.sort(key=lambda t: (S["chunks"][t[0]]["doc_id"], S["chunks"][t[0]]["page"], t[0]))
         steps.append({
             "step_name": "relevance_filter",
-            "description": "LLM call over candidate pool keeps only excerpts that help answer the question",
-            "input": {"candidates": len(candidates_to_judge)},
-            "output": {"kept": len(out), "tokens": [tin, tout], "error": err, "sec": round(time.time() - t0, 2)}
+            "description": "Batched LLM relevance filter over high-recall hybrid pool keeps only genuinely useful excerpts (high CtxP + high CtxR)",
+            "input": {"candidates": len(candidates_to_judge), "batches": n_batches, "batch_size": batch_size},
+            "output": {"kept": len(out), "tokens": [tin, tout], "error": " | ".join(errs)[:200], "sec": round(time.time() - t0, 2)}
         })
         return out, cost
 
@@ -629,8 +648,8 @@ class Engine:
 
         dense_index, embed_model = self.load_dense(collection, len(S["chunks"]))
         use_rr = getattr(C, "USE_RERANKER", True)
-        # Retrieve a generous candidate pool when local cross-encoder reranking is enabled (0 extra API cost!)
-        mult = {"narrow": 5, "medium": 4, "broad": 2.6}.get(breadth, 3) if use_rr else (2 if breadth in ("narrow", "medium") else 1.2)
+        # Retrieve a generous hybrid pool (TF-IDF + BM25 + BGE-small RRF) for cross-encoder reranking (0 extra API cost)
+        mult = {"narrow": 4.0, "medium": 3.0, "broad": 2.2}.get(breadth, 2.6) if use_rr else (2 if breadth in ("narrow", "medium") else 1.4)
         target_k = C.K_BY_BREADTH[breadth]
         final = self.select(S, q, ids, breadth, aspects, steps, mult=mult, dense_index=dense_index, embed_model=embed_model)
 
@@ -645,10 +664,10 @@ class Engine:
             final, fcost = self.filter_relevant(S, q, final, target_k, trace, steps, breadth=breadth)
             cost += fcost
 
-        # Step 4: Post-reranking parent-page context expansion (keeps split tables/footnotes intact)
+        # Step 4: Optional parent-page context expansion (keeps split tables/footnotes intact)
         if getattr(C, "PARENT_EXPAND", True) and final:
             p_blocks = HR.expand_parent_pages(
-                S["chunks"], [i for i, _ in final], max_total_chars=getattr(C, "MAX_CONTEXT_CHARS", 95000)
+                S["chunks"], [i for i, _ in final], max_total_chars=getattr(C, "MAX_CONTEXT_CHARS", 240000), max_page_chars=3200
             )
             ctx = "\n\n".join(
                 f"[{clean_doc_name(doc)} | p.{pg}] {ptext}"
@@ -691,7 +710,7 @@ class Engine:
             }
         })
 
-        # Step 4b: 2-turn agentic gap-check (only triggers on medium/broad or incomplete drafts)
+        # Step 4b: 2-turn agentic gap-check (triggers on medium/broad or when draft flags missing info)
         draft_says_missing = bool(re.search(
             r"\b(do not contain|does not contain|not provided|not disclosed|not specified|not available|cannot be determined|cannot be forecasted|missing)\b",
             final_answer.lower()
