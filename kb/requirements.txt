@@ -10,5 +10,4 @@ pytesseract
 pillow
 langfuse
 faiss-cpu
-networkx
 fastembed

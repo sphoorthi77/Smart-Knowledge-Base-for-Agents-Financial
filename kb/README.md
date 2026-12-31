@@ -82,19 +82,20 @@ Supports `--preds-in`, `--judge-model`, `--judge-url`, `--judge-key`, and `--pac
 
 | Metric | DeepSeek (`HEAD` / prior table) | `v3` (BM25+TF-IDF+Filter) | `v4` (`BGE`+CE+Parent) | `v5` (`+Gap`, `K=12/30/65`) | **`v7`** (`+Router`, `K=18/45/95`) |
 |---|---|---|---|---|---|
-| **Answer Precision** (`120B` sep-bool, `n=11`) | `90.0%` *(C32 only, `n=1`)* | `61.0%` | — | **`86.1%`** | `83.3%` |
-| **Answer Recall** (`120B` sep-bool, `n=11`) | `69.2%` *(C32 only, `n=1`)* | `26.7%` | — | **`60.8%`** | `50.0%` |
-| **Answer P / R** (`120B` sep-bool, `n=15`) | — | — | — | `76.6% / `**`64.6%`** | **`79.4%`**`/ 55.8%` |
-| **Context Precision** (Gemini, paired `n=37`) | `78.4%` *(prior table)* | **`69.0%`** (`78.3%` all 100) | — | `34.1%` (`39.4%` n=60) | `28.3%` |
-| **Context Recall** (raw / cap, paired `n=37`) | `81.2%` *(prior table)* | `26.0% / 21.9%` | — | `32.9% / 26.7%` | **`39.2% / 34.0%`** |
-| **Avg Relevant / Total Chunks** (`n=37`) | — | `5.2 / 11.3` | — | `10.6 / 27.5` | **`16.2 / 48.9` (`3.1×`)** |
-| **Any-Gold-Page Hit** (`n=98` common) | — | `81/97 (83.5%)` | `90/97 (92.8%)` | `89/97 (91.8%)` | **`95/97 (97.9%)`** (`97/99 = 98.0%` all) |
-| **Gold-Page Recall** (`n=98` common) | — | `12.6%` | `18.1%` | `21.1%` | **`29.5%`** (`30.3%` all 100) |
-| **Chunk Overlap P / R** (`n=98` common) | — | **`88.0%`** / `26.0%` | `83.5% / 35.1%` | `82.9% / 38.0%` | `81.7% / `**`45.5%`** (`46.1%` all) |
-| **Numeric-Fig Recall** (`n=98` common) | — | `19.3%` | **`27.9%`** | `26.1%` | `25.8%` (`26.3%` all 100) |
-| **Router Doc P / R** (`n=98` common) | — | `73.7% / 75.6%` | `73.9% / 75.2%` | **`74.6%`** / `75.3%` | `70.4% / `**`84.4%`** (`84.7%` all) |
-| **Bare Refusals** (`n=98` common) | — | `23/98` | `19/98` | **`17/98`** | **`17/98`** (`18/100`) |
-| **Latency (min / med / avg / max)** | `16.3–66.6s` (`80.0s` git avg) | **`4.9 / 8.7 / 10.6 / 68.2s`** | `5.0 / 15.0 / 16.0 / 143.7s` | `9.0 / 30.2 / 30.8 / 97.5s` | `7.6 / 37.3 / 38.3 / `**`88.8s`** |
-| **Cost (avg / total 100 Qs)** | `$0.00531 / $0.5308` | **`$0.00132 / $0.1297`** | `$0.00196 / $0.1925` | `$0.00357 / $0.3502` | `$0.00484 / $0.4837` |
+| **Answer Precision** (`120B` sep-bool, `n=12`) | 90.0% *(C32 only, `n=1`)* | — | — | 70.7% | **77.8%** *(v8: 70.4%)* |
+| **Answer Recall** (`120B` sep-bool, `n=12`) | 69.2% *(C32 only, `n=1`)* | — | — | **72.9%** | 60.7% *(v8: 55.6%)* |
+| **Answer P / R** (`120B` sep-bool, `n=11`) | — | 61.0% / 26.7% | — | **86.1% / 60.8%** | **83.3%** / 50.0% |
+| **Answer P / R** (`120B` sep-bool, `n=15`) | — | — | — | 76.6% / **64.6%** | **79.4%** / 55.8% |
+| **Context Precision** (Gemini, paired `n=37`) | 78.4% *(prior table)* | **69.0%** (78.3% all 100) | — | 34.1% (39.4% n=60) | 28.3% |
+| **Context Recall** (raw / cap, paired `n=37`) | 81.2% *(prior table)* | 26.0% / 21.9% | — | 32.9% / 26.7% | **39.2% / 34.0%** |
+| **Avg Relevant / Total Chunks** (`n=37`) | — | 5.2 / 11.3 | — | 10.6 / 27.5 | **16.2 / 48.9 (3.1×)** |
+| **Any-Gold-Page Hit** (`n=98` common) | — | 81/97 (83.5%) | 90/97 (92.8%) | 89/97 (91.8%) | **95/97 (97.9%)** (97/99 = 98.0% all) |
+| **Gold-Page Recall** (`n=98` common) | — | 12.6% | 18.1% | 21.1% | **29.5%** (30.3% all 100) |
+| **Chunk Overlap P / R** (`n=98` common) | — | **88.0%** / 26.0% | 83.5% / 35.1% | 82.9% / 38.0% | 81.7% / **45.5%** (46.1% all) |
+| **Numeric-Fig Recall** (`n=98` common) | — | 19.3% | **27.9%** | 26.1% | 25.8% (26.3% all 100) |
+| **Router Doc P / R** (`n=98` common) | — | 73.7% / 75.6% | 73.9% / 75.2% | **74.6%** / 75.3% | 70.4% / **84.4%** (84.7% all) |
+| **Bare Refusals** (`n=98` common) | — | 23/98 | 19/98 | **17/98** | **17/98** (18/100) |
+| **Latency (min / med / avg / max)** | 16.3–66.6s (80.0s git avg) | **4.9 / 8.7 / 10.6 / 68.2s** | 5.0 / 15.0 / 16.0 / 143.7s | 9.0 / 30.2 / 30.8 / 97.5s | 7.6 / 37.3 / 38.3 / **88.8s** |
+| **Cost (avg / total 100 Qs)** | \$0.00531 / \$0.5308 | **\$0.00132 / \$0.1297** | \$0.00196 / \$0.1925 | \$0.00357 / \$0.3502 | \$0.00484 / \$0.4837 |
 
 *Notes:* Full per-version methodology and sample sizes are recorded in [`dev_scores.json`](dev_scores.json). `dev` is missing three PDFs referenced by the benchmark (`2026-05960.pdf`: 603 gold chunks, `fact-sheet-20260319.pdf`: 83, `Guidelines on Management of Problem Loans.pdf`: 21), capping maximum achievable recall on those questions.
