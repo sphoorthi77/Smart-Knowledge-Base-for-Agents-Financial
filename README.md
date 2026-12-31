@@ -147,25 +147,6 @@ Interactive UI: `http://localhost:8000/` | Health: `http://localhost:8000/health
 
 See [`kb/README.md`](kb/README.md) for detailed API/evaluation commands and [`kb/ARCHITECTURE_WRITEUP.md`](kb/ARCHITECTURE_WRITEUP.md) for architecture ablations.
 
-### Cloud Deployment (Docker)
-
-The included [`Dockerfile`](Dockerfile) and [`.dockerignore`](.dockerignore) run anywhere supporting Docker containers on port `7860` (`${PORT:-7860}`). Plan for **~1.5–2 GB RAM** when hosting the full `dev` collection (`store.pkl` + `dense.faiss` + local ONNX models):
-
-- **Oracle Cloud Always Free ARM VM** *(up to 4 OCPU / 24 GB RAM / 200 GB persistent disk, $0/mo, always-on)*
-- **Google Cloud Run** *(2 GB+ RAM, generous monthly free tier, scales to zero)*
-- **Any VPS / PaaS** supporting Docker (Railway, Fly.io, Render paid tier, etc.)
-
-```bash
-docker build -t agent-kb .
-docker run -p 7860:7860 \
-  -e OPENCODE_API_KEY="your_api_key" \
-  -e OPENCODE_URL="https://generativelanguage.googleapis.com/v1beta/openai/chat/completions" \
-  -e KB_MODEL="gemini-3.5-flash-lite" \
-  agent-kb
-```
-
-*(Note: Hugging Face Spaces currently requires a paid PRO plan for Docker/Gradio compute.)*
-
 ## Future Improvements
 
 - Improve retrieval accuracy across complex, multi-document questions.
