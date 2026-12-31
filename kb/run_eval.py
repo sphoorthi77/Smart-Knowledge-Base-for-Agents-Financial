@@ -41,9 +41,9 @@ if a.ids:
 rows = rows[:a.n]
 
 from app import config as C
-OPENCODE_API_KEY = C.OPENCODE_API_KEY
-if not os.environ.get("OPENCODE_API_KEY") and OPENCODE_API_KEY:
-    os.environ["OPENCODE_API_KEY"] = OPENCODE_API_KEY
+LLM_API_KEY = C.LLM_API_KEY
+if not os.environ.get("OPENCODE_API_KEY") and LLM_API_KEY:
+    os.environ["OPENCODE_API_KEY"] = LLM_API_KEY  # needed when exec'ing Evaluation.ipynb's OpenCodeClient
 
 data, log = [], []
 if a.preds_in:
@@ -154,8 +154,8 @@ for s in src:
 
 print(f"Running unmodified evaluator across {len(data)} answers & chunks...", flush=True)
 j_model = a.judge_model or getattr(C, "MODEL", "openai/gpt-oss-120b")
-j_url = a.judge_url or getattr(C, "OPENCODE_URL", "https://api.groq.com/openai/v1/chat/completions")
-j_key = a.judge_key or os.environ["OPENCODE_API_KEY"]
+j_url = a.judge_url or getattr(C, "LLM_URL", "https://api.groq.com/openai/v1/chat/completions")
+j_key = a.judge_key or getattr(C, "LLM_API_KEY", os.environ.get("OPENCODE_API_KEY", ""))
 eval_client = ns["OpenCodeClient"](api_key=j_key, model=j_model, base_url=j_url)
 _orig_call = eval_client.call_structured
 def _robust_call(*args, **kwargs):

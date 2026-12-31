@@ -14,8 +14,8 @@ pip install -r requirements.txt
 
 Create `kb/.env` (gitignored — **never commit API keys**):
 ```env
-OPENCODE_API_KEY=your_api_key_here
-OPENCODE_URL=https://generativelanguage.googleapis.com/v1beta/openai/chat/completions
+GEMINI_API_KEY=your_gemini_api_key_here
+LLM_URL=https://generativelanguage.googleapis.com/v1beta/openai/chat/completions
 KB_MODEL=gemini-3.5-flash-lite
 PRICE_IN_PER_M=0.10
 PRICE_OUT_PER_M=0.40

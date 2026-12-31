@@ -9,17 +9,17 @@ class EmptyContent(Exception):
     """Model returned no visible text even after escalating the token budget."""
 
 class LLM:
-    """OpenCode chat client with automatic token-budget escalation and robust JSON parsing."""
+    """OpenAI-compatible chat client (Gemini by default) with 429 retry-after backoff and token-budget escalation."""
 
     def _post(self, payload, user, name, trace, retries=3):
-        h = {"Authorization": f"Bearer {C.OPENCODE_API_KEY}", "Content-Type": "application/json"}
+        h = {"Authorization": f"Bearer {C.LLM_API_KEY}", "Content-Type": "application/json"}
         err = None
         rl_waits = 0
         attempt = 0
         while attempt < retries:
             try:
                 t0 = time.time()
-                r = requests.post(C.OPENCODE_URL, headers=h, json=payload, timeout=180)
+                r = requests.post(C.LLM_URL, headers=h, json=payload, timeout=180)
                 if r.status_code == 429:
                     rl_waits += 1
                     err = f"429 Too Many Requests: {r.text[:200]}"
