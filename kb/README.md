@@ -95,7 +95,7 @@ Supports `--preds-in`, `--judge-model`, `--judge-url`, `--judge-key`, and `--pac
 | **Numeric-Fig Recall** (`n=98` common) | — | 19.3% | **27.9%** | 26.1% | 25.8% (26.3% all 100) |
 | **Router Doc P / R** (`n=98` common) | — | 73.7% / 75.6% | 73.9% / 75.2% | **74.6%** / 75.3% | 70.4% / **84.4%** (84.7% all) |
 | **Bare Refusals** (`n=98` common) | — | 23/98 | 19/98 | **17/98** | **17/98** (18/100) |
-| **Latency (min / med / avg / max)** | 16.3–66.6s (80.0s git avg) | **4.9 / 8.7 / 10.6 / 68.2s** | 5.0 / 15.0 / 16.0 / 143.7s | 9.0 / 30.2 / 30.8 / 97.5s | 7.6 / 37.3 / 38.3 / **88.8s** |
+| **Latency (min / med / avg / max)** | 16.3–66.6s (80.0s git avg) | **4.9 / 8.7 / 10.6 / 68.2s** | 5.0 / 15.0 / 16.0 / 143.7s | 9.0 / 30.2 / 30.8 / 97.5s | 7.6 / 37.1 / 38.0 / **88.8s** |
 | **Cost (avg / total 100 Qs)** | \$0.00531 / \$0.5308 | **\$0.00132 / \$0.1297** | \$0.00196 / \$0.1925 | \$0.00357 / \$0.3502 | \$0.00484 / \$0.4837 |
 
 *Notes:* Full per-version methodology and sample sizes are recorded in [`dev_scores.json`](dev_scores.json). `dev` is missing three PDFs referenced by the benchmark (`2026-05960.pdf`: 603 gold chunks, `fact-sheet-20260319.pdf`: 83, `Guidelines on Management of Problem Loans.pdf`: 21), capping maximum achievable recall on those questions.

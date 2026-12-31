@@ -2,7 +2,7 @@
 import json
 import os
 import argparse
-from datetime import datetime
+from datetime import datetime, timezone
 
 def generate_langfuse_export(results_file="dev_results.json", output_file="langfuse_export.json"):
     if not os.path.exists(results_file):
@@ -31,10 +31,11 @@ def generate_langfuse_export(results_file="dev_results.json", output_file="langf
         total_cost += cost
         total_latency += latency
 
+        now_utc = datetime.now(timezone.utc)
         trace_entry = {
-            "id": f"trace-{qid}-{int(datetime.utcnow().timestamp())}",
+            "id": f"trace-{qid}-{int(now_utc.timestamp())}",
             "name": f"kb_query_{qid}",
-            "timestamp": datetime.utcnow().isoformat() + "Z",
+            "timestamp": now_utc.isoformat().replace("+00:00", "Z"),
             "metadata": {
                 "question_id": qid,
                 "collection": "dev",
@@ -56,7 +57,7 @@ def generate_langfuse_export(results_file="dev_results.json", output_file="langf
         "export_metadata": {
             "project": "Smart Knowledge Base for Agents",
             "format": "langfuse_trace_export_v2",
-            "exported_at": datetime.utcnow().isoformat() + "Z",
+            "exported_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
             "total_queries_evaluated": len(logs),
             "summary_metrics": {
                 "total_cost_usd": round(total_cost, 6),

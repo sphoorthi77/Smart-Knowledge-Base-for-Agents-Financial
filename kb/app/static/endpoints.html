@@ -215,10 +215,10 @@
           <span style="font-size:12px; color:var(--neon-cyan)">● Dynamic Ingestion</span>
         </div>
         <div class="card-body">
-          <p class="desc">Unzips source documents, extracts text with OCR fallback, constructs ~900-character chunks with page-level tracking, and indexes them keyed to the specified collection_name.</p>
+          <p class="desc">Unzips PDF documents, extracts text + structured Markdown tables (with OCR fallback for scanned pages), constructs ~900-character chunks with page-level tracking, auto-generates document cards, and builds TF-IDF + FAISS (BGE-small) dense indexes keyed to collection_name.</p>
           
           <div class="section-label">cURL Example</div>
-          <div class="code-block" id="curlIndex">curl -X POST "https://rehire-pretended-depth.ngrok-free.dev/index" \
+          <div class="code-block" id="curlIndex">curl -X POST "http://localhost:8000/index" \
   -F "collection_name=eval_set" \
   -F "file=@documents.zip"</div>
 
@@ -242,8 +242,17 @@
   </div>
 
   <script>
+    function escapeHtml(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
-      const origin = window.location.origin || 'https://rehire-pretended-depth.ngrok-free.dev';
+      const origin = window.location.origin || 'http://localhost:8000';
       const cIndex = document.getElementById('curlIndex');
       if (cIndex) cIndex.innerText = `curl -X POST "${origin}/index" \\\n  -F "collection_name=eval_set" \\\n  -F "file=@documents.zip"`;
 
@@ -269,7 +278,7 @@
       btn.innerText = '⏳ Uploading & Indexing...';
       out.style.display = 'block';
       out.style.borderColor = 'var(--neon-cyan)';
-      out.innerHTML = '<span style="color:var(--neon-cyan)">Uploading zip archive to /index ... (extracting text, running OCR fallback, generating ~900-char chunks)</span>';
+      out.innerHTML = '<span style="color:var(--neon-cyan)">Uploading zip archive to /index ... (extracting text &amp; tables, OCR fallback, document cards, TF-IDF + FAISS dense index)</span>';
 
       const fd = new FormData();
       fd.append('collection_name', coll);
@@ -285,23 +294,26 @@
         
         if (res.ok) {
           localStorage.setItem('active_collection', coll);
+          const nDocs = data.documents ?? data.documents_indexed ?? data.n_docs ?? '?';
+          const nChunks = data.chunks ?? data.chunks_created ?? data.n_chunks ?? '?';
+          const denseLabel = data.dense_index === true ? ', FAISS dense index ready' : (data.dense_index === false ? ', sparse-only' : '');
           out.innerHTML = `
-            <div style="color:var(--neon-green); font-weight:700; font-size:13px; margin-bottom:8px;">✔ Collection "${coll}" indexed successfully! (${data.documents_indexed || data.n_docs || 'PDFs'} documents, ${data.chunks_created || data.n_chunks || 'all'} chunks)</div>
+            <div style="color:var(--neon-green); font-weight:700; font-size:13px; margin-bottom:8px;">✔ Collection "${escapeHtml(coll)}" indexed successfully! (${escapeHtml(nDocs)} documents, ${escapeHtml(nChunks)} chunks${denseLabel})</div>
             <div style="margin-top:10px;">
               <a href="/query" style="background:var(--neon-green); color:#000; text-decoration:none; padding:8px 16px; border-radius:6px; font-weight:700; font-size:12px; display:inline-block;">➜ Query This Collection in Query Console (/query)</a>
             </div>
             <details style="margin-top:12px;">
               <summary style="cursor:pointer; color:var(--text-muted); font-size:11px;">View Ingestion JSON Response</summary>
-              <pre style="margin-top:6px; background:#000; padding:8px; border-radius:4px; font-size:11px; color:#a7f3d0;">${JSON.stringify(data, null, 2)}</pre>
+              <pre style="margin-top:6px; background:#000; padding:8px; border-radius:4px; font-size:11px; color:#a7f3d0;">${escapeHtml(JSON.stringify(data, null, 2))}</pre>
             </details>
           `;
         } else {
           out.innerHTML = `<span style="color:#ef4444; font-weight:700;">HTTP ${res.status} Error:</span>
-<pre style="white-space:pre-wrap; margin-top:6px;">${JSON.stringify(data, null, 2)}</pre>`;
+<pre style="white-space:pre-wrap; margin-top:6px;">${escapeHtml(JSON.stringify(data, null, 2))}</pre>`;
         }
       } catch (err) {
         out.style.borderColor = '#ef4444';
-        out.innerHTML = '<span style="color:#ef4444">Error: ' + err.message + '</span>';
+        out.innerHTML = '<span style="color:#ef4444">Error: ' + escapeHtml(err.message) + '</span>';
       } finally {
         btn.disabled = false;
         btn.innerText = '▶ Execute /index';

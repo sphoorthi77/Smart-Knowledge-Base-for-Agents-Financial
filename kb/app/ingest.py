@@ -52,7 +52,7 @@ def _pages_plumber(path):
     with pdfplumber.open(path) as p: return [(pg.extract_text() or "") for pg in p.pages]
 
 def _ocr_page(path, pno):
-    """OCR a single 1-indexed page (scanned PDFs, e.g. SAMA file)."""
+    """OCR a single 1-indexed page for scanned/image-only PDFs."""
     try:
         import pytesseract
         from PIL import Image
@@ -172,13 +172,13 @@ def heuristic_card(fn, pages):
         doc_type = "supervisory guidance"
     elif re.search(r"(?i)\bHandbook\b", full_search):
         doc_type = "handbook"
-    elif re.search(r"(?i)\b(Update|Standard|Topic 326|ASU)\b", full_search):
+    elif re.search(r"(?i)\b(Update|Standard|ASU|IFRS|GAAP)\b", full_search):
         doc_type = "accounting standard"
     elif re.search(r"(?i)\b(Memo|Memorandum)\b", full_search):
         doc_type = "memo"
     elif re.search(r"(?i)\bFact Sheet\b", full_search):
         doc_type = "fact sheet"
-    elif re.search(r"(?i)\b(Federal Register|Proposal|Proposed Rule|91 FR)\b", full_search):
+    elif re.search(r"(?i)\b(Federal Register|Proposal|Proposed Rule)\b", full_search):
         doc_type = "regulation/proposal"
     elif re.search(r"(?i)\b(Research|Working Paper|doi\.org|arXiv)\b", full_search):
         doc_type = "research paper"

@@ -37,6 +37,7 @@
       font-size: 20px;
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       padding: 16px;
@@ -389,11 +390,11 @@
     <div class="title-bar">
       <div class="title-text">
         <span class="status-dot"></span>
-        <span>AGENT_KB.EXE v2.0 // HYBRID GRAPH+VECTOR</span>
+        <span>AGENT_KB.EXE v7.0 // HYBRID RAG ENGINE</span>
       </div>
       <div class="window-controls">
         <button class="btn-pixel" onclick="clearChat()">CLR</button>
-        <button class="btn-pixel" onclick="alert('Smart KB Agent Ready // 35 Financial Docs Indexed')">?</button>
+        <button class="btn-pixel" onclick="alert('Smart KB Agent Ready // Universal Hybrid RAG v7 (Metadata Router + 3-Way RRF + Cross-Encoder)')">?</button>
       </div>
     </div>
 
@@ -404,9 +405,9 @@
         <input type="text" id="collectionName" class="config-input" value="dev">
       </div>
       <div class="config-group">
-        <span class="badge badge-green">FAISS: 28.2K VEC</span>
-        <span class="badge badge-cyan">GRAPH: 92 NODES</span>
-        <span class="badge badge-pink">METRICS: ~0.95</span>
+        <span class="badge badge-green">BGE-SMALL + FAISS</span>
+        <span class="badge badge-cyan">MINILM RERANKER</span>
+        <span class="badge badge-pink">GEMINI-3.5-LITE</span>
       </div>
     </div>
 
@@ -415,22 +416,23 @@
       <div class="msg-row msg-ai">
         <div class="msg-header">> SYSTEM BOOT // READY</div>
         <div class="msg-bubble">WELCOME TO SMART AGENT KB [RETRO EDITION]
-Hybrid Knowledge Retrieval Engine active.
-- Graph DB (NetworkX) Relation Expansion: ENABLED
-- Vector DB (FAISS) Scoped Similarity: ENABLED
-- Metadata Router & Pre-Search Filter: ENABLED
+Universal Hybrid RAG v7 Engine active.
+- Metadata Router & Safety Net: ENABLED
+- 3-Way Hybrid RRF (FAISS + BM25 + TF-IDF): ENABLED
+- Local ONNX Cross-Encoder & Parent Expansion: ENABLED
+- 2-Turn Agentic Gap Check: ENABLED
 
-Ask any question across the 35 financial & regulatory reports below.</div>
+Ask any question across your indexed document collection below.</div>
       </div>
     </div>
 
     <!-- Quick Questions Chips -->
     <div class="quick-bar">
-      <div class="quick-chip" onclick="askQuick(this)">Refex: Portfolio Exits & Lean-ins (A10)</div>
-      <div class="quick-chip" onclick="askQuick(this)">Inox Wind: Net Cash Claim (A04)</div>
-      <div class="quick-chip" onclick="askQuick(this)">Refex: Red-Flag Audit Review (A08)</div>
-      <div class="quick-chip" onclick="askQuick(this)">Bhadora: Reliability & Inconsistencies (A21)</div>
-      <div class="quick-chip" onclick="askQuick(this)">What is the SABR model used for?</div>
+      <div class="quick-chip" onclick="askQuick('refex_portfolio')">Sample: Portfolio Shifts &amp; Risk</div>
+      <div class="quick-chip" onclick="askQuick('inox_debt')">Sample: Net Cash vs Borrowings</div>
+      <div class="quick-chip" onclick="askQuick('refex_redflags')">Sample: Credit Red-Flag Review</div>
+      <div class="quick-chip" onclick="askQuick('bhadora_reliability')">Sample: Financial Reliability Check</div>
+      <div class="quick-chip" onclick="askQuick('sabr')">Sample: SABR Model Overview</div>
     </div>
 
     <!-- Query Input Area -->
@@ -446,13 +448,16 @@ Ask any question across the 35 financial & regulatory reports below.</div>
     const collectionInput = document.getElementById('collectionName');
     const sendBtn = document.getElementById('sendBtn');
 
-    function askQuick(el) {
-      let q = el.innerText;
-      if (q.includes('A10')) q = "Refex has been reshaping its business portfolio. What has it exited, what is it leaning into, and how does the shift change the risk profile of its revenue and receivables?";
-      else if (q.includes('A04')) q = "Inox Wind's management describes the balance sheet as net-cash and free of interest-bearing debt. Reconcile this with the actual borrowings, interest rates, supplier financing and working-capital facilities in this year's report.";
-      else if (q.includes('A08')) q = "Run a credit red-flag review on Refex Industries for this year. Which events, disclosures, audit points, and governance flags warrant lender scrutiny?";
-      else if (q.includes('A21')) q = "How reliable is the financial information Bhadora Industries gives its lenders and shareholders?";
-      queryInput.value = q;
+    const SAMPLE_QUERIES = {
+      refex_portfolio: "Refex has been reshaping its business portfolio. What has it exited, what is it leaning into, and how does the shift change the risk profile of its revenue and receivables?",
+      inox_debt: "Inox Wind's management describes the balance sheet as net-cash and free of interest-bearing debt. Reconcile this with the actual borrowings, interest rates, supplier financing and working-capital facilities in this year's report.",
+      refex_redflags: "Run a credit red-flag review on Refex Industries for this year. Which events, disclosures, audit points, and governance flags warrant lender scrutiny?",
+      bhadora_reliability: "How reliable is the financial information Bhadora Industries gives its lenders and shareholders?",
+      sabr: "What is the SABR model used for?"
+    };
+
+    function askQuick(key) {
+      queryInput.value = SAMPLE_QUERIES[key] || '';
       queryInput.focus();
     }
 
@@ -460,10 +465,20 @@ Ask any question across the 35 financial & regulatory reports below.</div>
       chatArea.innerHTML = '';
     }
 
+    function escapeHtml(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function formatText(text) {
       if (!text) return "";
-      // Highlight bracketed citations like [Document p.X]
-      return text.replace(/\[([A-Za-z0-9_\-\. ]+\s+p\.[0-9]+)\]/g, '<span class="citation">[$1]</span>');
+      const safe = escapeHtml(text);
+      // Highlight bracketed citations like [Document p.X] or [Document | p.X]
+      return safe.replace(/\[([^\[\]]+?(?:\|\s*)?(?:p\.|page)\s*\d+(?:[-–]\d+)?)\]/gi, '<span class="citation">[$1]</span>');
     }
 
     async function handleSend(e) {
@@ -484,7 +499,7 @@ Ask any question across the 35 financial & regulatory reports below.</div>
       loadingRow.id = loadingId;
       loadingRow.innerHTML = `
         <div class="msg-header">> RETRIEVING...</div>
-        <div class="msg-bubble"><span class="loading-pulse">>> ACCESSING KNOWLEDGE GRAPH & FAISS VECTORS...</span></div>
+        <div class="msg-bubble"><span class="loading-pulse">>> ROUTING DOCS, RUNNING HYBRID RRF &amp; CROSS-ENCODER...</span></div>
       `;
       chatArea.appendChild(loadingRow);
       chatArea.scrollTop = chatArea.scrollHeight;
@@ -550,12 +565,12 @@ Ask any question across the 35 financial & regulatory reports below.</div>
       if (data.trace && data.trace.length > 0) {
         traceHtml = `
           <details>
-            <summary>[► VIEW 5-STAGE AUDIT TRACE]</summary>
+            <summary>[► VIEW ${data.trace.length}-STAGE AUDIT TRACE]</summary>
             ${data.trace.map(t => `
               <div class="trace-item">
-                <strong style="color:var(--neon-cyan)">[${t.step_name}]</strong>: ${t.description}<br>
-                <span style="color:#7f849c">> In:</span> ${JSON.stringify(t.input)}<br>
-                <span style="color:#39ff14">> Out:</span> ${JSON.stringify(t.output)}
+                <strong style="color:var(--neon-cyan)">[${escapeHtml(t.step_name)}]</strong>: ${escapeHtml(t.description)}<br>
+                <span style="color:#7f849c">&gt; In:</span> ${escapeHtml(JSON.stringify(t.input))}<br>
+                <span style="color:#39ff14">&gt; Out:</span> ${escapeHtml(JSON.stringify(t.output))}
               </div>
             `).join('')}
           </details>

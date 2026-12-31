@@ -49,7 +49,3 @@ USE_RERANKER = os.getenv("KB_USE_RERANKER", "1") == "1"
 PARENT_EXPAND = os.getenv("KB_PARENT_EXPAND", "1") == "1"
 AGENTIC_GAP = os.getenv("KB_AGENTIC_GAP", "1") == "1"
 SELF_VERIFY = os.getenv("KB_SELF_VERIFY", "0") == "1"
-# Optional separate synthesis model (defaults to main MODEL/LLM_URL/LLM_API_KEY)
-ANSWER_MODEL = os.getenv("KB_ANSWER_MODEL", "")
-ANSWER_URL = os.getenv("KB_ANSWER_URL", "")
-ANSWER_KEY = os.getenv("KB_ANSWER_KEY", "")

@@ -1,6 +1,6 @@
 """Starts an ngrok tunnel pointing to http://localhost:8000 and displays the public URLs."""
 import os, sys
-from pyngrok import conf, ngrok
+from pyngrok import ngrok
 
 # Load token from arg, env, or .env file
 token = sys.argv[1] if len(sys.argv) > 1 else os.getenv("NGROK_AUTHTOKEN", os.getenv("NGROK_TOKEN", ""))

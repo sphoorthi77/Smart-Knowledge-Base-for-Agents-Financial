@@ -4,14 +4,18 @@ class CollectionNotFoundError(KeyError):
 def clean_doc_name(fn):
     return fn[:-4] if fn.lower().endswith('.pdf') else fn
 
-"""Query engine.
-Pipeline (each step is logged into the required `trace`):
- 1 metadata_filter                             : LLM planner reads the document cards catalogue -> MANDATORY doc filter
-                                                 (+ breadth + aspects); lexical safety net guarantees named entities/years are never dropped
- 2 scoped_retrieval_and_coverage_selection     : sparse scoring ONLY inside the filtered pool, per aspect
-                                                 (breadth-adaptive K, per-document quota, relative-score cut-off)
- 3 relevance_filter                            : LLM keeps ONLY excerpts that genuinely help answer the question
- 4 llm_answer_generation                       : single grounded generation call over selected evidence with forced doc/page citations
+"""Universal Hybrid RAG query engine (v7).
+Pipeline (each step is logged into the structured `trace`):
+ 1 metadata_filter                         : LLM router reads auto-generated document cards -> scoped doc pool
+                                             (+ breadth + aspects); DF-gated, year-excluded lexical safety net
+ 2 scoped_retrieval_and_coverage_selection : 3-way hybrid RRF (TF-IDF + per-aspect BM25 + BGE-small FAISS cosine)
+                                             strictly inside the filtered pool with breadth-adaptive budgets
+ 3 cross_encoder_rerank                    : local ONNX ms-marco-MiniLM-L-6-v2 reranking with adaptive margin cutoff
+                                             (falls back to batched LLM `relevance_filter` when disabled/unavailable)
+ 4 parent_page_expansion                   : rebuilds coherent page blocks around top reranked child chunks
+ 5 llm_answer_generation                   : grounded generation with verbatim figures and forced [doc | p.N] citations
+ 6 agentic_gap_check                       : optional 2-turn follow-up search & re-synthesis on incomplete/broad drafts
+ (+ optional answer_self_verification when KB_SELF_VERIFY=1)
 """
 import os, re, pickle, time, json, math
 from collections import Counter
@@ -614,7 +618,7 @@ class Engine:
         })
         return out, cost
 
-    # -- step 4: answer generation --------------------------------------------------------
+    # -- full v7 query pipeline ---------------------------------------------------------
     def query(self, collection, q):
         t_all = time.time()
         S = self.load(collection)
@@ -667,7 +671,7 @@ class Engine:
         # Step 4: Optional parent-page context expansion (keeps split tables/footnotes intact)
         if getattr(C, "PARENT_EXPAND", True) and final:
             p_blocks = HR.expand_parent_pages(
-                S["chunks"], [i for i, _ in final], max_total_chars=getattr(C, "MAX_CONTEXT_CHARS", 240000), max_page_chars=3200
+                S["chunks"], [i for i, _ in final], max_total_chars=getattr(C, "MAX_CONTEXT_CHARS", 200000), max_page_chars=3200
             )
             ctx = "\n\n".join(
                 f"[{clean_doc_name(doc)} | p.{pg}] {ptext}"
@@ -754,7 +758,7 @@ class Engine:
                             merged = final + new_hits
                             if getattr(C, "PARENT_EXPAND", True):
                                 p_blocks = HR.expand_parent_pages(
-                                    S["chunks"], [i for i, _ in merged], max_total_chars=getattr(C, "MAX_CONTEXT_CHARS", 140000)
+                                    S["chunks"], [i for i, _ in merged], max_total_chars=getattr(C, "MAX_CONTEXT_CHARS", 200000)
                                 )
                                 ctx2 = "\n\n".join(
                                     f"[{clean_doc_name(doc)} | p.{pg}] {ptext}"
@@ -789,7 +793,7 @@ class Engine:
             })
 
         # Step 5: Optional self-verification pass (prune unsupported claims, fill missed facts/caveats)
-        if getattr(C, "SELF_VERIFY", True) and final_answer.strip():
+        if getattr(C, "SELF_VERIFY", False) and final_answer.strip():
             t_v = time.time()
             v_err = ""
             v_in = v_out = 0

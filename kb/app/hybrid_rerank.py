@@ -76,7 +76,8 @@ def load_dense_index(collection_dir, expected_n_chunks=None, model_name="BAAI/bg
     if not (os.path.exists(idx_path) and os.path.exists(meta_path)):
         return None, None
     try:
-        meta = json.load(open(meta_path, "r", encoding="utf-8"))
+        with open(meta_path, "r", encoding="utf-8") as f:
+            meta = json.load(f)
         if expected_n_chunks is not None and meta.get("n_chunks") != expected_n_chunks:
             return None, None
         index = faiss.read_index(idx_path)

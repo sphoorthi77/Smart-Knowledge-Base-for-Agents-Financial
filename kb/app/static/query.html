@@ -280,7 +280,7 @@
     <header>
       <div class="title-group">
         <h1>DYNAMIC QUERY CONSOLE</h1>
-        <p>Ask questions against any indexed document collection // Section 11 API</p>
+        <p>Hybrid RAG v7 // Metadata Router + 3-Way RRF + Cross-Encoder</p>
       </div>
       <div class="nav-links">
         <a href="/">Chat UI</a>
@@ -350,7 +350,7 @@
       <div class="tab-header">
         <div class="tab-nav">
           <button class="tab-btn active" id="tabBtnChunks" onclick="switchTab('chunks')">Retrieved Evidence Chunks (<span id="chunkTabCount">0</span>)</button>
-          <button class="tab-btn" id="tabBtnTrace" onclick="switchTab('trace')">4-Stage Inference Audit Trace</button>
+          <button class="tab-btn" id="tabBtnTrace" onclick="switchTab('trace')">Audit Trace (<span id="traceTabCount">0</span> stages)</button>
           <button class="tab-btn" id="tabBtnJson" onclick="switchTab('json')">{ } Full Response JSON</button>
         </div>
         <div class="tab-actions">
@@ -364,7 +364,7 @@
       <div class="tab-content" id="tabContentJson">
         <div style="background:#05070d; border:1px solid var(--border); border-radius:6px; padding:16px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:12px; color:var(--text-muted);">
-            <span>Section 11 Response Schema Copy (answer, chunks, trace)</span>
+            <span>Response Schema Copy (answer, chunks, trace)</span>
             <span style="color:var(--neon-green)">● Ready to export</span>
           </div>
           <pre id="jsonViewer" style="color:#a7f3d0; font-size:12px; line-height:1.45; overflow-x:auto; max-height:500px; font-family:'JetBrains Mono', monospace;"></pre>
@@ -375,6 +375,15 @@
   </div>
 
   <script>
+    function escapeHtml(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     // 1. Fetch available collections on load
     async function refreshCollections() {
       const select = document.getElementById('collectionSelect');
@@ -426,7 +435,7 @@
       btn.disabled = true;
       btn.innerHTML = '<span>⏳ Executing retrieval & synthesis...</span>';
       resultArea.style.display = 'block';
-      answerBox.innerHTML = '<span style="color:var(--neon-cyan)">Accessing pre-filtered catalogue, performing scoped similarity search, and generating grounded response with citations...</span>';
+      answerBox.innerHTML = '<span style="color:var(--neon-cyan)">Routing documents, running 3-way hybrid RRF + cross-encoder reranking, expanding parent pages, and synthesizing grounded response...</span>';
 
       try {
         const res = await fetch('/query', {
@@ -448,7 +457,7 @@
         if (!res.ok) {
           document.getElementById('statusBadge').innerText = `● HTTP ${res.status} Error`;
           document.getElementById('statusBadge').style.color = '#ef4444';
-          answerBox.innerHTML = `<span style="color:#ef4444">Error: ${data.detail || 'Internal server error'}</span>`;
+          answerBox.innerHTML = `<span style="color:#ef4444">Error: ${escapeHtml(data.detail || 'Internal server error')}</span>`;
           return;
         }
 
@@ -462,9 +471,10 @@
         document.getElementById('metricChunks').innerText = data.chunks ? data.chunks.length : 0;
         document.getElementById('metricColl').innerText = collection;
         document.getElementById('chunkTabCount').innerText = data.chunks ? data.chunks.length : 0;
+        document.getElementById('traceTabCount').innerText = data.trace ? data.trace.length : 0;
 
-        // Formatted Answer with citation highlight
-        const formatted = (data.answer || '').replace(/\[([A-Za-z0-9_\-\. ]+?\s+(?:p\.|page)\s*\d+(?:[-–]\d+)?)\]/gi, '<span class="citation">[$1]</span>');
+        // Formatted Answer with safe HTML escaping & citation highlight
+        const formatted = escapeHtml(data.answer || '').replace(/\[([^\[\]]+?(?:\|\s*)?(?:p\.|page)\s*\d+(?:[-–]\d+)?)\]/gi, '<span class="citation">[$1]</span>');
         answerBox.innerHTML = formatted;
         currentResponseData = data;
         const standardJson = {
@@ -488,10 +498,10 @@
             card.className = 'chunk-card';
             card.innerHTML = `
               <div class="chunk-meta">
-                <span>[#${i + 1}] ${c.doc || c.document || 'Document'} // Page ${c.page || (c.page_numbers ? c.page_numbers[0] : '?')}</span>
-                <span>Score: ${c.score || 'N/A'}</span>
+                <span>[#${i + 1}] ${escapeHtml(c.doc || c.document || 'Document')} // Page ${escapeHtml(c.page || (c.page_numbers ? c.page_numbers[0] : '?'))}</span>
+                <span>Score: ${escapeHtml(c.score ?? 'N/A')}</span>
               </div>
-              <div class="chunk-text">${c.text}</div>
+              <div class="chunk-text">${escapeHtml(c.text)}</div>
             `;
             chunksContainer.appendChild(card);
           });
@@ -507,10 +517,10 @@
             const tCard = document.createElement('div');
             tCard.className = 'trace-card';
             tCard.innerHTML = `
-              <div class="trace-title">[${t.step_name}]</div>
-              <div class="trace-desc">${t.description}</div>
-              <div class="trace-io"><strong>Input:</strong> ${JSON.stringify(t.input)}</div>
-              <div class="trace-io" style="color:var(--neon-green); margin-top:4px;"><strong>Output:</strong> ${JSON.stringify(t.output)}</div>
+              <div class="trace-title">[${escapeHtml(t.step_name)}]</div>
+              <div class="trace-desc">${escapeHtml(t.description)}</div>
+              <div class="trace-io"><strong>Input:</strong> ${escapeHtml(JSON.stringify(t.input))}</div>
+              <div class="trace-io" style="color:var(--neon-green); margin-top:4px;"><strong>Output:</strong> ${escapeHtml(JSON.stringify(t.output))}</div>
             `;
             traceContainer.appendChild(tCard);
           });
@@ -519,7 +529,7 @@
       } catch (err) {
         document.getElementById('statusBadge').innerText = '● Connection Error';
         document.getElementById('statusBadge').style.color = '#ef4444';
-        answerBox.innerHTML = `<span style="color:#ef4444">Connection Error: ${err.message}</span>`;
+        answerBox.innerHTML = `<span style="color:#ef4444">Connection Error: ${escapeHtml(err.message)}</span>`;
       } finally {
         btn.disabled = false;
         btn.innerHTML = '<span>▶ Execute Query</span>';
