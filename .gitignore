@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+data/
+kb/data/
+*.pkl
+*.faiss
+*.zip
+.env
+kb/.env
+*.tmp
+_env_key*
+.venv/
+ngrok.exe
+Resources/
+Submissions/

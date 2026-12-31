@@ -4,9 +4,44 @@ from concurrent.futures import ThreadPoolExecutor
 from . import config as C
 
 # ---------------- page extraction ----------------
+def _table_to_markdown(rows):
+    """Formats extracted PDF table rows cleanly as GitHub-flavored Markdown."""
+    clean = []
+    for row in rows:
+        cells = [re.sub(r"\s+", " ", str(c or "")).strip().replace("|", "\\|") for c in row]
+        if any(cells):
+            clean.append(cells)
+    if len(clean) < 2:
+        return ""
+    ncols = max(len(r) for r in clean)
+    norm = [r + [""] * (ncols - len(r)) for r in clean]
+    lines = ["| " + " | ".join(norm[0]) + " |", "| " + " | ".join(["---"] * ncols) + " |"]
+    for r in norm[1:]:
+        lines.append("| " + " | ".join(r) + " |")
+    return "\n".join(lines)
+
 def _pages_pymupdf(path):
-    import fitz
-    d = fitz.open(path); out = [p.get_text("text") for p in d]; d.close(); return out
+    import pymupdf
+    d = pymupdf.open(path)
+    out = []
+    extract_tables = os.getenv("KB_EXTRACT_TABLES", "1") == "1"
+    for p in d:
+        txt = p.get_text("text") or ""
+        if extract_tables and len(txt) >= 40:
+            try:
+                tabs = p.find_tables()
+                md_blocks = []
+                for t in (tabs.tables if tabs else [])[:4]:
+                    md = _table_to_markdown(t.extract())
+                    if md and len(md) <= 3000:
+                        md_blocks.append(md)
+                if md_blocks:
+                    txt = txt + "\n\n[EXTRACTED TABLES]\n" + "\n\n".join(md_blocks)
+            except Exception:
+                pass
+        out.append(txt)
+    d.close()
+    return out
 
 def _pages_pdftotext(path):
     r = subprocess.run(["pdftotext", "-layout", path, "-"], capture_output=True, timeout=900)
@@ -88,17 +123,17 @@ def chunk_page(text, doc, page, max_chars):
 # ---------------- document cards (automatic metadata layer) ----------------
 YEAR = re.compile(r"\b(?:FY\s?)?(20\d\d)(?:\s?[-–/]\s?(\d{2,4}))?\b")
 
-CARD_SYS = ("You build metadata cards for documents in a financial/regulatory knowledge base. "
+CARD_SYS = ("You build concise metadata cards for documents in a multi-document knowledge base. "
             "Use only the text given. Respond only with JSON.")
 CARD_USER = """Filename: {fn}
 Pages: {n}
 First pages text:
 \"\"\"{head}\"\"\"
 
-Return JSON: {{"title": str, "entity": "company/regulator/author that issued or is the subject (or '')",
-"doc_type": "annual report | regulation/proposal | supervisory guidance | accounting standard | research paper | handbook | memo | fact sheet | other",
-"period": "reporting year / fiscal year / publication year as written, e.g. 'FY2025-26' or '2023'",
-"jurisdiction": "e.g. US, India, Saudi Arabia, Basel/global, or ''",
+Return JSON: {{"title": str, "entity": "primary organization/company/author/issuer that the document is about (or '')",
+"doc_type": "annual report | regulation/proposal | supervisory guidance | standard | research paper | handbook | memo | policy | technical spec | other",
+"period": "reporting year / fiscal year / publication date or version as written (or '')",
+"jurisdiction": "country/region/global scope if applicable (or '')",
 "topics": [up to 10 short topic keywords],
 "summary": "one sentence describing what the document covers and what distinguishes it from similar documents"}}"""
 
@@ -109,49 +144,26 @@ def heuristic_card(fn, pages):
     
     entity = ""
     clean_base = re.sub(r"[_\-]+", " ", os.path.splitext(fn)[0])
-    
-    entity_patterns = [
-        (r"(?i)\bGammon\s+India\b", "Gammon India Limited"),
-        (r"(?i)\bBhadora\s+Industries\b", "Bhadora Industries Limited"),
-        (r"(?i)\bCEAT\b", "CEAT Limited"),
-        (r"(?i)\bGRM\s+Overseas\b", "GRM Overseas Limited"),
-        (r"(?i)\bInox\s+Wind\b", "Inox Wind Limited"),
-        (r"(?i)\bMetal\s+Coatings\b", "Metal Coatings (India) Limited"),
-        (r"(?i)\bRefex\s+Industries\b|\bRefex\b", "Refex Industries Limited"),
-        (r"(?i)\bAldar\b", "Aldar Properties PJSC"),
-        (r"(?i)\bInfosys\b", "Infosys Limited"),
-        (r"(?i)\bBSF\b|\bBanque\s+Saudi\s+Fransi\b", "Banque Saudi Fransi (BSF)"),
-        (r"(?i)\bSAMA\b|\bSaudi\s+Central\s+Bank\b", "Saudi Central Bank (SAMA)"),
-        (r"(?i)\bFDIC\b|\bFederal\s+Deposit\s+Insurance\b", "Federal Deposit Insurance Corporation (FDIC)"),
-        (r"(?i)\bOCC\b|\bComptroller\s+of\s+the\s+Currency\b", "Office of the Comptroller of the Currency (OCC)"),
-        (r"(?i)\bFASB\b|\bAccounting\s+Standards\s+Codification\b", "Financial Accounting Standards Board (FASB)"),
-        (r"(?i)\bBCBS\b|\bBasel\s+Committee\b", "Basel Committee on Banking Supervision (BCBS)"),
-        (r"(?i)\bFederal\s+Reserve\b|\bBoard\s+of\s+Governors\b", "Board of Governors of the Federal Reserve System"),
-        (r"(?i)\bRiskMetrics\b", "J.P. Morgan / Reuters"),
-        (r"(?i)\bErnst\s*&\s*Young\b|\bEY\b", "Ernst & Young (EY)"),
-        (r"(?i)\bHeston\b", "Steven L. Heston")
-    ]
-    for pat, name in entity_patterns:
-        if re.search(pat, full_search):
-            entity = name
-            break
-            
-    if not entity:
-        m = re.search(r"^([A-Za-z0-9\s&]+?)(?:_Annual Report| Annual Report|\s+Integrated|\s+FY\d)", os.path.splitext(fn)[0])
-        if m:
-            entity = m.group(1).strip()
-            
+    # Domain-agnostic fallback entity extraction from filename prefix (only used if LLM card generation fails)
+    m = re.search(r"^([A-Za-z0-9][A-Za-z0-9\s&\.]{1,50}?)(?:[_\-\s]+(?:Annual Report|Integrated|Report|FY\s?\d{2,4}|20\d{2}|Handbook|Update|Guidance|FAQ|Statement|Memo|Paper))", fn, re.I)
+    if m:
+        entity = re.sub(r"[_\-]+", " ", m.group(1)).strip()
+
     jurisdiction = ""
-    if re.search(r"(?i)\b(India|SEBI|crore|lakhs|rupee|INR)\b", full_search):
+    if re.search(r"\b(?:India|INR|SEBI)\b", full_search, re.I):
         jurisdiction = "India"
-    elif re.search(r"(?i)\b(FDIC|OCC|Federal Reserve|FASB|U\.S\.|United States|SEC)\b", full_search):
+    elif re.search(r"\b(?:U\.S\.|United States|SEC|Federal Reserve)\b", full_search, re.I):
         jurisdiction = "US"
-    elif re.search(r"(?i)\b(SAMA|Saudi|Riyadh|KSA|SAR)\b", full_search):
+    elif re.search(r"\b(?:UK|United Kingdom|FCA|PRA)\b", full_search, re.I):
+        jurisdiction = "UK"
+    elif re.search(r"\b(?:EU|European Union|EBA|ESMA)\b", full_search, re.I):
+        jurisdiction = "EU"
+    elif re.search(r"\b(?:Saudi|KSA|SAR|SAMA)\b", full_search, re.I):
         jurisdiction = "Saudi Arabia"
-    elif re.search(r"(?i)\b(BCBS|Basel|BIS)\b", full_search):
-        jurisdiction = "Basel / Global"
-    elif re.search(r"(?i)\b(Aldar|UAE|Abu Dhabi|AED)\b", full_search):
+    elif re.search(r"\b(?:UAE|Abu Dhabi|Dubai|AED)\b", full_search, re.I):
         jurisdiction = "UAE"
+    elif re.search(r"\b(?:global|international|Basel|BIS|ISO)\b", full_search, re.I):
+        jurisdiction = "Global"
 
     doc_type = "other"
     if re.search(r"(?i)\bAnnual Report\b", full_search):
@@ -221,4 +233,13 @@ def index_zip(zip_bytes_path, collection, llm=None, progress=print):
     store = {"docs": docs, "chunks": chunks}
     store.update(build_matrices(docs, chunks))
     with open(os.path.join(d, "store.pkl"), "wb") as f: pickle.dump(store, f)
-    return {"documents": len(docs), "chunks": len(chunks)}
+    # Build real semantic FAISS dense index automatically for any newly uploaded dataset
+    dense_ok = False
+    if getattr(C, "DENSE", True):
+        try:
+            from .hybrid_rerank import build_dense_index
+            build_dense_index(chunks, d, model_name=getattr(C, "EMBED_MODEL", "BAAI/bge-small-en-v1.5"), progress=progress)
+            dense_ok = True
+        except Exception as e:
+            progress(f"dense index skipped: {e}")
+    return {"documents": len(docs), "chunks": len(chunks), "dense_index": dense_ok}

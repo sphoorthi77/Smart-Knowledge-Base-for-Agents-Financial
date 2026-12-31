@@ -14,10 +14,27 @@ class LLM:
     def _post(self, payload, user, name, trace, retries=3):
         h = {"Authorization": f"Bearer {C.OPENCODE_API_KEY}", "Content-Type": "application/json"}
         err = None
-        for a in range(retries):
+        rl_waits = 0
+        attempt = 0
+        while attempt < retries:
             try:
                 t0 = time.time()
                 r = requests.post(C.OPENCODE_URL, headers=h, json=payload, timeout=180)
+                if r.status_code == 429:
+                    rl_waits += 1
+                    err = f"429 Too Many Requests: {r.text[:200]}"
+                    if rl_waits > 6:
+                        raise RuntimeError(f"Rate limited after {rl_waits} retries: {err}")
+                    hdr_wait = r.headers.get("retry-after")
+                    m = re.search(r"try again in ([0-9.]+)\s*(ms|s)", r.text, re.I)
+                    if hdr_wait:
+                        wait = float(hdr_wait)
+                    elif m:
+                        wait = float(m.group(1)) / (1000.0 if m.group(2).lower() == "ms" else 1.0)
+                    else:
+                        wait = 3.0 * rl_waits
+                    time.sleep(min(max(wait + 0.5, 2.0), 45.0))
+                    continue
                 r.raise_for_status()
                 d = r.json()
                 msg = d["choices"][0]["message"]
@@ -34,9 +51,12 @@ class LLM:
                     "sec": time.time() - t0,
                     "finish": d["choices"][0].get("finish_reason"),
                 }
+            except RuntimeError:
+                raise
             except Exception as e:
                 err = e
-                time.sleep(1.5 * (a + 1))
+                attempt += 1
+                time.sleep(1.5 * attempt)
         raise RuntimeError(f"LLM failed after {retries} retries: {err}")
 
     def call(self, system, user, json_mode=False, max_tokens=6000, name="llm", trace=None, retries=3):
@@ -63,7 +83,7 @@ class LLM:
             tout += r["out"]
             cost += r["cost"]
             sec += r["sec"]
-            if r["text"].strip():
+            if r["text"].strip() and r.get("finish") != "length":
                 return {"text": r["text"], "in": tin, "out": tout, "cost": cost, "sec": sec}
             last = f"finish_reason={r['finish']}, out_tokens={r['out']}"
             budget *= 2  # empty content -> hidden reasoning consumed the budget; double budget

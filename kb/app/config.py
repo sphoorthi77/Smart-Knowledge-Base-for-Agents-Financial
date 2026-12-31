@@ -32,8 +32,18 @@ PRICE_IN = float(os.getenv("PRICE_IN_PER_M", "0.15"))
 PRICE_OUT = float(os.getenv("PRICE_OUT_PER_M", "0.60"))
 CHUNK_CHARS = int(os.getenv("CHUNK_CHARS", "900"))      # ~ benchmark chunk size (avg 858 chars)
 OCR_MIN_CHARS = 40                                       # page with less text than this -> OCR
-# evidence budget by question breadth. NOTE: dev gold sets reach ~100-350 chunks for broad questions;
-# a cap of 45 limits context recall there. Tune on the full 100 dev questions.
-K_BY_BREADTH = {"narrow": 8, "medium": 20, "broad": 45}
-MAX_CONTEXT_CHARS = int(os.getenv("MAX_CONTEXT_CHARS", "90000"))
-DENSE = os.getenv("DENSE", "0") == "1"
+# evidence budget by question breadth (uses <6% of 1M context window for high Recall + Precision).
+K_BY_BREADTH = {"narrow": 18, "medium": 45, "broad": 95}
+MAX_CONTEXT_CHARS = int(os.getenv("MAX_CONTEXT_CHARS", "200000"))
+DENSE = os.getenv("DENSE", "1") == "1"
+EMBED_MODEL = os.getenv("KB_EMBED_MODEL", "BAAI/bge-small-en-v1.5")
+RERANK_MODEL = os.getenv("KB_RERANK_MODEL", "Xenova/ms-marco-MiniLM-L-6-v2")
+# Cross-encoder reranking beat lite LLM filtering by +16.6 pts AnsP / +18.1 pts AnsR on the 120B judge panel.
+USE_RERANKER = os.getenv("KB_USE_RERANKER", "1") == "1"
+PARENT_EXPAND = os.getenv("KB_PARENT_EXPAND", "1") == "1"
+AGENTIC_GAP = os.getenv("KB_AGENTIC_GAP", "1") == "1"
+SELF_VERIFY = os.getenv("KB_SELF_VERIFY", "0") == "1"
+# Optional separate synthesis model (defaults to main MODEL/OPENCODE_URL/OPENCODE_API_KEY)
+ANSWER_MODEL = os.getenv("KB_ANSWER_MODEL", "")
+ANSWER_URL = os.getenv("KB_ANSWER_URL", "")
+ANSWER_KEY = os.getenv("KB_ANSWER_KEY", "")

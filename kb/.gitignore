@@ -6,3 +6,4 @@ data/
 *.tmp
 _env_key*
 .venv/
+ngrok.exe

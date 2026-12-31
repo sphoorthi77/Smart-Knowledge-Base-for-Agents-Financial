@@ -370,6 +370,20 @@
 </head>
 <body>
 
+  <!-- Top Navigation Bar -->
+  <div style="width:100%; max-width:960px; margin: 0 auto 12px auto; display:flex; justify-content:space-between; align-items:center; font-family:'Press Start 2P', monospace; font-size:9px; flex-wrap:wrap; gap:8px;">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span style="display:inline-block; width:8px; height:8px; background:var(--neon-green); border-radius:50%; box-shadow:0 0 8px var(--neon-green);"></span>
+      <span style="color:var(--neon-green)">SERVER ONLINE // API READY</span>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a href="/" style="color:var(--neon-cyan); text-decoration:none; padding:5px 10px; border:1px solid var(--neon-cyan); background:#141724;">💬 CHAT</a>
+      <a href="/index" style="color:#fff; text-decoration:none; padding:5px 10px; border:1px solid var(--border-outer); background:#141724;">📦 /INDEX</a>
+      <a href="/query" style="color:var(--neon-green); text-decoration:none; padding:5px 10px; border:1px solid var(--neon-green); background:#19273c; font-weight:bold;">🔍 /QUERY</a>
+      <a href="/docs" style="color:var(--neon-amber); text-decoration:none; padding:5px 10px; border:1px solid var(--border-outer); background:#141724;">📑 /DOCS</a>
+    </div>
+  </div>
+
   <div class="retro-window">
     <!-- Window Header -->
     <div class="title-bar">
@@ -480,11 +494,20 @@ Ask any question across the 35 financial & regulatory reports below.</div>
       try {
         const resp = await fetch('/query', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 
+            'Content-Type': 'application/json',
+            'ngrok-skip-browser-warning': 'true'
+          },
           body: JSON.stringify({ collection_name: collection, query: query })
         });
 
-        const data = await resp.json();
+        const text = await resp.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (parseErr) {
+          throw new Error(`Received HTML instead of JSON (Status ${resp.status}). If using ngrok, bypass the interstitial warning page.`);
+        }
         loadingRow.remove();
 
         if (!resp.ok) {
