@@ -147,6 +147,18 @@ Interactive UI: `http://localhost:8000/` | Health: `http://localhost:8000/health
 
 See [`kb/README.md`](kb/README.md) for detailed API/evaluation commands and [`kb/ARCHITECTURE_WRITEUP.md`](kb/ARCHITECTURE_WRITEUP.md) for architecture ablations.
 
+### Cloud Deployment (Always-On, Free Tier)
+
+Deploy with zero local laptop dependency using the included [`Dockerfile`](Dockerfile) and [`.dockerignore`](.dockerignore) on **Hugging Face Spaces** (Docker SDK, free 2 vCPU / 16 GB RAM / 50 GB disk):
+
+1. Create a new **Space** on [huggingface.co/spaces](https://huggingface.co/spaces) → choose **Docker** (Blank) → **CPU Basic (Free)**.
+2. Connect/push this repository to the Space (runs automatically on port `7860` via `Dockerfile`).
+3. In **Space Settings → Variables and secrets**, add:
+   - `OPENCODE_API_KEY` *(your API key)*
+   - `OPENCODE_URL` = `https://generativelanguage.googleapis.com/v1beta/openai/chat/completions`
+   - `KB_MODEL` = `gemini-3.5-flash-lite`
+4. Open `https://<your-user>-<your-space>.hf.space/` and upload your PDF `.zip` once via `/index` *(or pre-load `data/<collection>/` from an HF Dataset on startup)*.
+
 ## Future Improvements
 
 - Improve retrieval accuracy across complex, multi-document questions.
