@@ -1,140 +1,123 @@
-# Smart Knowledge Base for Agents — Financial(AGENT_KB)
+# Smart Knowledge Base for Agents — Financial (`AGENT_KB`)
 
-A document-grounded knowledge retrieval system designed to help AI agents answer financial-domain questions using information from provided documents, with traceable evidence and explicit handling of unsupported queries.
+A **domain-agnostic, zero-hardcoding** hybrid RAG engine for multi-document knowledge bases (financial filings, regulatory handbooks, technical papers, and any uploaded PDF corpus). Built to run on **free-tier LLM APIs + local ONNX models** with full trace auditability and inline page-level citations.
 
-## Overview
+---
 
-Financial documents often contain detailed policies, procedures, definitions, and domain-specific information spread across multiple PDF files. Retrieving the correct information requires more than a general-purpose chatbot: responses must be grounded in the source material, relevant passages must be retrieved accurately, and unsupported claims must be avoided.
+## Architecture (`v7` — Final Production Build)
 
-**Smart Knowledge Base for Agents — Financial** aims to address this challenge through structured document ingestion, semantic retrieval, graph-based relationships, and evidence-grounded response generation.
+```
+POST /query
+   │
+   ▼
+1. Universal Metadata Router (metadata_filter)
+   • LLM reads auto-built Document Cards (title, entity, type, period,
+     jurisdiction, topics, summary[:420])
+   • Keeps single-entity lookups tight; includes companion memos/handbooks/FAQs
+     on multi-source queries
+   • DF-gated, year-excluded lexical safety net (zero hardcoded entities)
+   │
+   ▼
+2. Scoped 3-Way Hybrid RRF (scoped_retrieval_and_coverage_selection)
+   • TF-IDF (n-gram 1–2) + BM25 (per-aspect coverage) +
+     BAAI/bge-small-en-v1.5 dense cosine (FAISS IndexFlatIP, 384-dim)
+   • Scoped strictly inside the routed doc pool; short fragments down-weighted
+   │
+   ▼
+3. Local ONNX Cross-Encoder Reranking (cross_encoder_rerank)
+   • Xenova/ms-marco-MiniLM-L-6-v2 (zero API calls, adaptive margin cutoff)
+   • Pool: 80 / 140 / 210  →  Target K: narrow=18, medium=45, broad=95
+   │
+   ▼
+4. Post-Reranking Parent-Page Expansion (parent_page_expansion)
+   • Rebuilds coherent page blocks in relevance order (MAX_CONTEXT_CHARS=200,000)
+     so split tables, footnotes, disclaimers, and worked examples stay intact
+   │
+   ▼
+5. Grounded Synthesis + 2-Turn Agentic Gap Check
+   • Single-pass synthesis (gemini-3.5-flash-lite, 1M context window)
+   • Exact verbatim figures/units/dates, explicit missing-info disclosure,
+     zero filler preamble, mandatory [document_name p.N] citations
+   • On medium/broad or incomplete drafts: extracts 0–3 gap queries, runs local
+     hybrid + rerank follow-up, merges novel hits, and re-synthesizes
+```
 
-The goal is to make financial knowledge more accessible to AI agents while preserving document provenance and reducing unsupported answers.
-
-## Problem Statement
-
-Traditional document-search systems can struggle with questions that require understanding context across multiple pages or connecting related information across documents. General-purpose language models can also generate plausible-sounding responses that are not supported by the available evidence.
-
-In financial applications, these limitations can reduce reliability and make it difficult to verify the information behind an answer.
-
-This project explores a knowledge retrieval architecture that combines vector similarity search with graph-based relationships and source-aware answer generation.
-
-## Key Objectives
-
-- **Document-grounded question answering:** Generate responses using retrieved evidence from the supplied PDF collection.
-- **Semantic retrieval:** Identify relevant passages based on the meaning of a question rather than relying only on exact keyword matches.
-- **Graph-based knowledge relationships:** Represent connections between documents, pages, chunks, and extracted entities.
-- **Source traceability:** Preserve document names and original PDF page numbers so retrieved evidence can be verified.
-- **Explicit no-data handling:** Return the exact response `No data available in the provided documents.` when sufficient supporting evidence is unavailable.
-- **Query-level observability:** Capture retrieval and generation steps to make system behaviour easier to inspect and evaluate.
-- **Extensible architecture:** Support the development of knowledge retrieval capabilities that can be integrated into AI-agent workflows.
-
-## How It Works
-
-1. **Document ingestion** — Load the supplied PDF documents and extract their text while retaining source-document and page-level information.
-2. **Text chunking** — Divide extracted text into smaller passages while preserving document and page provenance.
-3. **Embedding generation** — Convert text chunks into vector representations for semantic similarity search.
-4. **Vector indexing** — Store and retrieve chunk embeddings through the selected VectorDB.
-5. **Knowledge graph construction** — Represent document, page, chunk, and entity relationships in the selected GraphDB.
-6. **Evidence retrieval** — Retrieve relevant passages and use graph relationships to provide additional structural context.
-7. **Evidence validation** — Assess whether the retrieved material provides sufficient support for the question.
-8. **Answer generation** — Generate a response grounded in the available evidence, including source references where supported.
-9. **No-data response** — Return the required no-data message when the system determines that the documents do not contain sufficient supporting information.
-
-## System Architecture
-
-The intended architecture separates semantic retrieval, graph-based knowledge representation, and language-model generation.
-
-| Component | Responsibility |
+| Layer | Implementation |
 |---|---|
-| PDF ingestion | Extract document text and preserve original page references |
-| Chunking and metadata | Organize passages with source metadata |
-| Embedding model | Generate semantic representations of passages |
-| VectorDB | Index embeddings and retrieve semantically similar chunks |
-| GraphDB | Store and query relationships between documents, pages, chunks, and entities |
-| Retrieval and evidence validation | Assemble relevant evidence and assess its adequacy |
-| Language model | Produce evidence-grounded answers |
-| API layer | Expose indexing and query functionality |
-| Observability and evaluation | Record query execution details and evaluate retrieval and answer quality |
+| **PDF Ingestion** | `pymupdf` text + `find_tables()` Markdown table extraction (`KB_EXTRACT_TABLES=1`) |
+| **Dense Embeddings** | `BAAI/bge-small-en-v1.5` (local ONNX via `fastembed`), normalized cosine in FAISS `IndexFlatIP` |
+| **Lexical Retrieval** | Scoped TF-IDF (`ngram_range=(1,2)`) + BM25 fused via 3-way Reciprocal Rank Fusion (RRF) |
+| **Reranker** | `Xenova/ms-marco-MiniLM-L-6-v2` (local ONNX cross-encoder, zero API cost) |
+| **API & UI** | FastAPI (`kb/app/main.py`) with `/health`, `/index`, `/query`, interactive UI, Swagger `/docs` |
+| **Observability** | Structured per-step `trace` JSON, `kb/langfuse_export.json`, optional live Langfuse |
 
-**Important:** The VectorDB and GraphDB are separate components with different responsibilities. The vector store handles semantic similarity search; the graph database represents explicit relationships. The deployed implementation should use persistent database services if persistence is a requirement.
+---
 
-## API Design
+## Verified Benchmark Results (`benchmark_100.jsonl`, `gemini-3.5-flash-lite`)
 
-The target API interface includes the following endpoints.
+| Metric | DeepSeek (`HEAD` / prior table) | `v3` (BM25+TF-IDF+Filter) | `v4` (`BGE`+CE+Parent) | `v5` (`+Gap`, `K=12/30/65`) | **`v7` (`+Router`, `K=18/45/95`)** |
+|---|---|---|---|---|---|
+| **Answer Precision** (`120B` sep-bool, `n=12`*) | `90.0%` *(C32 only, `n=1`)* | — | — | `70.7%` | **`77.8%`** *(v8: `70.4%`)* |
+| **Answer Recall** (`120B` sep-bool, `n=12`*) | `69.2%` *(C32 only, `n=1`)* | — | — | **`72.9%`** | `60.7%` *(v8: `55.6%`)* |
+| **Answer P / R** (`120B` sep-bool, `n=15`*) | — | — | — | `76.6% / `**`64.6%`** | **`79.4%`**`/ 55.8%` |
+| **Answer P / R** (`120B` sep-bool, `n=11`*) | — | `61.0% / 26.7%` | — | **`86.1% / 60.8%`** | **`83.3%`**`/ 50.0%` |
+| **Context Precision** (Gemini, paired `n=37`) | `78.4%` *(prior table)* | **`69.0%`** (`78.3%` all 100) | — | `34.1%` (`39.4%` n=60) | `28.3%` |
+| **Context Recall** (raw / cap, paired `n=37`) | `81.2%` *(prior table)* | `26.0% / 21.9%` | — | `32.9% / 26.7%` | **`39.2% / 34.0%`** |
+| **Avg Relevant / Total Chunks** (`n=37`) | — | `5.2 / 11.3` | — | `10.6 / 27.5` | **`16.2 / 48.9` (`3.1×`)** |
+| **Any-Gold-Page Hit** (`n=98` common) | — | `81/97 (83.5%)` | `90/97 (92.8%)` | `89/97 (91.8%)` | **`95/97 (97.9%)`** (`97/99 = 98.0%` all) |
+| **Gold-Page Recall** (`n=98` common) | — | `12.6%` | `18.1%` | `21.1%` | **`29.5%`** (`30.3%` all 100) |
+| **Chunk Overlap P / R** (`n=98` common) | — | **`88.0%`** / `26.0%` | `83.5% / 35.1%` | `82.9% / 38.0%` | `81.7% / `**`45.5%`** (`46.1%` all) |
+| **Numeric-Fig Recall** (`n=98` common) | — | `19.3%` | **`27.9%`** | `26.1%` | `25.8%` (`26.3%` all 100) |
+| **Router Doc P / R** (`n=98` common) | — | `73.7% / 75.6%` | `73.9% / 75.2%` | **`74.6%`** / `75.3%` | `70.4% / `**`84.4%`** (`84.7%` all) |
+| **Bare Refusals** (`n=98` common) | — | `23/98` | `19/98` | **`17/98`** | **`17/98`** (`18/100`) |
+| **Latency (min / med / avg / max)** | `16.3–66.6s` (`80.0s` git avg) | **`4.9 / 8.7 / 10.6 / 68.2s`** | `5.0 / 15.0 / 16.0 / 143.7s` | `9.0 / 30.2 / 30.8 / 97.5s` | `7.6 / 37.3 / 38.3 / `**`88.8s`** |
+| **Cost (avg / total 100 Qs)** | `$0.00531 / $0.5308` | **`$0.00132 / $0.1297`** | `$0.00196 / $0.1925` | `$0.00357 / $0.3502` | `$0.00484 / $0.4837` |
 
-### `POST /index`
+*\*`openai/gpt-oss-120b` separated-boolean judge (avoids single-call `matched_ids`/`extra_ids` contradictions). Full methodology, `v8` ablation (single-pass `v7` beat 2-part Map-Reduce `v8` by +7.3 pts AnsP / +5.1 pts AnsR and 88.8s vs 157.9s max latency), and per-query notes are in [`kb/dev_scores.json`](kb/dev_scores.json) and [`kb/ARCHITECTURE_WRITEUP.md`](kb/ARCHITECTURE_WRITEUP.md).*
 
-Indexes a supplied document collection.
+*Known corpus note:* `data/dev/store.pkl` is missing three PDFs referenced by `benchmark_100.jsonl` (`2026-05960.pdf`: 603 gold chunks, `fact-sheet-20260319.pdf`: 83, `Guidelines on Management of Problem Loans.pdf`: 21), capping maximum achievable recall on those questions.
 
-Expected responsibilities:
+---
 
-- Accept documents or a document collection identifier.
-- Extract text and retain page-level provenance.
-- Generate and store chunk embeddings.
-- Persist document and entity relationships in the graph database.
-- Return an indexing status and relevant collection metadata.
+## Quick Start
 
-### `POST /query`
+```bash
+cd kb
+pip install -r requirements.txt
+cp .env.example .env   # add your API key (never commit .env)
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
 
-Answers a question using an indexed collection.
+- **UI:** `http://localhost:8000/`
+- **Health:** `http://localhost:8000/health`
+- **API Docs:** `http://localhost:8000/docs`
+- **Detailed setup & endpoints:** [`kb/README.md`](kb/README.md)
+- **Architecture & ablations:** [`kb/ARCHITECTURE_WRITEUP.md`](kb/ARCHITECTURE_WRITEUP.md)
 
-Expected responsibilities:
-
-- Accept a question and collection identifier.
-- Retrieve relevant evidence from the indexed knowledge base.
-- Apply evidence sufficiency checks.
-- Return an answer with source citations and retrieved evidence.
-- Return the required no-data response when adequate evidence is unavailable.
-- Provide a structured execution trace for debugging and evaluation.
-
-The precise request and response schemas should match the implemented API.
-
-## Reliability and Evaluation
-
-Reliability is a core design consideration for financial-domain question answering.
-
-The system should be evaluated on:
-
-- **Answer precision:** Whether generated answers contain supported, relevant information.
-- **Answer recall:** Whether the answer covers the information required by the question.
-- **Context precision:** Whether retrieved passages are relevant to the question.
-- **Context recall:** Whether retrieval captures the evidence needed to answer the question.
-- **Citation correctness:** Whether cited documents and page numbers support the associated claims.
-- **Out-of-domain rejection:** Whether unrelated or unsupported questions receive the exact required no-data response.
-- **Latency and cost:** The time and model cost associated with processing queries.
-
-A benchmark dataset should be used to measure these metrics. Performance targets should be treated as goals until the evaluation has been executed and its results recorded.
-
-## Expected Use Cases
-
-- Searching financial reference documents using natural-language questions.
-- Retrieving policy and procedure information from a supplied document collection.
-- Tracing an answer to its supporting document and page.
-- Connecting related information across documents through graph relationships.
-- Providing a document-grounded retrieval layer for AI agents.
-- Identifying questions that cannot be answered from the available knowledge base.
-
-These are intended use cases; suitability for production financial workflows requires further validation.
-
-
-### Prerequisites
-
-Install the dependencies and services required by the actual implementation. Depending on the selected architecture, these may include:
-
-- Python
-- A PDF text-extraction library
-- A sentence-embedding model
-- A persistent VectorDB
-- A persistent GraphDB
-- An LLM provider and API credentials
-- A web framework for API endpoints
-
-## Future Improvements
-
-- Improve retrieval accuracy across complex, multi-document questions.
-- Calibrate evidence sufficiency thresholds against supported and unsupported queries.
-- Expand graph relationships using validated entities and metadata.
-- Strengthen citation validation and claim-to-evidence traceability.
-- Add automated regression tests for indexing, retrieval, and no-data behaviour.
-- Evaluate latency, scalability, and operating cost under realistic workloads.
-- Integrate the retrieval layer with broader AI-agent workflows.
+### Repository Layout
+```
+├── README.md
+├── .gitignore
+└── kb/
+    ├── README.md
+    ├── ARCHITECTURE_WRITEUP.md
+    ├── .env.example
+    ├── requirements.txt
+    ├── run_eval.py
+    ├── export_langfuse.py
+    ├── tunnel_ngrok.py
+    ├── dev_results.json       # 100/100 v7 traces
+    ├── dev_scores.json        # Verified multi-version metrics
+    ├── langfuse_export.json   # 100 Langfuse trace exports
+    ├── scripts/
+    │   └── test_trace.py
+    └── app/
+        ├── main.py            # FastAPI server (/health, /index, /query)
+        ├── config.py          # Env-driven v7 pipeline configuration
+        ├── llm.py             # OpenAI-compatible client w/ 429 retry-after backoff
+        ├── ingest.py          # PDF + table extraction, doc cards, TF-IDF + FAISS build
+        ├── hybrid_rerank.py   # BGE-small FAISS, MiniLM cross-encoder, parent-page expansion
+        ├── retrieve.py        # Router, 3-way RRF, rerank, gap-check, grounded synthesis
+        ├── tracing.py         # Optional Langfuse tracing
+        └── static/            # Interactive query/endpoints UI (ngrok-safe headers)
+```

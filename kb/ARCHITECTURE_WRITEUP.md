@@ -107,6 +107,7 @@ Output Response: { answer, chunks, collection_name, trace, usage }
 - **LLM-Judged Answer P/R (separated-boolean `openai/gpt-oss-120b`):**
   - `n=11` (Groups A/B/C): `v3` `61.0% / 26.7%` → `v5` **`86.1% / 60.8%`** → `v7` **`83.3%`** / `50.0%`
   - `n=15` (`+ A01, A08, B07, C15`): `v5` `76.6% / `**`64.6%`** → `v7` **`79.4%`** / `55.8%` (`1.00 / 1.00` on both `B07` and `C15`)
+  - `n=12` (`v5` vs `v7` vs `v8` ablation): `v5` `70.7% / `**`72.9%`** → **`v7` `77.8%` / `60.7%`** → `v8` `70.4% / 55.6%` *(2-part Map-Reduce `v8` lost to single-pass `v7` by `-7.3 pts AnsP / -5.1 pts AnsR` and spiked max latency `88.8s -> 157.9s`, so single-pass `v7` was kept as final)*
 - **Latency & Cost (`n=100`):**
   - `v7`: `7.56s–88.78s` (avg **`37.99s`** vs git DeepSeek baseline `80.01s`), **`$0.004837/q` (`$0.4837` total** vs DeepSeek `$0.5308`).
   - `v5`: `8.72s–97.48s` (avg `30.43s`), `$0.003526/q` (`$0.3526` total).

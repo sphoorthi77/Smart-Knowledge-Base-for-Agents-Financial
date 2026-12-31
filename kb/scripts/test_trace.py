@@ -1,7 +1,7 @@
 import requests, json, sys, io
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
-resp = requests.post('http://localhost:8000/query', json={'collection_name': 'dev', 'query': 'What is the SABR model used for?'}, timeout=60)
+resp = requests.post('http://localhost:8000/query', json={'collection_name': 'dev', 'query': 'What is the SABR model used for?'}, timeout=120)
 d = resp.json()
 print("Answer:", d.get('answer'))
 print("\nTrace steps:")
