@@ -42,6 +42,8 @@ This project explores a **domain-agnostic, zero-hardcoding** knowledge retrieval
 
 ## System Architecture
 
+![Complete System Architecture — Universal Hybrid RAG (v7)](docs/architecture_v7.jpg)
+
 The `v7` architecture separates document routing, hybrid retrieval, local reranking, and language-model generation — running cleanly on free-tier LLM APIs and local ONNX models:
 
 | Component | Module | Responsibility |
