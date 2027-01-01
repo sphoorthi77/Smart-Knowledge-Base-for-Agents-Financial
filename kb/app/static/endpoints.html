@@ -1,222 +1,306 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>API ENDPOINTS // Smart Knowledge Base</title>
+  <title>Document Ingestion — Smart KB Agent</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem('kb_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #0b0d13;
-      --card-bg: #141724;
-      --border: #282b3d;
-      --neon-green: #10b981;
-      --neon-cyan: #06b6d4;
-      --neon-blue: #3b82f6;
-      --neon-purple: #8b5cf6;
-      --text: #f3f4f6;
-      --text-muted: #9ca3af;
-      --code-bg: #090a10;
+    /* ===== iOS Liquid Glass — Light Mode (HIG Default) ===== */
+    :root, [data-theme="light"] {
+      color-scheme: light;
+      --system-blue: #007AFF;
+      --system-blue-rgb: 0, 122, 255;
+      --system-green: #34C759;
+      --system-green-text: #248A3D;
+      --system-red-text: #D70015;
+
+      --page-bg: #F2F2F7;
+      --canvas-bg:
+        radial-gradient(980px 640px at 14% 8%, rgba(0, 122, 255, 0.11), transparent 60%),
+        radial-gradient(880px 600px at 86% 14%, rgba(88, 86, 214, 0.08), transparent 58%),
+        radial-gradient(920px 640px at 74% 92%, rgba(52, 199, 89, 0.07), transparent 60%),
+        radial-gradient(760px 520px at 20% 88%, rgba(174, 174, 178, 0.16), transparent 58%),
+        linear-gradient(180deg, #F5F5FA 0%, #EFEFF4 100%);
+
+      --glass-bg: rgba(255, 255, 255, 0.24);
+      --glass-card-bg: rgba(255, 255, 255, 0.42);
+      --glass-strip-bg: rgba(255, 255, 255, 0.14);
+      --glass-well-bg: rgba(118, 118, 128, 0.10);
+      --glass-input-bg: rgba(255, 255, 255, 0.42);
+      --glass-input-focus: rgba(255, 255, 255, 0.78);
+      --glass-lens: rgba(255, 255, 255, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --separator: rgba(60, 60, 67, 0.12);
+      --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+      --glass-highlight: inset 0 0 0 1px rgba(255, 255, 255, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.90);
+      --lens-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --blur-intensity: blur(16px) saturate(195%);
+
+      --text-primary: rgba(12, 12, 14, 0.94);
+      --text-secondary: rgba(28, 28, 32, 0.84);
+      --text-tertiary: rgba(44, 44, 50, 0.68);
+
+      --btn-primary-bg: rgba(0, 122, 255, 0.86);
+      --btn-primary-hover: rgba(0, 122, 255, 0.96);
+      --code-bg: rgba(28, 28, 30, 0.94);
+      --code-border: rgba(255, 255, 255, 0.14);
+      --code-text: #F2F2F7;
+      --green-soft: rgba(52, 199, 89, 0.14);
+      --green-border: rgba(52, 199, 89, 0.30);
+      --red-border: rgba(255, 59, 48, 0.28);
+      --scroll-thumb: rgba(60, 60, 67, 0.22);
+      --fallback-bg: rgba(249, 249, 251, 0.94);
     }
+
+    /* ===== iOS Liquid Glass — Dark Mode (Exact HIG Mirror) ===== */
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --system-blue: #0A84FF;
+      --system-blue-rgb: 10, 132, 255;
+      --system-green: #30D158;
+      --system-green-text: #30D158;
+      --system-red-text: #FF453A;
+
+      --page-bg: #000000;
+      --canvas-bg:
+        radial-gradient(980px 640px at 14% 8%, rgba(10, 132, 255, 0.18), transparent 60%),
+        radial-gradient(880px 600px at 86% 14%, rgba(94, 92, 230, 0.14), transparent 58%),
+        radial-gradient(920px 640px at 74% 92%, rgba(48, 209, 88, 0.08), transparent 60%),
+        linear-gradient(180deg, #0A0A0C 0%, #000000 100%);
+
+      --glass-bg: rgba(28, 28, 30, 0.24);
+      --glass-card-bg: rgba(44, 44, 46, 0.36);
+      --glass-strip-bg: rgba(28, 28, 30, 0.18);
+      --glass-well-bg: rgba(118, 118, 128, 0.18);
+      --glass-input-bg: rgba(44, 44, 46, 0.30);
+      --glass-input-focus: rgba(58, 58, 60, 0.58);
+      --glass-lens: rgba(118, 118, 128, 0.34);
+      --glass-border: rgba(255, 255, 255, 0.22);
+      --separator: rgba(235, 235, 245, 0.12);
+      --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+      --glass-highlight: inset 0 0 0 1px rgba(255, 255, 255, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.34);
+      --lens-shadow: 0 2px 8px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      --blur-intensity: blur(18px) saturate(210%);
+
+      --text-primary: rgba(255, 255, 255, 0.96);
+      --text-secondary: rgba(242, 242, 247, 0.84);
+      --text-tertiary: rgba(235, 235, 245, 0.66);
+
+      --btn-primary-bg: rgba(10, 132, 255, 0.80);
+      --btn-primary-hover: rgba(10, 132, 255, 0.94);
+      --code-bg: rgba(28, 28, 30, 0.88);
+      --code-border: rgba(255, 255, 255, 0.14);
+      --code-text: #F2F2F7;
+      --green-soft: rgba(48, 209, 88, 0.14);
+      --green-border: rgba(48, 209, 88, 0.30);
+      --red-border: rgba(255, 69, 58, 0.32);
+      --scroll-thumb: rgba(235, 235, 245, 0.22);
+      --fallback-bg: rgba(28, 28, 30, 0.94);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'JetBrains Mono', monospace;
-      padding: 24px;
-      line-height: 1.5;
+      background-color: var(--page-bg);
+      background-image: var(--canvas-bg);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px; line-height: 1.5; min-height: 100vh; padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased; transition: background-color 0.25s ease, color 0.25s ease;
     }
+
     .container { max-width: 1040px; margin: 0 auto; }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      padding-bottom: 20px;
-      margin-bottom: 24px;
-      border-bottom: 2px solid var(--border);
+
+    .top-nav {
+      margin-bottom: 24px; padding: 7px 8px 7px 18px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      background: var(--glass-bg); backdrop-filter: var(--blur-intensity); -webkit-backdrop-filter: var(--blur-intensity);
+      border: 1px solid var(--glass-border); border-radius: 999px;
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
     }
-    .title-group {
-      flex: 1 1 300px;
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--system-green); box-shadow: 0 0 0 3px rgba(52, 199, 89, 0.20); flex-shrink: 0; }
+    .brand-name { font-weight: 600; font-size: 15px; letter-spacing: -0.02em; color: var(--text-primary); }
+    .version-pill {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; font-weight: 600;
+      color: var(--system-blue); background: rgba(var(--system-blue-rgb), 0.14);
+      border: 1px solid rgba(var(--system-blue-rgb), 0.26); padding: 2px 8px; border-radius: 999px;
     }
-    .title-group h1 {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 15px;
-      color: var(--neon-cyan);
-      margin-bottom: 8px;
+
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-links { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; padding: 3px; background: var(--glass-well-bg); border-radius: 999px; }
+    .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 999px; transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1); }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a.active { color: var(--text-primary); font-weight: 600; background: var(--glass-lens); box-shadow: var(--lens-shadow); }
+
+    .theme-toggle {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-family: inherit; font-size: 12px; font-weight: 600; color: var(--text-primary);
+      background: var(--glass-lens); border: 1px solid var(--glass-border);
+      border-radius: 999px; padding: 7px 12px; cursor: pointer; box-shadow: var(--lens-shadow); transition: transform 0.2s ease; white-space: nowrap;
     }
-    .title-group p { font-size: 13px; color: var(--text-muted); }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    .theme-toggle:hover { transform: scale(1.03); }
+    .theme-toggle:active { transform: scale(0.97); }
+    .theme-toggle svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .page-header { margin-bottom: 20px; padding: 0 6px; }
+    .page-header h1 { font-size: clamp(22px, 3vw, 28px); font-weight: 700; letter-spacing: -0.025em; color: var(--text-primary); margin-bottom: 4px; }
+    .page-header p { font-size: 13.5px; color: var(--text-secondary); }
+
+    .grid { display: flex; flex-direction: column; gap: 18px; }
+
+    .banner {
+      background: var(--glass-bg); backdrop-filter: var(--blur-intensity); -webkit-backdrop-filter: var(--blur-intensity);
+      border: 1px solid var(--glass-border); border-radius: 20px; padding: 16px 22px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
     }
-    .nav-links a {
-      color: var(--text);
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      margin: 0;
-      padding: 7px 12px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--card-bg);
-      transition: all 0.2s;
+    .banner-title { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 2px; }
+    .banner-sub { font-size: 13px; color: var(--text-secondary); }
+
+    .btn-secondary {
+      text-decoration: none; font-size: 13px; font-weight: 600; color: var(--system-blue);
+      background: rgba(var(--system-blue-rgb), 0.12); border: 1px solid rgba(var(--system-blue-rgb), 0.22);
+      padding: 9px 18px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1); white-space: nowrap;
     }
-    .nav-links a:hover {
-      border-color: var(--neon-green);
-      background: #1a1f33;
-    }
-    .nav-links a.active {
-      border-color: var(--neon-cyan);
-      color: var(--neon-cyan);
-      background: #192036;
-    }
-    .grid { display: flex; flex-direction: column; gap: 24px; }
+    .btn-secondary:hover { background: rgba(var(--system-blue-rgb), 0.20); transform: scale(1.02); }
+
     .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      background: var(--glass-bg); backdrop-filter: var(--blur-intensity); -webkit-backdrop-filter: var(--blur-intensity);
+      border: 1px solid var(--glass-border); border-radius: 24px; overflow: hidden;
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
     }
+
     .card-header {
-      padding: 14px 20px;
-      background: #1a1d2e;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      padding: 16px 24px; background: var(--glass-strip-bg);
+      border-bottom: 1px solid var(--separator);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
     .method-badge {
-      display: inline-block;
-      font-weight: 700;
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 4px;
-      background: var(--neon-green);
-      color: #000;
-      margin-right: 10px;
+      display: inline-block; font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; font-size: 11px;
+      padding: 3px 10px; border-radius: 999px; background: var(--green-soft); color: var(--system-green-text);
+      border: 1px solid var(--green-border); margin-right: 10px; vertical-align: middle;
     }
-    .method-post { background: var(--neon-green); color: #000; }
-    .endpoint-path { font-size: 16px; font-weight: 700; color: #fff; }
-    .card-body { padding: 20px; }
-    .desc { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
-    .section-label {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--neon-cyan);
-      margin-bottom: 8px;
-      letter-spacing: 0.5px;
+    .endpoint-path { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 15px; font-weight: 600; color: var(--text-primary); vertical-align: middle; }
+    .endpoint-tag { font-size: 12px; font-weight: 500; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 7px; }
+    .endpoint-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--system-blue); }
+
+    .card-body { padding: 24px; }
+    .desc { font-size: 13.5px; color: var(--text-secondary); line-height: 1.62; margin-bottom: 20px; }
+    .desc code {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12.5px;
+      color: var(--system-blue); background: rgba(var(--system-blue-rgb), 0.12);
+      padding: 1px 6px; border-radius: 6px;
     }
+
+    .section-label { font-size: 11.5px; font-weight: 600; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; letter-spacing: 0.04em; }
     .code-block {
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 12px 16px;
-      font-size: 13px;
-      color: #e5e7eb;
-      overflow-x: auto;
-      margin-bottom: 16px;
+      background: var(--code-bg); border: 1px solid var(--code-border); border-radius: 14px; padding: 14px 16px;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12.5px; color: var(--code-text);
+      overflow-x: auto; white-space: pre; line-height: 1.6; margin-bottom: 20px;
     }
-    .test-form {
-      background: #111422;
-      border: 1px dashed var(--border);
-      border-radius: 8px;
-      padding: 16px;
-      margin-top: 16px;
-    }
-    .form-row { margin-bottom: 12px; display: flex; flex-direction: column; gap: 6px; }
-    label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+
+    .test-form { background: var(--glass-card-bg); border: 1px solid var(--separator); border-radius: 18px; padding: 20px; }
+    .form-row { margin-bottom: 14px; display: flex; flex-direction: column; gap: 7px; }
+    label { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
+
     input[type="text"], textarea, input[type="file"] {
-      background: #090a10;
-      border: 1px solid var(--border);
-      color: #fff;
-      padding: 10px 14px;
-      border-radius: 6px;
-      font-family: inherit;
-      font-size: 13px;
-      outline: none;
+      background: var(--glass-input-bg); border: 1px solid var(--separator); color: var(--text-primary);
+      padding: 11px 14px; border-radius: 14px; font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13px; transition: all 0.18s ease;
     }
-    input[type="text"]:focus, textarea:focus { border-color: var(--neon-cyan); }
+    input[type="text"]:focus, textarea:focus, input[type="file"]:focus {
+      outline: none; background: var(--glass-input-focus); border-color: var(--system-blue); box-shadow: 0 0 0 3px rgba(var(--system-blue-rgb), 0.18);
+    }
+
+    input[type="file"] { font-family: inherit; font-size: 13px; padding: 8px 10px; color: var(--text-secondary); }
+    input[type="file"]::file-selector-button {
+      font-family: inherit; font-size: 12px; font-weight: 600; color: var(--text-primary);
+      background: var(--glass-lens); border: 1px solid var(--glass-border);
+      border-radius: 999px; padding: 6px 14px; margin-right: 12px; cursor: pointer;
+      box-shadow: var(--lens-shadow); transition: transform 0.18s ease;
+    }
+
     button.btn-run {
-      background: #2563eb;
-      color: #fff;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 6px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: background 0.2s;
+      background: var(--btn-primary-bg); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.30);
+      padding: 11px 24px; border-radius: 999px; font-family: inherit; font-weight: 600; font-size: 14px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 4px 16px rgba(var(--system-blue-rgb), 0.30), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), background 0.2s ease;
     }
-    button.btn-run:hover { background: #1d4ed8; }
-    button.btn-run:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.btn-run:hover { background: var(--btn-primary-hover); transform: scale(1.02); }
+    button.btn-run:active { transform: scale(0.97); }
+    button.btn-run:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
     .live-output {
-      margin-top: 14px;
-      background: #050608;
-      border: 1px solid var(--neon-green);
-      border-radius: 6px;
-      padding: 14px;
-      max-height: 380px;
-      overflow-y: auto;
-      font-size: 12px;
-      color: #34d399;
-      white-space: pre-wrap;
-      display: none;
+      margin-top: 16px; background: var(--glass-card-bg); border: 1px solid var(--green-border); border-radius: 14px;
+      padding: 14px 16px; max-height: 380px; overflow-y: auto; font-size: 12.5px; color: var(--system-green-text);
+      white-space: pre-wrap; display: none; scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent;
     }
+
+    :focus-visible { outline: 2px solid var(--system-blue); outline-offset: 2px; }
+    @supports not (backdrop-filter: blur(1px)) { .top-nav, .banner, .card { background: var(--fallback-bg); } }
+    @media (max-width: 640px) { .top-nav { border-radius: 22px; padding: 10px 12px; } .card { border-radius: 20px; } .card-body, .card-header { padding: 16px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <div class="title-group">
-        <h1>DOCUMENT INGESTION & INDEXER</h1>
-        <p>Dynamic Multi-Doc Zip Ingestion with OCR</p>
+    <!-- Top Navigation Bar -->
+    <nav class="top-nav" aria-label="Primary navigation">
+      <div class="brand">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="brand-name">Smart KB Agent</span>
+        <span class="version-pill">v7</span>
       </div>
-      <div class="nav-links">
-        <a href="/">Chat UI</a>
-        <a href="/index" class="active">/index (API)</a>
-        <a href="/query">/query (Console)</a>
-        <a href="/docs">/docs (Swagger)</a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="/">Chat</a>
+          <a href="/index" class="active">Index</a>
+          <a href="/query">Query Console</a>
+          <a href="/docs">API Docs</a>
+        </div>
+        <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle light and dark mode"></button>
       </div>
+    </nav>
+
+    <header class="page-header">
+      <h1>Document Ingestion &amp; Indexer</h1>
+      <p>Dynamic multi-document ZIP ingestion with table extraction, OCR fallback &amp; FAISS dense indexing</p>
     </header>
 
     <div class="grid">
-
       <!-- Dedicated Query Console Banner -->
-      <div style="background:#131726; border:1px solid #28314e; border-radius:8px; padding:18px 22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:8px;">
+      <div class="banner">
         <div>
-          <div style="color:var(--neon-green); font-weight:700; font-size:14px; margin-bottom:4px;">Looking to execute dynamic queries?</div>
-          <div style="color:var(--text-muted); font-size:12px;">Query execution has its own dedicated page with live evidence chunk inspection and audit trace.</div>
+          <div class="banner-title">Looking to run queries?</div>
+          <div class="banner-sub">Use the dedicated Query Console to inspect evidence chunks, scores, and audit traces.</div>
         </div>
-        <a href="/query" style="background:#2563eb; color:#fff; text-decoration:none; padding:10px 18px; border-radius:6px; font-weight:700; font-size:13px; display:inline-flex; align-items:center; gap:6px; transition:background 0.2s;">
-          <span>➜ Open Dedicated Query Console (/query)</span>
-        </a>
+        <a href="/query" class="btn-secondary">Open Query Console &rarr;</a>
       </div>
 
       <!-- POST /index Card -->
-      <div class="card">
+      <section class="card">
         <div class="card-header">
           <div>
-            <span class="method-badge method-post">POST</span>
+            <span class="method-badge">POST</span>
             <span class="endpoint-path">/index</span>
           </div>
-          <span style="font-size:12px; color:var(--neon-cyan)">● Dynamic Ingestion</span>
+          <span class="endpoint-tag">Dynamic Ingestion</span>
         </div>
         <div class="card-body">
-          <p class="desc">Unzips PDF documents, extracts text + structured Markdown tables (with OCR fallback for scanned pages), constructs ~900-character chunks with page-level tracking, auto-generates document cards, and builds TF-IDF + FAISS (BGE-small) dense indexes keyed to collection_name.</p>
-          
+          <p class="desc">Unzips PDF documents, extracts text + structured Markdown tables (with OCR fallback for scanned pages), constructs ~900-character chunks with page-level tracking, auto-generates document cards, and builds TF-IDF + FAISS (BGE-small) dense indexes keyed to <code>collection_name</code>.</p>
+
           <div class="section-label">cURL Example</div>
           <div class="code-block" id="curlIndex">curl -X POST "http://localhost:8000/index" \
   -F "collection_name=eval_set" \
@@ -225,23 +309,41 @@
           <div class="test-form">
             <div class="section-label">Live Interactive Test</div>
             <div class="form-row">
-              <label>Collection Name:</label>
+              <label for="indexColl">Collection Name</label>
               <input type="text" id="indexColl" value="eval_set">
             </div>
             <div class="form-row">
-              <label>Select Zip File of Documents:</label>
+              <label for="indexFile">PDF Archive (.zip)</label>
               <input type="file" id="indexFile" accept=".zip">
             </div>
-            <button class="btn-run" id="btnIndex" onclick="runIndex()">▶ Execute /index</button>
+            <button type="button" class="btn-run" id="btnIndex" onclick="runIndex()">Execute /index &rarr;</button>
             <div class="live-output" id="indexOutput"></div>
           </div>
         </div>
-      </div>
-
+      </section>
     </div>
   </div>
 
   <script>
+    const SUN_ICON = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>';
+    const MOON_ICON = '<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+    function syncThemeBtn() {
+      const btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      btn.innerHTML = isDark ? `${SUN_ICON}<span>Light</span>` : `${MOON_ICON}<span>Dark</span>`;
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('kb_theme', next);
+      syncThemeBtn();
+    }
+
+    syncThemeBtn();
+
     function escapeHtml(s) {
       return String(s ?? '')
         .replace(/&/g, '&amp;')
@@ -275,10 +377,10 @@
       }
 
       btn.disabled = true;
-      btn.innerText = '⏳ Uploading & Indexing...';
+      btn.innerText = 'Uploading & Indexing...';
       out.style.display = 'block';
-      out.style.borderColor = 'var(--neon-cyan)';
-      out.innerHTML = '<span style="color:var(--neon-cyan)">Uploading zip archive to /index ... (extracting text &amp; tables, OCR fallback, document cards, TF-IDF + FAISS dense index)</span>';
+      out.style.borderColor = 'rgba(var(--system-blue-rgb), 0.36)';
+      out.innerHTML = '<span style="color:var(--text-secondary)">Uploading zip archive to /index ... (extracting text &amp; tables, OCR fallback, document cards, TF-IDF + FAISS dense index)</span>';
 
       const fd = new FormData();
       fd.append('collection_name', coll);
@@ -290,33 +392,33 @@
           body: fd
         });
         const data = await res.json();
-        out.style.borderColor = res.ok ? 'var(--neon-green)' : '#ef4444';
-        
+        out.style.borderColor = res.ok ? 'var(--green-border)' : 'var(--red-border)';
+
         if (res.ok) {
           localStorage.setItem('active_collection', coll);
           const nDocs = data.documents ?? data.documents_indexed ?? data.n_docs ?? '?';
           const nChunks = data.chunks ?? data.chunks_created ?? data.n_chunks ?? '?';
           const denseLabel = data.dense_index === true ? ', FAISS dense index ready' : (data.dense_index === false ? ', sparse-only' : '');
           out.innerHTML = `
-            <div style="color:var(--neon-green); font-weight:700; font-size:13px; margin-bottom:8px;">✔ Collection "${escapeHtml(coll)}" indexed successfully! (${escapeHtml(nDocs)} documents, ${escapeHtml(nChunks)} chunks${denseLabel})</div>
-            <div style="margin-top:10px;">
-              <a href="/query" style="background:var(--neon-green); color:#000; text-decoration:none; padding:8px 16px; border-radius:6px; font-weight:700; font-size:12px; display:inline-block;">➜ Query This Collection in Query Console (/query)</a>
+            <div style="color:var(--system-green-text); font-weight:600; font-size:13px; margin-bottom:10px;">Collection "${escapeHtml(coll)}" indexed successfully (${escapeHtml(nDocs)} documents, ${escapeHtml(nChunks)} chunks${denseLabel}).</div>
+            <div style="margin-top:8px;">
+              <a href="/query" style="background:var(--btn-primary-bg); border:1px solid rgba(255,255,255,0.28); color:#FFFFFF; text-decoration:none; padding:8px 18px; border-radius:999px; font-weight:600; font-size:12.5px; display:inline-block; box-shadow:0 4px 14px rgba(var(--system-blue-rgb), 0.28);">Query this collection &rarr;</a>
             </div>
             <details style="margin-top:12px;">
-              <summary style="cursor:pointer; color:var(--text-muted); font-size:11px;">View Ingestion JSON Response</summary>
-              <pre style="margin-top:6px; background:#000; padding:8px; border-radius:4px; font-size:11px; color:#a7f3d0;">${escapeHtml(JSON.stringify(data, null, 2))}</pre>
+              <summary style="cursor:pointer; color:var(--text-secondary); font-size:12px;">View ingestion JSON response</summary>
+              <pre style="margin-top:8px; background:var(--code-bg); padding:10px; border:1px solid var(--code-border); border-radius:10px; font-size:11.5px; color:#30D158; font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;">${escapeHtml(JSON.stringify(data, null, 2))}</pre>
             </details>
           `;
         } else {
-          out.innerHTML = `<span style="color:#ef4444; font-weight:700;">HTTP ${res.status} Error:</span>
-<pre style="white-space:pre-wrap; margin-top:6px;">${escapeHtml(JSON.stringify(data, null, 2))}</pre>`;
+          out.innerHTML = `<span style="color:var(--system-red-text); font-weight:600;">HTTP ${res.status} Error:</span>
+<pre style="white-space:pre-wrap; margin-top:6px; font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif; font-size:12px;">${escapeHtml(JSON.stringify(data, null, 2))}</pre>`;
         }
       } catch (err) {
-        out.style.borderColor = '#ef4444';
-        out.innerHTML = '<span style="color:#ef4444">Error: ' + escapeHtml(err.message) + '</span>';
+        out.style.borderColor = 'var(--red-border)';
+        out.innerHTML = '<span style="color:var(--system-red-text)">Error: ' + escapeHtml(err.message) + '</span>';
       } finally {
         btn.disabled = false;
-        btn.innerText = '▶ Execute /index';
+        btn.innerText = 'Execute /index →';
       }
     }
   </script>

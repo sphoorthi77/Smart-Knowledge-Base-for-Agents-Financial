@@ -1,448 +1,451 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RETRO // KB AGENT</title>
+  <title>Chat — Smart KB Agent</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem('kb_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #0d0f18;
-      --window-bg: #141724;
-      --terminal-bg: #090a10;
-      --border-outer: #4e4a68;
-      --border-dark: #1f1b2e;
-      --border-light: #8b85b1;
-      --neon-green: #39ff14;
-      --neon-cyan: #00e5ff;
-      --neon-amber: #ffb000;
-      --neon-pink: #ff007f;
-      --text: #cdd6f4;
-      --text-dim: #7f849c;
+    /* ===== iOS Liquid Glass — Light Mode (HIG Default) ===== */
+    :root, [data-theme="light"] {
+      color-scheme: light;
+      --system-blue: #007AFF;
+      --system-blue-rgb: 0, 122, 255;
+      --system-green: #34C759;
+      --system-green-text: #248A3D;
+      --system-red-text: #D70015;
+
+      --page-bg: #F2F2F7;
+      --canvas-bg:
+        radial-gradient(980px 640px at 14% 8%, rgba(0, 122, 255, 0.11), transparent 60%),
+        radial-gradient(880px 600px at 86% 14%, rgba(88, 86, 214, 0.08), transparent 58%),
+        radial-gradient(920px 640px at 74% 92%, rgba(52, 199, 89, 0.07), transparent 60%),
+        radial-gradient(760px 520px at 20% 88%, rgba(174, 174, 178, 0.16), transparent 58%),
+        linear-gradient(180deg, #F5F5FA 0%, #EFEFF4 100%);
+
+      --glass-bg: rgba(255, 255, 255, 0.24);
+      --glass-card-bg: rgba(255, 255, 255, 0.42);
+      --glass-strip-bg: rgba(255, 255, 255, 0.14);
+      --glass-well-bg: rgba(118, 118, 128, 0.10);
+      --glass-input-bg: rgba(255, 255, 255, 0.42);
+      --glass-input-focus: rgba(255, 255, 255, 0.78);
+      --glass-lens: rgba(255, 255, 255, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --separator: rgba(60, 60, 67, 0.12);
+      --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+      --glass-highlight: inset 0 0 0 1px rgba(255, 255, 255, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.90);
+      --lens-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --blur-intensity: blur(16px) saturate(195%);
+
+      --text-primary: rgba(12, 12, 14, 0.94);
+      --text-secondary: rgba(28, 28, 32, 0.84);
+      --text-tertiary: rgba(44, 44, 50, 0.68);
+
+      --btn-primary-bg: rgba(0, 122, 255, 0.86);
+      --btn-primary-hover: rgba(0, 122, 255, 0.96);
+      --user-bubble-bg: #007AFF;
+      --code-bg: rgba(28, 28, 30, 0.94);
+      --code-border: rgba(255, 255, 255, 0.14);
+      --code-text: #F2F2F7;
+      --code-muted: #AEAEB2;
+      --scroll-thumb: rgba(60, 60, 67, 0.22);
+      --fallback-bg: rgba(249, 249, 251, 0.94);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      image-rendering: pixelated;
+    /* ===== iOS Liquid Glass — Dark Mode (Exact HIG Mirror) ===== */
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --system-blue: #0A84FF;
+      --system-blue-rgb: 10, 132, 255;
+      --system-green: #30D158;
+      --system-green-text: #30D158;
+      --system-red-text: #FF453A;
+
+      --page-bg: #000000;
+      --canvas-bg:
+        radial-gradient(980px 640px at 14% 8%, rgba(10, 132, 255, 0.18), transparent 60%),
+        radial-gradient(880px 600px at 86% 14%, rgba(94, 92, 230, 0.14), transparent 58%),
+        radial-gradient(920px 640px at 74% 92%, rgba(48, 209, 88, 0.08), transparent 60%),
+        linear-gradient(180deg, #0A0A0C 0%, #000000 100%);
+
+      --glass-bg: rgba(28, 28, 30, 0.24);
+      --glass-card-bg: rgba(44, 44, 46, 0.36);
+      --glass-strip-bg: rgba(28, 28, 30, 0.18);
+      --glass-well-bg: rgba(118, 118, 128, 0.18);
+      --glass-input-bg: rgba(44, 44, 46, 0.30);
+      --glass-input-focus: rgba(58, 58, 60, 0.58);
+      --glass-lens: rgba(118, 118, 128, 0.34);
+      --glass-border: rgba(255, 255, 255, 0.22);
+      --separator: rgba(235, 235, 245, 0.12);
+      --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+      --glass-highlight: inset 0 0 0 1px rgba(255, 255, 255, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.34);
+      --lens-shadow: 0 2px 8px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      --blur-intensity: blur(18px) saturate(210%);
+
+      --text-primary: rgba(255, 255, 255, 0.96);
+      --text-secondary: rgba(242, 242, 247, 0.84);
+      --text-tertiary: rgba(235, 235, 245, 0.66);
+
+      --btn-primary-bg: rgba(10, 132, 255, 0.80);
+      --btn-primary-hover: rgba(10, 132, 255, 0.94);
+      --user-bubble-bg: #0A84FF;
+      --code-bg: rgba(28, 28, 30, 0.88);
+      --code-border: rgba(255, 255, 255, 0.14);
+      --code-text: #F2F2F7;
+      --code-muted: #98989D;
+      --scroll-thumb: rgba(235, 235, 245, 0.22);
+      --fallback-bg: rgba(28, 28, 30, 0.94);
     }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100vh; }
 
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'VT323', monospace;
-      font-size: 20px;
-      min-height: 100vh;
+      background-color: var(--page-bg);
+      background-image: var(--canvas-bg);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
       display: flex;
       flex-direction: column;
-      justify-content: center;
       align-items: center;
-      padding: 16px;
-      position: relative;
-      overflow-x: hidden;
+      padding: 20px 16px 26px;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* CRT Scanline Effect */
-    body::before {
-      content: " ";
-      display: block;
-      position: fixed;
-      top: 0; left: 0; bottom: 0; right: 0;
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.04));
-      z-index: 100;
-      background-size: 100% 3px, 4px 100%;
-      pointer-events: none;
-    }
-
-    /* Pixelated Window Container */
-    .retro-window {
+    /* Floating Navigation Bar (Liquid Glass layer) */
+    .top-nav {
       width: 100%;
-      max-width: 980px;
-      height: 92vh;
-      background: var(--window-bg);
-      border: 4px solid var(--border-outer);
-      box-shadow: 
-        inset 4px 4px 0px var(--border-light),
-        inset -4px -4px 0px var(--border-dark),
-        8px 8px 0px #000;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    /* Title Bar */
-    .title-bar {
-      background: #1b1e2e;
-      border-bottom: 4px solid var(--border-dark);
-      padding: 8px 12px;
+      max-width: 1020px;
+      margin-bottom: 16px;
+      padding: 7px 8px 7px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      user-select: none;
-    }
-
-    .title-text {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 11px;
-      color: var(--neon-cyan);
-      display: flex;
-      align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
-      text-shadow: 2px 2px 0px #000;
+      background: var(--glass-bg);
+      backdrop-filter: var(--blur-intensity);
+      -webkit-backdrop-filter: var(--blur-intensity);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
     }
 
-    .status-dot {
-      width: 10px;
-      height: 10px;
-      background: var(--neon-green);
-      box-shadow: 0 0 6px var(--neon-green);
-      display: inline-block;
-      animation: blink 1.2s infinite steps(1);
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--system-green); box-shadow: 0 0 0 3px rgba(52, 199, 89, 0.20); flex-shrink: 0; }
+    .brand-name { font-weight: 600; font-size: 15px; letter-spacing: -0.02em; color: var(--text-primary); }
+    .version-pill {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11px; font-weight: 600; color: var(--system-blue);
+      background: rgba(var(--system-blue-rgb), 0.14);
+      border: 1px solid rgba(var(--system-blue-rgb), 0.26);
+      padding: 2px 8px; border-radius: 999px;
     }
 
-    @keyframes blink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-links {
+      display: flex; align-items: center; gap: 2px; flex-wrap: wrap; padding: 3px;
+      background: var(--glass-well-bg); border-radius: 999px;
+    }
+    .nav-links a {
+      color: var(--text-secondary); text-decoration: none; font-size: 13px; font-weight: 500;
+      padding: 6px 14px; border-radius: 999px; transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a.active { color: var(--text-primary); font-weight: 600; background: var(--glass-lens); box-shadow: var(--lens-shadow); }
+
+    .theme-toggle {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-family: inherit; font-size: 12px; font-weight: 600; color: var(--text-primary);
+      background: var(--glass-lens); border: 1px solid var(--glass-border);
+      border-radius: 999px; padding: 7px 12px; cursor: pointer;
+      box-shadow: var(--lens-shadow); transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1); white-space: nowrap;
+    }
+    .theme-toggle:hover { transform: scale(1.03); }
+    .theme-toggle:active { transform: scale(0.97); }
+    .theme-toggle svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Main Liquid Glass Shell */
+    .app-shell {
+      width: 100%; max-width: 1020px; height: calc(100vh - 106px); min-height: 540px; max-height: 900px;
+      background: var(--glass-bg);
+      backdrop-filter: var(--blur-intensity); -webkit-backdrop-filter: var(--blur-intensity);
+      border: 1px solid var(--glass-border); border-radius: 28px;
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      display: flex; flex-direction: column; overflow: hidden;
     }
 
-    .window-controls {
-      display: flex;
-      gap: 6px;
+    .shell-header {
+      padding: 16px 22px; background: var(--glass-strip-bg);
+      border-bottom: 1px solid var(--separator);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
+    .shell-title h1 { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; color: var(--text-primary); }
+    .shell-subtitle { font-size: 12px; color: var(--text-secondary); }
 
-    .btn-pixel {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 9px;
-      padding: 4px 8px;
-      background: #2a2d42;
-      color: var(--text);
-      border: 2px solid var(--border-outer);
-      box-shadow: inset 2px 2px 0px var(--border-light), inset -2px -2px 0px var(--border-dark);
-      cursor: pointer;
+    .window-controls { display: flex; gap: 8px; flex-shrink: 0; }
+    .btn-ghost {
+      font-family: inherit; font-size: 12px; font-weight: 500; padding: 6px 14px;
+      background: var(--glass-lens); color: var(--text-primary);
+      border: 1px solid var(--glass-border); border-radius: 999px;
+      box-shadow: var(--lens-shadow); cursor: pointer; transition: transform 0.18s ease;
     }
+    .btn-ghost:hover { transform: scale(1.03); }
+    .btn-ghost:active { transform: scale(0.97); }
 
-    .btn-pixel:active {
-      box-shadow: inset -2px -2px 0px var(--border-light), inset 2px 2px 0px var(--border-dark);
-      transform: translate(1px, 1px);
-    }
-
-    /* Settings Bar */
     .config-strip {
-      background: #11131c;
-      padding: 6px 12px;
-      border-bottom: 2px dashed var(--border-outer);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 16px;
-      color: var(--text-dim);
+      padding: 10px 22px; background: var(--glass-strip-bg);
+      border-bottom: 1px solid var(--separator);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
     }
-
-    .config-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .config-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .config-label { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
     .config-input {
-      font-family: 'VT323', monospace;
-      font-size: 18px;
-      background: #000;
-      color: var(--neon-amber);
-      border: 2px solid var(--border-dark);
-      padding: 2px 6px;
-      outline: none;
-      width: 90px;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px;
+      background: var(--glass-input-bg); color: var(--text-primary);
+      border: 1px solid var(--separator); border-radius: 999px; padding: 5px 12px; width: 112px;
+      transition: all 0.18s ease;
     }
+    .config-input:focus { outline: none; background: var(--glass-input-focus); border-color: var(--system-blue); box-shadow: 0 0 0 3px rgba(var(--system-blue-rgb), 0.18); }
 
     .badge {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 8px;
-      padding: 3px 6px;
-      border: 1px solid var(--border-outer);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 10.5px; font-weight: 500;
+      padding: 3px 10px; border-radius: 999px;
+      background: var(--glass-well-bg); color: var(--text-secondary);
     }
-    .badge-green { color: var(--neon-green); border-color: var(--neon-green); }
-    .badge-cyan { color: var(--neon-cyan); border-color: var(--neon-cyan); }
-    .badge-pink { color: var(--neon-pink); border-color: var(--neon-pink); }
+    .badge-accent { color: var(--system-blue); background: rgba(var(--system-blue-rgb), 0.12); }
 
-    /* Terminal / Chat Area */
+    /* Chat Area (clean solid-tinted cards inside shell — HIG: avoid glass-on-glass noise) */
     .terminal-body {
-      flex: 1;
-      background: var(--terminal-bg);
-      padding: 16px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      flex: 1; padding: 24px 22px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 18px;
+      scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent;
     }
+    .terminal-body::-webkit-scrollbar { width: 7px; }
+    .terminal-body::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
 
-    .terminal-body::-webkit-scrollbar {
-      width: 12px;
-      background: #0b0d14;
-    }
-    .terminal-body::-webkit-scrollbar-thumb {
-      background: var(--border-outer);
-      border: 2px solid var(--border-dark);
-    }
-
-    /* Message Bubbles */
-    .msg-row {
-      display: flex;
-      flex-direction: column;
-      max-width: 88%;
-      animation: fadeIn 0.2s steps(4);
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .msg-user {
-      align-self: flex-end;
-    }
-
-    .msg-ai {
-      align-self: flex-start;
-    }
+    .msg-row { display: flex; flex-direction: column; max-width: 82%; animation: fadeUp 0.2s cubic-bezier(0.25, 1, 0.5, 1); }
+    .msg-row.msg-welcome { width: 100%; max-width: 100%; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .msg-user { align-self: flex-end; }
+    .msg-ai { align-self: flex-start; }
 
     .msg-header {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 8px;
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.02em;
+      margin-bottom: 5px; padding: 0 8px; color: var(--text-tertiary);
     }
-    .msg-user .msg-header { color: var(--neon-amber); text-align: right; justify-content: flex-end; }
-    .msg-ai .msg-header { color: var(--neon-cyan); }
+    .msg-user .msg-header { text-align: right; }
 
     .msg-bubble {
-      padding: 10px 14px;
-      background: #141724;
-      border: 3px solid var(--border-outer);
-      box-shadow: 4px 4px 0px #000;
-      white-space: pre-wrap;
-      word-break: break-word;
-      line-height: 1.35;
+      padding: 13px 17px; border-radius: 20px; white-space: pre-wrap; word-break: break-word;
+      line-height: 1.56; font-size: 14.5px;
     }
-
     .msg-user .msg-bubble {
-      background: #1e1b2e;
-      border-color: #634f8a;
-      color: #fff;
+      background: var(--user-bubble-bg); color: #FFFFFF;
+      border-bottom-right-radius: 6px;
+      box-shadow: 0 4px 16px rgba(var(--system-blue-rgb), 0.26);
     }
-
     .msg-ai .msg-bubble {
-      background: #0f1824;
-      border-color: #274868;
-      color: #e0f2fe;
+      background: var(--glass-card-bg); color: var(--text-primary);
+      border: 1px solid var(--separator);
+      border-bottom-left-radius: 6px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
     }
 
-    /* Citation Tags & Citations */
+    .msg-bubble.msg-html { white-space: normal; padding: 20px 24px; }
+    .boot-title { font-weight: 600; font-size: 15.5px; color: var(--text-primary); margin-bottom: 12px; }
+    .boot-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 28px; margin: 12px 0 14px; font-size: 13.5px; font-weight: 450; color: var(--text-secondary); }
+    .boot-list li { display: flex; align-items: flex-start; gap: 9px; line-height: 1.45; }
+    .boot-list li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--system-blue); flex-shrink: 0; margin-top: 6px; }
+    .boot-foot { font-size: 13.5px; color: var(--text-tertiary); margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--separator); }
+
     .citation {
-      color: var(--neon-pink);
-      font-weight: bold;
+      display: inline-block; font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; font-weight: 500;
+      color: var(--system-blue); background: rgba(var(--system-blue-rgb), 0.12);
+      border-radius: 999px; padding: 1px 8px; margin: 0 2px; vertical-align: baseline;
     }
 
-    /* Stats & Trace Accordion */
-    .meta-box {
-      margin-top: 8px;
-      background: #090b10;
-      border: 2px dashed #26334d;
-      padding: 6px 10px;
-      font-size: 15px;
-      color: var(--text-dim);
-    }
-
-    .meta-metrics {
-      display: flex;
-      gap: 16px;
-      color: var(--neon-green);
-    }
+    .meta-box { margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--separator); font-size: 12px; color: var(--text-secondary); }
+    .meta-metrics { display: flex; flex-wrap: wrap; gap: 8px 18px; font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11.5px; font-variant-numeric: tabular-nums; font-weight: 500; color: var(--system-green-text); }
 
     details summary {
-      cursor: pointer;
-      font-family: 'Press Start 2P', monospace;
-      font-size: 8px;
-      color: var(--neon-amber);
-      margin-top: 6px;
-      user-select: none;
+      cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 500; color: var(--text-secondary);
+      margin-top: 10px; user-select: none; list-style: none; display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px; background: var(--glass-well-bg); transition: all 0.18s ease;
     }
+    details summary::-webkit-details-marker { display: none; }
+    details summary:hover { color: var(--text-primary); }
 
     .trace-item {
-      margin-top: 6px;
-      padding: 4px 6px;
-      background: #10141f;
-      border-left: 2px solid var(--neon-cyan);
-      font-size: 14px;
-      font-family: monospace;
+      margin-top: 8px; padding: 10px 13px; background: var(--code-bg); border: 1px solid var(--code-border);
+      border-radius: 12px; font-size: 12px; font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.5; color: var(--code-text);
     }
 
-    /* Sample Questions Strip */
+    /* Quick Sample Capsules */
     .quick-bar {
-      background: #10121d;
-      padding: 8px 12px;
-      border-top: 2px solid var(--border-dark);
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      white-space: nowrap;
+      padding: 10px 22px; background: var(--glass-strip-bg);
+      border-top: 1px solid var(--separator); display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
     }
-
+    .quick-bar::-webkit-scrollbar { display: none; }
     .quick-chip {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 8px;
-      background: #1e2235;
-      color: var(--neon-cyan);
-      padding: 6px 8px;
-      border: 2px solid #333a56;
-      cursor: pointer;
-      user-select: none;
+      font-family: inherit; font-size: 12px; font-weight: 500; white-space: nowrap;
+      background: var(--glass-lens); color: var(--text-primary); padding: 6px 14px;
+      border: 1px solid var(--glass-border); border-radius: 999px; box-shadow: var(--lens-shadow);
+      cursor: pointer; user-select: none; transition: transform 0.18s ease, color 0.18s ease;
     }
-    .quick-chip:hover {
-      background: #2a314d;
-      border-color: var(--neon-cyan);
-    }
+    .quick-chip:hover { color: var(--system-blue); transform: translateY(-1px); }
 
-    /* Chat Input Form */
+    /* Composer */
     .input-form {
-      background: #181c2d;
-      padding: 12px;
-      border-top: 4px solid var(--border-dark);
-      display: flex;
-      gap: 10px;
+      padding: 14px 20px 18px; background: var(--glass-strip-bg);
+      border-top: 1px solid var(--separator); display: flex; align-items: center; gap: 10px;
     }
-
     .terminal-input {
-      flex: 1;
-      background: #07080d;
-      color: #39ff14;
-      font-family: 'VT323', monospace;
-      font-size: 22px;
-      border: 3px solid var(--border-outer);
-      padding: 8px 12px;
-      outline: none;
-      box-shadow: inset 3px 3px 0px #000;
+      flex: 1; background: var(--glass-input-bg); color: var(--text-primary); font-family: inherit; font-size: 14.5px;
+      border: 1px solid var(--separator); border-radius: 999px; padding: 11px 18px; transition: all 0.18s ease;
     }
-
-    .terminal-input::placeholder {
-      color: #2e5932;
-    }
+    .terminal-input::placeholder { color: var(--text-tertiary); }
+    .terminal-input:focus { outline: none; background: var(--glass-input-focus); border-color: var(--system-blue); box-shadow: 0 0 0 3px rgba(var(--system-blue-rgb), 0.18); }
 
     .send-btn {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 11px;
-      background: #ff007f;
-      color: #fff;
-      border: 3px solid #7a003c;
-      box-shadow: inset 3px 3px 0px #ff66b2, inset -3px -3px 0px #400020, 3px 3px 0px #000;
-      padding: 0 18px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      font-family: inherit; font-size: 13.5px; font-weight: 600;
+      background: var(--btn-primary-bg); color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.30); border-radius: 999px; padding: 11px 22px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(var(--system-blue-rgb), 0.30), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), background 0.2s ease;
     }
+    .send-btn:hover { background: var(--btn-primary-hover); transform: scale(1.02); }
+    .send-btn:active { transform: scale(0.97); }
+    .send-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
-    .send-btn:hover {
-      background: #ff1a8c;
-    }
-    .send-btn:active {
-      box-shadow: inset -3px -3px 0px #ff66b2, inset 3px 3px 0px #400020;
-      transform: translate(2px, 2px);
-    }
+    .loading-pulse { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--text-secondary); animation: pulse 1.4s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
 
-    /* Loading Pixel Box */
-    .loading-pulse {
-      display: inline-block;
-      font-family: 'Press Start 2P', monospace;
-      font-size: 9px;
-      color: var(--neon-amber);
-      animation: pulse 1s infinite;
+    :focus-visible { outline: 2px solid var(--system-blue); outline-offset: 2px; }
+    @supports not (backdrop-filter: blur(1px)) { .top-nav, .app-shell { background: var(--fallback-bg); } }
+    @media (max-width: 640px) {
+      body { padding: 12px 10px 16px; }
+      .top-nav { border-radius: 22px; padding: 10px 12px; }
+      .app-shell { height: calc(100vh - 130px); border-radius: 22px; }
+      .shell-header, .config-strip, .quick-bar, .input-form { padding-left: 14px; padding-right: 14px; }
+      .terminal-body { padding: 16px 14px; }
+      .msg-row { max-width: 92%; }
+      .send-btn { padding: 11px 18px; }
     }
-    @keyframes pulse {
-      0%, 100% { opacity: 0.3; }
-      50% { opacity: 1; }
-    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
   </style>
 </head>
 <body>
-
   <!-- Top Navigation Bar -->
-  <div style="width:100%; max-width:960px; margin: 0 auto 12px auto; display:flex; justify-content:space-between; align-items:center; font-family:'Press Start 2P', monospace; font-size:9px; flex-wrap:wrap; gap:8px;">
-    <div style="display:flex; align-items:center; gap:8px;">
-      <span style="display:inline-block; width:8px; height:8px; background:var(--neon-green); border-radius:50%; box-shadow:0 0 8px var(--neon-green);"></span>
-      <span style="color:var(--neon-green)">SERVER ONLINE // API READY</span>
+  <nav class="top-nav" aria-label="Primary navigation">
+    <div class="brand">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span class="brand-name">Smart KB Agent</span>
+      <span class="version-pill">v7</span>
     </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <a href="/" style="color:var(--neon-cyan); text-decoration:none; padding:5px 10px; border:1px solid var(--neon-cyan); background:#141724;">💬 CHAT</a>
-      <a href="/index" style="color:#fff; text-decoration:none; padding:5px 10px; border:1px solid var(--border-outer); background:#141724;">📦 /INDEX</a>
-      <a href="/query" style="color:var(--neon-green); text-decoration:none; padding:5px 10px; border:1px solid var(--neon-green); background:#19273c; font-weight:bold;">🔍 /QUERY</a>
-      <a href="/docs" style="color:var(--neon-amber); text-decoration:none; padding:5px 10px; border:1px solid var(--border-outer); background:#141724;">📑 /DOCS</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="/" class="active">Chat</a>
+        <a href="/index">Index</a>
+        <a href="/query">Query Console</a>
+        <a href="/docs">API Docs</a>
+      </div>
+      <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle light and dark mode"></button>
     </div>
-  </div>
+  </nav>
 
-  <div class="retro-window">
-    <!-- Window Header -->
-    <div class="title-bar">
-      <div class="title-text">
-        <span class="status-dot"></span>
-        <span>AGENT_KB.EXE v7.0 // HYBRID RAG ENGINE</span>
+  <main class="app-shell">
+    <!-- Header -->
+    <header class="shell-header">
+      <div class="shell-title">
+        <h1>Hybrid RAG Assistant</h1>
+        <div class="shell-subtitle">Grounded answers with inline citations &amp; full audit trace</div>
       </div>
       <div class="window-controls">
-        <button class="btn-pixel" onclick="clearChat()">CLR</button>
-        <button class="btn-pixel" onclick="alert('Smart KB Agent Ready // Universal Hybrid RAG v7 (Metadata Router + 3-Way RRF + Cross-Encoder)')">?</button>
+        <button type="button" class="btn-ghost" onclick="clearChat()">Clear</button>
+        <button type="button" class="btn-ghost" onclick="alert('Smart KB Agent Ready // Universal Hybrid RAG v7 (Metadata Router + 3-Way RRF + Cross-Encoder)')">Info</button>
       </div>
-    </div>
+    </header>
 
     <!-- Configuration Strip -->
     <div class="config-strip">
       <div class="config-group">
-        <span>COLL:</span>
+        <label class="config-label" for="collectionName">Collection</label>
         <input type="text" id="collectionName" class="config-input" value="dev">
       </div>
       <div class="config-group">
-        <span class="badge badge-green">BGE-SMALL + FAISS</span>
-        <span class="badge badge-cyan">MINILM RERANKER</span>
-        <span class="badge badge-pink">GEMINI-3.5-LITE</span>
+        <span class="badge badge-accent">BGE-small + FAISS</span>
+        <span class="badge badge-accent">MiniLM Reranker</span>
+        <span class="badge">gemini-3.5-flash-lite</span>
       </div>
     </div>
 
-    <!-- Chat Messages Terminal -->
+    <!-- Chat Area -->
     <div class="terminal-body" id="chatArea">
-      <div class="msg-row msg-ai">
-        <div class="msg-header">> SYSTEM BOOT // READY</div>
-        <div class="msg-bubble">WELCOME TO SMART AGENT KB [RETRO EDITION]
-Universal Hybrid RAG v7 Engine active.
-- Metadata Router & Safety Net: ENABLED
-- 3-Way Hybrid RRF (FAISS + BM25 + TF-IDF): ENABLED
-- Local ONNX Cross-Encoder & Parent Expansion: ENABLED
-- 2-Turn Agentic Gap Check: ENABLED
-
-Ask any question across your indexed document collection below.</div>
+      <div class="msg-row msg-ai msg-welcome">
+        <div class="msg-header">Assistant &middot; Ready</div>
+        <div class="msg-bubble msg-html">
+          <div class="boot-title">Universal Hybrid RAG v7 Engine active</div>
+          <ul class="boot-list">
+            <li>Metadata router &amp; lexical safety net</li>
+            <li>3-way RRF (FAISS + BM25 + TF-IDF)</li>
+            <li>Local ONNX cross-encoder &amp; parent expansion</li>
+            <li>2-turn agentic gap check</li>
+          </ul>
+          <div class="boot-foot">Ask any question across your indexed document collection below, or pick a sample prompt.</div>
+        </div>
       </div>
     </div>
 
-    <!-- Quick Questions Chips -->
-    <div class="quick-bar">
-      <div class="quick-chip" onclick="askQuick('refex_portfolio')">Sample: Portfolio Shifts &amp; Risk</div>
-      <div class="quick-chip" onclick="askQuick('inox_debt')">Sample: Net Cash vs Borrowings</div>
-      <div class="quick-chip" onclick="askQuick('refex_redflags')">Sample: Credit Red-Flag Review</div>
-      <div class="quick-chip" onclick="askQuick('bhadora_reliability')">Sample: Financial Reliability Check</div>
-      <div class="quick-chip" onclick="askQuick('sabr')">Sample: SABR Model Overview</div>
+    <!-- Quick Questions Strip -->
+    <div class="quick-bar" aria-label="Sample prompts">
+      <button type="button" class="quick-chip" onclick="askQuick('refex_portfolio')">Portfolio shifts &amp; risk</button>
+      <button type="button" class="quick-chip" onclick="askQuick('inox_debt')">Net cash vs borrowings</button>
+      <button type="button" class="quick-chip" onclick="askQuick('refex_redflags')">Credit red-flag review</button>
+      <button type="button" class="quick-chip" onclick="askQuick('bhadora_reliability')">Financial reliability check</button>
+      <button type="button" class="quick-chip" onclick="askQuick('sabr')">SABR model overview</button>
     </div>
 
     <!-- Query Input Area -->
     <form class="input-form" onsubmit="handleSend(event)">
-      <input type="text" id="queryInput" class="terminal-input" placeholder="Type prompt / financial query here..." autocomplete="off" autofocus>
-      <button type="submit" class="send-btn" id="sendBtn">EXEC [►]</button>
+      <input type="text" id="queryInput" class="terminal-input" placeholder="Ask a question about your indexed documents..." autocomplete="off" autofocus>
+      <button type="submit" class="send-btn" id="sendBtn">Send &rarr;</button>
     </form>
-  </div>
+  </main>
 
   <script>
+    const SUN_ICON = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>';
+    const MOON_ICON = '<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+    function syncThemeBtn() {
+      const btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      btn.innerHTML = isDark ? `${SUN_ICON}<span>Light</span>` : `${MOON_ICON}<span>Dark</span>`;
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('kb_theme', next);
+      syncThemeBtn();
+    }
+
+    syncThemeBtn();
+
     const chatArea = document.getElementById('chatArea');
     const queryInput = document.getElementById('queryInput');
     const collectionInput = document.getElementById('collectionName');
@@ -498,8 +501,8 @@ Ask any question across your indexed document collection below.</div>
       loadingRow.className = 'msg-row msg-ai';
       loadingRow.id = loadingId;
       loadingRow.innerHTML = `
-        <div class="msg-header">> RETRIEVING...</div>
-        <div class="msg-bubble"><span class="loading-pulse">>> ROUTING DOCS, RUNNING HYBRID RRF &amp; CROSS-ENCODER...</span></div>
+        <div class="msg-header">Assistant &middot; Retrieving</div>
+        <div class="msg-bubble"><span class="loading-pulse">Routing documents, running 3-way hybrid RRF &amp; cross-encoder...</span></div>
       `;
       chatArea.appendChild(loadingRow);
       chatArea.scrollTop = chatArea.scrollHeight;
@@ -545,7 +548,7 @@ Ask any question across your indexed document collection below.</div>
       const row = document.createElement('div');
       row.className = `msg-row msg-${sender}`;
       row.innerHTML = `
-        <div class="msg-header">${sender === 'user' ? 'USER QUERY' : '> AGENT ANSWER'}</div>
+        <div class="msg-header">${sender === 'user' ? 'You' : 'Assistant'}</div>
         <div class="msg-bubble">${formatText(text)}</div>
       `;
       chatArea.appendChild(row);
@@ -565,12 +568,12 @@ Ask any question across your indexed document collection below.</div>
       if (data.trace && data.trace.length > 0) {
         traceHtml = `
           <details>
-            <summary>[► VIEW ${data.trace.length}-STAGE AUDIT TRACE]</summary>
+            <summary>View ${data.trace.length}-stage audit trace</summary>
             ${data.trace.map(t => `
               <div class="trace-item">
-                <strong style="color:var(--neon-cyan)">[${escapeHtml(t.step_name)}]</strong>: ${escapeHtml(t.description)}<br>
-                <span style="color:#7f849c">&gt; In:</span> ${escapeHtml(JSON.stringify(t.input))}<br>
-                <span style="color:#39ff14">&gt; Out:</span> ${escapeHtml(JSON.stringify(t.output))}
+                <strong style="color:#64D2FF">[${escapeHtml(t.step_name)}]</strong> ${escapeHtml(t.description)}<br>
+                <span style="color:var(--code-muted)">In:</span> ${escapeHtml(JSON.stringify(t.input))}<br>
+                <span style="color:#30D158">Out:</span> ${escapeHtml(JSON.stringify(t.output))}
               </div>
             `).join('')}
           </details>
@@ -578,13 +581,13 @@ Ask any question across your indexed document collection below.</div>
       }
 
       row.innerHTML = `
-        <div class="msg-header">> GROUNDED_AGENT_ANSWER // 200 OK</div>
+        <div class="msg-header">Grounded Answer &middot; 200 OK</div>
         <div class="msg-bubble">${formatText(data.answer)}
           <div class="meta-box">
             <div class="meta-metrics">
-              <span>LATENCY: ${latency}</span>
-              <span>COST: ${cost}</span>
-              <span>CHUNKS: ${chunksCount}</span>
+              <span>Latency: ${latency}</span>
+              <span>Cost: ${cost}</span>
+              <span>Chunks: ${chunksCount}</span>
             </div>
             ${traceHtml}
           </div>
@@ -597,4 +600,3 @@ Ask any question across your indexed document collection below.</div>
   </script>
 </body>
 </html>
-
